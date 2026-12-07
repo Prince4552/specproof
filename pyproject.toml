@@ -64,4 +64,4 @@ python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
-files = ["src/specproof/contracts"]
+files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py"]
