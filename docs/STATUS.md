@@ -5,7 +5,7 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 ## Now
 - **Time (IST):** 2026-12-08, overnight autopilot (docs/AUTOPILOT.md)
 - **Branch:** main
-- **Milestone:** M0 done (except T4 GitHub labels/issues, see below); M1 next
+- **Milestone:** M1 contracts freeze (branch m1-contracts). **Contracts frozen at v0.1.0.**
 - **In progress:** M1 contracts freeze
 
 ## Done

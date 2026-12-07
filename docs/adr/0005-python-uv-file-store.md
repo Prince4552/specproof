@@ -1,6 +1,6 @@
 # ADR-0005: Python + uv, and a content-addressed file store for v1
 
-- Status: Proposed (accepted at M1)
+- Status: Accepted (M1, 2026-12-08)
 - Date: 2026-12-07
 
 ## Context

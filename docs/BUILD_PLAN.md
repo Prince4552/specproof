@@ -96,7 +96,7 @@ Goal: the shared data contract every lane builds against, reviewed, completed an
 - [x] M1-T3 `errors.py`: `SpecProofError` base plus one subclass per `ErrorInfo.code`, each with `retryable`. `config.py`: pydantic-settings reading the variables in `.env.example` (paths default to `./var` and `./data/raw` when unset). Tests.
 - [x] M1-T4 `store.py`: content-addressed store (put bytes → `DocumentInfo` with `doc_id` from sha256; paths for pages/paragraphs/tables/renders; save/load JSON artifacts by id with atomic writes: temp file + rename, safe for parallel lanes). Tests with temp dirs.
 - [x] M1-T5 Extend mypy `files` to `contracts`, `config.py`, `store.py`, `errors.py`; strict passes.
-- [ ] M1-T6 Mark ADR-0002 and ADR-0005 Accepted; write "Contracts frozen at v0.1.0" in STATUS.
+- [x] M1-T6 Mark ADR-0002 and ADR-0005 Accepted; write "Contracts frozen at v0.1.0" in STATUS.
 
 Done when: tests and mypy are green, `schemas/` is committed, and the stale-schema check runs in CI.
 
