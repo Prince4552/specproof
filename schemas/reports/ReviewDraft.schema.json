@@ -1,0 +1,224 @@
+{
+  "$defs": {
+    "ReviewerComment": {
+      "additionalProperties": false,
+      "properties": {
+        "comment_id": {
+          "title": "Comment Id",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "spec_ref": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comment_id",
+        "req_id",
+        "severity",
+        "text",
+        "spec_ref"
+      ],
+      "title": "ReviewerComment",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a fact came from. The quote is verbatim and has been located by code.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PDF points [x0, y0, x1, y1] of the quote on the page.",
+          "title": "Bbox"
+        },
+        "doc_id": {
+          "description": "Content-addressed document id.",
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Revision"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "match_score": {
+          "description": "Quote match score (100 = exact).",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Match Score",
+          "type": "number"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; None for DOCX.",
+          "title": "Page"
+        },
+        "paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Spec paragraph, e.g. '2.2.1'.",
+          "title": "Paragraph Id"
+        },
+        "quote": {
+          "description": "Verbatim text located on the page.",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "file_name",
+        "quote",
+        "match_score"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Stamp": {
+      "description": "Submittal review action codes (recommendation only; a person applies the stamp).",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "Stamp",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "comments": {
+      "items": {
+        "$ref": "#/$defs/ReviewerComment"
+      },
+      "title": "Comments",
+      "type": "array"
+    },
+    "draft_id": {
+      "title": "Draft Id",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "const": true,
+      "default": true,
+      "title": "Requires Human Approval",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stamp": {
+      "$ref": "#/$defs/Stamp"
+    },
+    "stamp_label": {
+      "title": "Stamp Label",
+      "type": "string"
+    },
+    "transmittal_markdown": {
+      "title": "Transmittal Markdown",
+      "type": "string"
+    }
+  },
+  "required": [
+    "draft_id",
+    "report_id",
+    "stamp",
+    "stamp_label",
+    "transmittal_markdown",
+    "comments"
+  ],
+  "title": "ReviewDraft",
+  "type": "object"
+}

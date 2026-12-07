@@ -1,0 +1,202 @@
+# Every external document SpecProof uses.
+# `specproof fetch-data` downloads each `url` (then `fallback_urls`), hashes it and records it in
+# data/manifest.lock.json. Files go to $SPECPROOF_DATA_DIR/raw/ and are NEVER committed.
+# If a download fails (or `manual: true`), save the file to $SPECPROOF_DATA_DIR/raw/manual/<filename>
+# and run `specproof register-manual`.
+# URLs were found on 7 Dec 2026. Sites move files; if one is gone, search the title on the maker's site
+# and update the URL here (keep the id).
+#
+# split: dev = prompt work + labels; catalog = OrEqual search space; heldout = run once at the end.
+# Findings on manufacturer documents apply only to the cited document revision.
+
+version: 1
+documents:
+  # ---------------------------------------------------------------- spec sections (US federal guide specs)
+  - id: UFGS-26-23-00
+    role: spec
+    title: "UFGS 26 23 00 Low-Voltage Switchgear (Feb 2024)"
+    publisher: "USACE / NAVFAC / AFCEC, published on WBDG"
+    url: "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf"
+    fallback_urls:
+      - "https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf"
+      - "https://stg.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf"
+    filename: UFGS-26-23-00.pdf
+    equipment_class: lv_switchgear
+    split: dev
+
+  - id: UFGS-26-33-53
+    role: spec
+    title: "UFGS 26 33 53 Static Uninterruptible Power Supply (UPS) (Aug 2025)"
+    publisher: "USACE / NAVFAC / AFCEC, published on WBDG"
+    url: "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf"
+    fallback_urls:
+      - "https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf"
+      - "https://stg.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf"
+    filename: UFGS-26-33-53.pdf
+    equipment_class: static_ups
+    split: dev
+
+  - id: UFGS-26-32-15
+    role: spec
+    title: "UFGS 26 32 15 Engine-Generator Set Stationary 15-2500 kW, with Auxiliaries"
+    publisher: "USACE / NAVFAC / AFCEC, published on WBDG"
+    url: "https://wbdg.org/FFC/DOD/UFGS/UFGS%2026%2032%2015.pdf"
+    fallback_urls:
+      - "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2032%2015.pdf"
+      - "https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2032%2015.pdf"
+    filename: UFGS-26-32-15.pdf
+    equipment_class: diesel_genset
+    split: heldout
+
+  - id: UFGS-26-24-13
+    role: spec
+    title: "UFGS 26 24 13 Switchboards (Aug 2021) — extra unseen spec for live demos"
+    publisher: "USACE / NAVFAC / AFCEC, published on WBDG"
+    url: "https://stg.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2024%2013.pdf"
+    fallback_urls:
+      - "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2024%2013.pdf"
+    filename: UFGS-26-24-13.pdf
+    equipment_class: switchboard
+    split: demo_only
+
+  - id: VA-26-23-00
+    role: spec
+    title: "VA 26 23 00 Low-Voltage Switchgear (Nov 2022) — alternate"
+    publisher: "US Department of Veterans Affairs, published on WBDG"
+    url: "https://www.wbdg.org/FFC/VA/VAASC/VA%2026%2023%2000.pdf"
+    fallback_urls:
+      - "https://www.cfm.va.gov/TIL/spec/262300.docx"
+    filename: VA-26-23-00.pdf
+    equipment_class: lv_switchgear
+    split: spare
+
+  - id: VA-26-33-53
+    role: spec
+    title: "VA 26 33 53 Static Uninterruptible Power Supply (Nov 2022) — alternate"
+    publisher: "US Department of Veterans Affairs, published on WBDG"
+    url: "https://www.wbdg.org/FFC/VA/VAASC/VA%2026%2033%2053.pdf"
+    fallback_urls:
+      - "https://www.cfm.va.gov/TIL/spec/263353.docx"
+    filename: VA-26-33-53.pdf
+    equipment_class: static_ups
+    split: spare
+
+  # ---------------------------------------------------------------- UPS product data
+  - id: EATON-93PM-100-400KW-TS
+    role: catalog
+    manufacturer: Eaton
+    product_family: "93PM"
+    title: "Eaton 93PM 100-400 kW UPS Technical Specification (multi-rating columns: variant test)"
+    url: "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-100-400-kw-technical-specification-en.pdf"
+    filename: EATON-93PM-100-400KW-TS.pdf
+    equipment_class: static_ups
+    split: dev
+
+  - id: EATON-93PM-60-250KVA-TS
+    role: catalog
+    manufacturer: Eaton
+    product_family: "93PM"
+    title: "Eaton 93PM 60-250 kVA UPS Technical Specification (IEC 62040-3 declaration)"
+    url: "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-60-250-kva-technical-specification-en.pdf"
+    filename: EATON-93PM-60-250KVA-TS.pdf
+    equipment_class: static_ups
+    split: catalog
+
+  - id: VERTIV-EXL-S1-625-1200KVA
+    role: catalog
+    manufacturer: Vertiv
+    product_family: "Liebert EXL S1"
+    title: "Liebert EXL S1 UPS 625-1200 kVA technical specifications"
+    url: "https://www.vertiv.com/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-exls1_01.pdf"
+    filename: VERTIV-EXL-S1-625-1200KVA.pdf
+    equipment_class: static_ups
+    split: dev
+
+  - id: SCHNEIDER-GALAXY-VX-480V-TS
+    role: catalog
+    manufacturer: Schneider Electric
+    product_family: "Galaxy VX"
+    title: "Galaxy VX 480 V (UL) Technical Specifications 990-5451K"
+    url: "https://www.productinfo.schneider-electric.com/galaxyvx_ul/5968bd3b46e0fb0001f24e08/990-5451E%20Technical%20Specifications%20480%20V/English/990-5451K_EN.pdf"
+    filename: SCHNEIDER-GALAXY-VX-480V-TS.pdf
+    equipment_class: static_ups
+    split: dev
+
+  - id: SCHNEIDER-GALAXY-VL-UL-TS
+    role: catalog
+    manufacturer: Schneider Electric
+    product_family: "Galaxy VL"
+    title: "Galaxy VL for UL Technical Specifications 990-91399J"
+    url: "https://www.productinfo.schneider-electric.com/galaxyvl_ul/990-91399-galaxy-vl-technical-specifications-for-ul/English/990-91399J_EN.pdf"
+    filename: SCHNEIDER-GALAXY-VL-UL-TS.pdf
+    equipment_class: static_ups
+    split: catalog
+
+  # ---------------------------------------------------------------- LV switchgear product data
+  - id: SIEMENS-WL-LVSG-CATALOG
+    role: catalog
+    manufacturer: Siemens
+    product_family: "Type WL low-voltage metal-enclosed switchgear"
+    title: "Siemens Canada Power Product Catalogue, Section 12: Switchgear (Type WL)"
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:bd47425b-6eb3-4f6f-a8f1-e3b2c96f9dd1/s12-switchgear.pdf"
+    filename: SIEMENS-WL-LVSG-CATALOG.pdf
+    equipment_class: lv_switchgear
+    split: dev
+
+  - id: SIEMENS-WL-BREAKER-GUIDE
+    role: catalog
+    manufacturer: Siemens
+    product_family: "WL power circuit breakers"
+    title: "Siemens WL Circuit Breakers Selection and Application Guide"
+    url: "https://assets.new.siemens.com/siemens/assets/api/uuid:daabcb59-5aa6-4583-b014-e53d57665916/ca-si-lv-en-wl-circuit-select-app-guide-en-si-ep-1710.pdf"
+    filename: SIEMENS-WL-BREAKER-GUIDE.pdf
+    equipment_class: lv_switchgear
+    split: catalog
+
+  - id: EATON-MAGNUM-DS-LVSG-BROCHURE
+    role: catalog
+    manufacturer: Eaton
+    product_family: "Magnum DS low-voltage switchgear"
+    title: "Eaton Low Voltage Switchgear brochure PA01901001E (Magnum DS)"
+    url: "https://eatonarabia.com/wp-content/uploads/2022/01/low-voltage-switchgear-pa01901001e.pdf"
+    notes: "Distributor mirror. If eaton.com hosts PA01901001E, prefer that URL."
+    filename: EATON-MAGNUM-DS-LVSG-BROCHURE.pdf
+    equipment_class: lv_switchgear
+    split: dev
+
+  - id: EATON-MAGNUM-DS-PRODUCT-PAGE
+    role: catalog
+    manufacturer: Eaton
+    product_family: "Magnum DS low-voltage switchgear"
+    title: "Eaton Magnum DS low-voltage switchgear product page (ratings)"
+    url: "https://www.eaton.com/us/en-us/catalog/low-voltage-power-distribution-controls-systems/magnum-ds-low-voltage-switchgear.html"
+    manual: true
+    notes: "HTML page: open in a browser, Print -> Save as PDF."
+    filename: EATON-MAGNUM-DS-PRODUCT-PAGE.pdf
+    equipment_class: lv_switchgear
+    split: catalog
+
+  # ---------------------------------------------------------------- generator sets (held out)
+  - id: CAT-C175-16-60HZ
+    role: catalog
+    manufacturer: Caterpillar
+    product_family: "C175-16 diesel generator set (60 Hz)"
+    title: "Cat C175-16 (60 Hz) 2500-3100 kW diesel generator set"
+    url: "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/1000028916.html"
+    manual: true
+    notes: "Download the spec sheet PDF linked on the page, or Print -> Save as PDF."
+    filename: CAT-C175-16-60HZ.pdf
+    equipment_class: diesel_genset
+    split: heldout
+
+  - id: GEN-B
+    role: catalog
+    manufacturer: null
+    product_family: null
+    title: "Second 2-3 MW standby diesel generator spec sheet (Cummins, Kohler or mtu; team's choice)"
+    url: null
+    manual: true
+    notes: "HUMAN: pick one from the maker's site, save as GEN-B.pdf, paste its URL and fill manufacturer/product_family."
+    filename: GEN-B.pdf
+    equipment_class: diesel_genset
+    split: heldout

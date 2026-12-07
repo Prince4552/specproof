@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Blocks secrets, env files, large files and third-party data. Enable once per clone:
+#   git config core.hooksPath .githooks
+set -euo pipefail
+PY="$(command -v python3 || command -v python || true)"
+if [ -z "$PY" ]; then
+  echo "pre-commit: python not found; skipping secret scan (install Python or run uv sync)" >&2
+  exit 0
+fi
+exec "$PY" scripts/check_secrets.py

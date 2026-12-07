@@ -1,0 +1,1144 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "description": "A condition attached to a value, e.g. efficiency 'at 50% load'.",
+      "properties": {
+        "key": {
+          "description": "snake_case, e.g. load_pct, ambient_c, altitude_m, power_factor.",
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "default": "eq",
+          "enum": [
+            "eq",
+            "ge",
+            "le",
+            "between"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Max"
+        }
+      },
+      "required": [
+        "key",
+        "text"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_decided": {
+          "minimum": 0,
+          "title": "Auto Decided",
+          "type": "integer"
+        },
+        "by_verdict": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Verdict",
+          "type": "object"
+        },
+        "findings_total": {
+          "minimum": 0,
+          "title": "Findings Total",
+          "type": "integer"
+        },
+        "needs_review": {
+          "minimum": 0,
+          "title": "Needs Review",
+          "type": "integer"
+        },
+        "requirements_total": {
+          "minimum": 0,
+          "title": "Requirements Total",
+          "type": "integer"
+        },
+        "unaccounted": {
+          "default": 0,
+          "description": "Must be 0: one finding per requirement.",
+          "minimum": 0,
+          "title": "Unaccounted",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requirements_total",
+        "findings_total",
+        "by_verdict",
+        "auto_decided",
+        "needs_review"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "DecidedBy": {
+      "enum": [
+        "rule",
+        "llm",
+        "human",
+        "none"
+      ],
+      "title": "DecidedBy",
+      "type": "string"
+    },
+    "DocRole": {
+      "enum": [
+        "spec",
+        "submittal",
+        "catalog",
+        "proposal",
+        "other"
+      ],
+      "title": "DocRole",
+      "type": "string"
+    },
+    "DocumentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim from the document or from human registration.",
+          "title": "Manufacturer"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pages"
+        },
+        "product_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Family"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "role": {
+          "$ref": "#/$defs/DocRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "description": "True for team-generated sample documents.",
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "sha256",
+        "file_name",
+        "role"
+      ],
+      "title": "DocumentInfo",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "confidence_factors": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Confidence Factors",
+          "type": "object"
+        },
+        "decided_by": {
+          "$ref": "#/$defs/DecidedBy"
+        },
+        "evidence_refs": {
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "flags": {
+          "description": "e.g. typical_value, condition_mismatch, variant_ambiguous, kind_mismatch.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        },
+        "provided": {
+          "items": {
+            "$ref": "#/$defs/ProductAttribute"
+          },
+          "title": "Provided",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_text": {
+          "title": "Required Text",
+          "type": "string"
+        },
+        "reviewer_comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Comment"
+        },
+        "rule": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Deterministic rule applied, if any.",
+          "title": "Rule"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "spec_ref": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        }
+      },
+      "required": [
+        "finding_id",
+        "req_id",
+        "parameter",
+        "verdict",
+        "severity",
+        "decided_by",
+        "confidence",
+        "required_text",
+        "spec_ref",
+        "rationale"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "LLMMode": {
+      "enum": [
+        "live",
+        "record",
+        "replay",
+        "auto"
+      ],
+      "title": "LLMMode",
+      "type": "string"
+    },
+    "ProductAttribute": {
+      "additionalProperties": false,
+      "description": "A verified value found in a submittal or product document.",
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "extraction_confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Extraction Confidence",
+          "type": "number"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "value": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "variant_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Rating column/model the value belongs to, verbatim.",
+          "title": "Variant Label"
+        }
+      },
+      "required": [
+        "parameter",
+        "value",
+        "source",
+        "extraction_confidence"
+      ],
+      "title": "ProductAttribute",
+      "type": "object"
+    },
+    "Qualifier": {
+      "description": "How a value is stated. 'typical' never satisfies a guaranteed requirement on its own.",
+      "enum": [
+        "exact",
+        "min",
+        "max",
+        "up_to",
+        "typical",
+        "nominal",
+        "range",
+        "unspecified"
+      ],
+      "title": "Qualifier",
+      "type": "string"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A stated value. `text` is as written; norm_* are canonical units chosen by code.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/QuantityKind",
+          "default": "other"
+        },
+        "norm_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Unit"
+        },
+        "norm_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Value"
+        },
+        "norm_value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Value Max"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/Qualifier",
+          "default": "unspecified"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Max"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "QuantityKind": {
+      "description": "Physical kind of a quantity. Code never converts across kinds (e.g. kW <-> kVA).",
+      "enum": [
+        "voltage",
+        "current",
+        "real_power",
+        "apparent_power",
+        "reactive_power",
+        "frequency",
+        "temperature",
+        "ratio",
+        "sound_level",
+        "length",
+        "mass",
+        "time",
+        "energy",
+        "count",
+        "text",
+        "other"
+      ],
+      "title": "QuantityKind",
+      "type": "string"
+    },
+    "ReviewerComment": {
+      "additionalProperties": false,
+      "properties": {
+        "comment_id": {
+          "title": "Comment Id",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "spec_ref": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comment_id",
+        "req_id",
+        "severity",
+        "text",
+        "spec_ref"
+      ],
+      "title": "ReviewerComment",
+      "type": "object"
+    },
+    "RunMeta": {
+      "additionalProperties": false,
+      "description": "Cost, speed and model trail for one tool run.",
+      "properties": {
+        "cache_read_tokens": {
+          "default": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cache_write_tokens": {
+          "default": 0,
+          "title": "Cache Write Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/LLMMode"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "prompt_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Versions",
+          "type": "object"
+        },
+        "replay_hits": {
+          "default": 0,
+          "title": "Replay Hits",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at",
+        "duration_ms",
+        "mode"
+      ],
+      "title": "RunMeta",
+      "type": "object"
+    },
+    "ScheduleImpact": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "description": "Every input and default used, in words.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "at_risk": {
+          "title": "At Risk",
+          "type": "boolean"
+        },
+        "expected_resubmittal_cycles": {
+          "minimum": 0,
+          "title": "Expected Resubmittal Cycles",
+          "type": "integer"
+        },
+        "float_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Float Days"
+        },
+        "misses_order_by": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Misses Order By"
+        },
+        "projected_approval_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Projected Approval Date"
+        },
+        "projected_delivery_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Projected Delivery Date"
+        }
+      },
+      "required": [
+        "expected_resubmittal_cycles",
+        "at_risk",
+        "assumptions"
+      ],
+      "title": "ScheduleImpact",
+      "type": "object"
+    },
+    "SecurityFlag": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/SecurityFlagKind"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "detail"
+      ],
+      "title": "SecurityFlag",
+      "type": "object"
+    },
+    "SecurityFlagKind": {
+      "enum": [
+        "instruction_like_text",
+        "hidden_text",
+        "tiny_font",
+        "other"
+      ],
+      "title": "SecurityFlagKind",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a fact came from. The quote is verbatim and has been located by code.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PDF points [x0, y0, x1, y1] of the quote on the page.",
+          "title": "Bbox"
+        },
+        "doc_id": {
+          "description": "Content-addressed document id.",
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Revision"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "match_score": {
+          "description": "Quote match score (100 = exact).",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Match Score",
+          "type": "number"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; None for DOCX.",
+          "title": "Page"
+        },
+        "paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Spec paragraph, e.g. '2.2.1'.",
+          "title": "Paragraph Id"
+        },
+        "quote": {
+          "description": "Verbatim text located on the page.",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "file_name",
+        "quote",
+        "match_score"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Stamp": {
+      "description": "Submittal review action codes (recommendation only; a person applies the stamp).",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "Stamp",
+      "type": "string"
+    },
+    "VariantContext": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates_seen": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidates Seen",
+          "type": "array"
+        },
+        "method": {
+          "enum": [
+            "input",
+            "cover_sheet",
+            "bill_of_materials",
+            "single_variant",
+            "unresolved"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "resolved_variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved Variant"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "method"
+      ],
+      "title": "VariantContext",
+      "type": "object"
+    },
+    "Verdict": {
+      "description": "Outcome for one requirement against one document.",
+      "enum": [
+        "complies",
+        "deviates",
+        "missing",
+        "needs_review",
+        "not_applicable"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "disclaimers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Disclaimers",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "reqset_id": {
+      "title": "Reqset Id",
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "const": true,
+      "default": true,
+      "title": "Requires Human Approval",
+      "type": "boolean"
+    },
+    "reviewer_comments": {
+      "items": {
+        "$ref": "#/$defs/ReviewerComment"
+      },
+      "title": "Reviewer Comments",
+      "type": "array"
+    },
+    "run": {
+      "$ref": "#/$defs/RunMeta"
+    },
+    "schedule_impact": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScheduleImpact"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "security_flags": {
+      "items": {
+        "$ref": "#/$defs/SecurityFlag"
+      },
+      "title": "Security Flags",
+      "type": "array"
+    },
+    "spec_section": {
+      "title": "Spec Section",
+      "type": "string"
+    },
+    "stamp_confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Stamp Confidence",
+      "type": "number"
+    },
+    "stamp_provisional": {
+      "description": "True when critical findings still need a person before stamping.",
+      "title": "Stamp Provisional",
+      "type": "boolean"
+    },
+    "stamp_recommendation": {
+      "$ref": "#/$defs/Stamp"
+    },
+    "submittal": {
+      "$ref": "#/$defs/DocumentInfo"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "variant": {
+      "$ref": "#/$defs/VariantContext"
+    },
+    "vendor_as_stated": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vendor As Stated"
+    }
+  },
+  "required": [
+    "report_id",
+    "project_id",
+    "reqset_id",
+    "spec_section",
+    "submittal",
+    "variant",
+    "stamp_recommendation",
+    "stamp_provisional",
+    "stamp_confidence",
+    "summary",
+    "coverage",
+    "findings",
+    "run"
+  ],
+  "title": "ComplianceReport",
+  "type": "object"
+}

@@ -1,0 +1,812 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": false,
+      "description": "A condition attached to a value, e.g. efficiency 'at 50% load'.",
+      "properties": {
+        "key": {
+          "description": "snake_case, e.g. load_pct, ambient_c, altitude_m, power_factor.",
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "default": "eq",
+          "enum": [
+            "eq",
+            "ge",
+            "le",
+            "between"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Max"
+        }
+      },
+      "required": [
+        "key",
+        "text"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "DocRole": {
+      "enum": [
+        "spec",
+        "submittal",
+        "catalog",
+        "proposal",
+        "other"
+      ],
+      "title": "DocRole",
+      "type": "string"
+    },
+    "DocumentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim from the document or from human registration.",
+          "title": "Manufacturer"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pages"
+        },
+        "product_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Family"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "role": {
+          "$ref": "#/$defs/DocRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "description": "True for team-generated sample documents.",
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "sha256",
+        "file_name",
+        "role"
+      ],
+      "title": "DocumentInfo",
+      "type": "object"
+    },
+    "LLMMode": {
+      "enum": [
+        "live",
+        "record",
+        "replay",
+        "auto"
+      ],
+      "title": "LLMMode",
+      "type": "string"
+    },
+    "Op": {
+      "description": "How a requirement's target is compared with the provided value.",
+      "enum": [
+        "ge",
+        "le",
+        "gt",
+        "lt",
+        "eq",
+        "between",
+        "one_of",
+        "contains_all",
+        "exists",
+        "is_true",
+        "supports",
+        "qualitative"
+      ],
+      "title": "Op",
+      "type": "string"
+    },
+    "Override": {
+      "additionalProperties": false,
+      "description": "A project choice that resolved a bracketed option in a guide spec.",
+      "properties": {
+        "approved_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approved By"
+        },
+        "chosen_text": {
+          "title": "Chosen Text",
+          "type": "string"
+        },
+        "original_text": {
+          "title": "Original Text",
+          "type": "string"
+        },
+        "paragraph_id": {
+          "title": "Paragraph Id",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paragraph_id",
+        "original_text",
+        "chosen_text",
+        "rationale"
+      ],
+      "title": "Override",
+      "type": "object"
+    },
+    "Qualifier": {
+      "description": "How a value is stated. 'typical' never satisfies a guaranteed requirement on its own.",
+      "enum": [
+        "exact",
+        "min",
+        "max",
+        "up_to",
+        "typical",
+        "nominal",
+        "range",
+        "unspecified"
+      ],
+      "title": "Qualifier",
+      "type": "string"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A stated value. `text` is as written; norm_* are canonical units chosen by code.",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/QuantityKind",
+          "default": "other"
+        },
+        "norm_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Unit"
+        },
+        "norm_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Value"
+        },
+        "norm_value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Norm Value Max"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/Qualifier",
+          "default": "unspecified"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value Max"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "QuantityKind": {
+      "description": "Physical kind of a quantity. Code never converts across kinds (e.g. kW <-> kVA).",
+      "enum": [
+        "voltage",
+        "current",
+        "real_power",
+        "apparent_power",
+        "reactive_power",
+        "frequency",
+        "temperature",
+        "ratio",
+        "sound_level",
+        "length",
+        "mass",
+        "time",
+        "energy",
+        "count",
+        "text",
+        "other"
+      ],
+      "title": "QuantityKind",
+      "type": "string"
+    },
+    "ReqCategory": {
+      "enum": [
+        "electrical_rating",
+        "performance",
+        "safety_listing",
+        "construction",
+        "environmental",
+        "controls_monitoring",
+        "documentation",
+        "testing",
+        "warranty_service",
+        "other"
+      ],
+      "title": "ReqCategory",
+      "type": "string"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Values",
+          "type": "array"
+        },
+        "ambiguity": {
+          "description": "Flags such as unresolved_bracket, as_indicated, drawing_reference.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ambiguity",
+          "type": "array"
+        },
+        "category": {
+          "$ref": "#/$defs/ReqCategory"
+        },
+        "checkable_from_product_data": {
+          "default": true,
+          "title": "Checkable From Product Data",
+          "type": "boolean"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "mandatory": {
+          "default": true,
+          "description": "'shall' = True; 'should' = False.",
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "op": {
+          "$ref": "#/$defs/Op"
+        },
+        "paragraph_id": {
+          "title": "Paragraph Id",
+          "type": "string"
+        },
+        "parameter": {
+          "description": "snake_case parameter name, canonical when known.",
+          "title": "Parameter",
+          "type": "string"
+        },
+        "req_id": {
+          "description": "'{section}/{paragraph}#{n}', e.g. '262300/2.2.1#3'.",
+          "title": "Req Id",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity",
+          "default": "major"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "spec_section": {
+          "title": "Spec Section",
+          "type": "string"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "description": "One atomic requirement in plain words.",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "req_id",
+        "spec_section",
+        "paragraph_id",
+        "text",
+        "category",
+        "parameter",
+        "op",
+        "source"
+      ],
+      "title": "Requirement",
+      "type": "object"
+    },
+    "RunMeta": {
+      "additionalProperties": false,
+      "description": "Cost, speed and model trail for one tool run.",
+      "properties": {
+        "cache_read_tokens": {
+          "default": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cache_write_tokens": {
+          "default": 0,
+          "title": "Cache Write Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/LLMMode"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "prompt_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Versions",
+          "type": "object"
+        },
+        "replay_hits": {
+          "default": 0,
+          "title": "Replay Hits",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at",
+        "duration_ms",
+        "mode"
+      ],
+      "title": "RunMeta",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a fact came from. The quote is verbatim and has been located by code.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PDF points [x0, y0, x1, y1] of the quote on the page.",
+          "title": "Bbox"
+        },
+        "doc_id": {
+          "description": "Content-addressed document id.",
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Revision"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "match_score": {
+          "description": "Quote match score (100 = exact).",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Match Score",
+          "type": "number"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; None for DOCX.",
+          "title": "Page"
+        },
+        "paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Spec paragraph, e.g. '2.2.1'.",
+          "title": "Paragraph Id"
+        },
+        "quote": {
+          "description": "Verbatim text located on the page.",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "file_name",
+        "quote",
+        "match_score"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "dropped_unverified": {
+      "description": "Model drafts dropped: quote not found.",
+      "minimum": 0,
+      "title": "Dropped Unverified",
+      "type": "integer"
+    },
+    "equipment_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Class"
+    },
+    "overrides_applied": {
+      "items": {
+        "$ref": "#/$defs/Override"
+      },
+      "title": "Overrides Applied",
+      "type": "array"
+    },
+    "paragraphs_scanned": {
+      "minimum": 0,
+      "title": "Paragraphs Scanned",
+      "type": "integer"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "reqset_id": {
+      "title": "Reqset Id",
+      "type": "string"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "run": {
+      "$ref": "#/$defs/RunMeta"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_doc": {
+      "$ref": "#/$defs/DocumentInfo"
+    },
+    "spec_section": {
+      "title": "Spec Section",
+      "type": "string"
+    },
+    "spec_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Spec Title"
+    }
+  },
+  "required": [
+    "reqset_id",
+    "project_id",
+    "spec_section",
+    "spec_doc",
+    "requirements",
+    "paragraphs_scanned",
+    "dropped_unverified",
+    "run"
+  ],
+  "title": "RequirementSet",
+  "type": "object"
+}

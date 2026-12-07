@@ -1,0 +1,26 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "reviewer_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewer Name"
+    }
+  },
+  "required": [
+    "report_id"
+  ],
+  "title": "DraftReviewInput",
+  "type": "object"
+}

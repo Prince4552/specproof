@@ -1,0 +1,359 @@
+{
+  "$defs": {
+    "BackCheckItem": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "new_verdict": {
+          "$ref": "#/$defs/Verdict"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        },
+        "prior_verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Verdict"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/BackCheckStatus"
+        }
+      },
+      "required": [
+        "req_id",
+        "parameter",
+        "new_verdict",
+        "status",
+        "note"
+      ],
+      "title": "BackCheckItem",
+      "type": "object"
+    },
+    "BackCheckStatus": {
+      "enum": [
+        "resolved",
+        "unresolved",
+        "regressed",
+        "now_needs_review",
+        "still_ok",
+        "new"
+      ],
+      "title": "BackCheckStatus",
+      "type": "string"
+    },
+    "LLMMode": {
+      "enum": [
+        "live",
+        "record",
+        "replay",
+        "auto"
+      ],
+      "title": "LLMMode",
+      "type": "string"
+    },
+    "RunMeta": {
+      "additionalProperties": false,
+      "description": "Cost, speed and model trail for one tool run.",
+      "properties": {
+        "cache_read_tokens": {
+          "default": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cache_write_tokens": {
+          "default": 0,
+          "title": "Cache Write Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/LLMMode"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "prompt_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Versions",
+          "type": "object"
+        },
+        "replay_hits": {
+          "default": 0,
+          "title": "Replay Hits",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at",
+        "duration_ms",
+        "mode"
+      ],
+      "title": "RunMeta",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a fact came from. The quote is verbatim and has been located by code.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PDF points [x0, y0, x1, y1] of the quote on the page.",
+          "title": "Bbox"
+        },
+        "doc_id": {
+          "description": "Content-addressed document id.",
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Revision"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "match_score": {
+          "description": "Quote match score (100 = exact).",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Match Score",
+          "type": "number"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; None for DOCX.",
+          "title": "Page"
+        },
+        "paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Spec paragraph, e.g. '2.2.1'.",
+          "title": "Paragraph Id"
+        },
+        "quote": {
+          "description": "Verbatim text located on the page.",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "file_name",
+        "quote",
+        "match_score"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "Stamp": {
+      "description": "Submittal review action codes (recommendation only; a person applies the stamp).",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "title": "Stamp",
+      "type": "string"
+    },
+    "Verdict": {
+      "description": "Outcome for one requirement against one document.",
+      "enum": [
+        "complies",
+        "deviates",
+        "missing",
+        "needs_review",
+        "not_applicable"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "backcheck_id": {
+      "title": "Backcheck Id",
+      "type": "string"
+    },
+    "counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Counts",
+      "type": "object"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/BackCheckItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "new_report_id": {
+      "title": "New Report Id",
+      "type": "string"
+    },
+    "prior_report_id": {
+      "title": "Prior Report Id",
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "const": true,
+      "default": true,
+      "title": "Requires Human Approval",
+      "type": "boolean"
+    },
+    "run": {
+      "$ref": "#/$defs/RunMeta"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stamp_recommendation": {
+      "$ref": "#/$defs/Stamp"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "backcheck_id",
+    "prior_report_id",
+    "new_report_id",
+    "items",
+    "counts",
+    "stamp_recommendation",
+    "summary",
+    "run"
+  ],
+  "title": "BackCheckReport",
+  "type": "object"
+}

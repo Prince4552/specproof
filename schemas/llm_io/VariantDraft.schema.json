@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "page": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Page"
+    },
+    "proposed_variant": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Proposed Variant"
+    },
+    "quote": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Quote"
+    },
+    "reason": {
+      "title": "Reason",
+      "type": "string"
+    },
+    "variant_labels_seen": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Variant Labels Seen",
+      "type": "array"
+    }
+  },
+  "required": [
+    "variant_labels_seen",
+    "proposed_variant",
+    "page",
+    "quote",
+    "reason"
+  ],
+  "title": "VariantDraft",
+  "type": "object"
+}

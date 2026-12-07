@@ -1,0 +1,21 @@
+# Model routing by role. Model ids from platform.claude.com (checked 2026-12-07).
+# Change a role here, never in code. Every call records the model it used in RunMeta.
+provider: anthropic
+
+roles:
+  extract_fast: claude-haiku-5-5     # identity, keyword expansion, simple-page attribute extraction, missing re-checks
+  extract_strong: claude-sonnet-5-5  # spec requirement extraction, table pages, variant resolution
+  judge: claude-sonnet-5-5           # qualitative requirements: 3 votes
+  writer: claude-haiku-5-5           # summaries and comment polish (may not add facts)
+  baseline: claude-sonnet-5-5        # naive one-shot baseline, evaluation only
+
+params:
+  max_tokens: 8000
+  # Determinism comes from record/replay. If a model rejects a sampling parameter, drop it here.
+  temperature: 0
+
+# Used when SPECPROOF_PROVIDER=openai_compat (private mode). Every role maps to the local model
+# named in SPECPROOF_LOCAL_MODEL unless overridden here.
+private:
+  default_model_env: SPECPROOF_LOCAL_MODEL
+  roles: {}

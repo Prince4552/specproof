@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "ScopeClauseDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ScopeClauseKind"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "page": {
+          "title": "Page",
+          "type": "integer"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "related_req_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Req Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "page",
+        "quote",
+        "related_req_ids",
+        "note"
+      ],
+      "title": "ScopeClauseDraft",
+      "type": "object"
+    },
+    "ScopeClauseKind": {
+      "enum": [
+        "exclusion",
+        "clarification",
+        "assumption",
+        "deviation_statement"
+      ],
+      "title": "ScopeClauseKind",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "clauses": {
+      "items": {
+        "$ref": "#/$defs/ScopeClauseDraft"
+      },
+      "title": "Clauses",
+      "type": "array"
+    }
+  },
+  "required": [
+    "clauses"
+  ],
+  "title": "ScopeClauseBatch",
+  "type": "object"
+}

@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "DocRole": {
+      "enum": [
+        "spec",
+        "submittal",
+        "catalog",
+        "proposal",
+        "other"
+      ],
+      "title": "DocRole",
+      "type": "string"
+    },
+    "DocumentRef": {
+      "additionalProperties": false,
+      "description": "Point at a document in exactly one way.",
+      "properties": {
+        "content_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Raw file bytes, base64.",
+          "title": "Content Base64"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A document already ingested.",
+          "title": "Doc Id"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required with content_base64.",
+          "title": "Filename"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local path readable by the server.",
+          "title": "Path"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "https URL; downloaded and hashed.",
+          "title": "Url"
+        }
+      },
+      "title": "DocumentRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "document": {
+      "$ref": "#/$defs/DocumentRef"
+    },
+    "manufacturer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Manufacturer"
+    },
+    "product_family": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Product Family"
+    },
+    "role": {
+      "$ref": "#/$defs/DocRole"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    }
+  },
+  "required": [
+    "document",
+    "role"
+  ],
+  "title": "IngestDocumentInput",
+  "type": "object"
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "specproof": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/specproof",
+        "run",
+        "specproof",
+        "serve-mcp"
+      ],
+      "env": {
+        "SPECPROOF_LLM_MODE": "auto"
+      }
+    }
+  }
+}

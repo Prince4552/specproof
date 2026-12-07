@@ -1,0 +1,621 @@
+{
+  "$defs": {
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "description": "req_ids with a critical deviation.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Blocking",
+          "type": "array"
+        },
+        "candidate_id": {
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "fit_score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fit Score",
+          "type": "number"
+        },
+        "lead_time_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lead Time Source"
+        },
+        "lead_time_weeks": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Only if the caller supplied it.",
+          "title": "Lead Time Weeks"
+        },
+        "manufacturer": {
+          "description": "Verbatim as printed in a source document.",
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "product_family": {
+          "description": "Verbatim as printed in a source document.",
+          "title": "Product Family",
+          "type": "string"
+        },
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        },
+        "report_id": {
+          "description": "Full ComplianceReport for this candidate.",
+          "title": "Report Id",
+          "type": "string"
+        },
+        "source_docs": {
+          "items": {
+            "$ref": "#/$defs/DocumentInfo"
+          },
+          "title": "Source Docs",
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "$ref": "#/$defs/UnknownItem"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "variant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim rating/model label.",
+          "title": "Variant"
+        },
+        "why_falls_short": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Why Falls Short",
+          "type": "array"
+        },
+        "why_matches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Why Matches",
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "rank",
+        "manufacturer",
+        "product_family",
+        "source_docs",
+        "report_id",
+        "counts",
+        "blocking",
+        "fit_score",
+        "confidence"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "DocRole": {
+      "enum": [
+        "spec",
+        "submittal",
+        "catalog",
+        "proposal",
+        "other"
+      ],
+      "title": "DocRole",
+      "type": "string"
+    },
+    "DocumentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim from the document or from human registration.",
+          "title": "Manufacturer"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pages"
+        },
+        "product_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Family"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "role": {
+          "$ref": "#/$defs/DocRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "description": "True for team-generated sample documents.",
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "sha256",
+        "file_name",
+        "role"
+      ],
+      "title": "DocumentInfo",
+      "type": "object"
+    },
+    "ExcludedCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "manufacturer": {
+          "title": "Manufacturer",
+          "type": "string"
+        },
+        "product_family": {
+          "title": "Product Family",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "manufacturer",
+        "product_family",
+        "reason"
+      ],
+      "title": "ExcludedCandidate",
+      "type": "object"
+    },
+    "LLMMode": {
+      "enum": [
+        "live",
+        "record",
+        "replay",
+        "auto"
+      ],
+      "title": "LLMMode",
+      "type": "string"
+    },
+    "RunMeta": {
+      "additionalProperties": false,
+      "description": "Cost, speed and model trail for one tool run.",
+      "properties": {
+        "cache_read_tokens": {
+          "default": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cache_write_tokens": {
+          "default": 0,
+          "title": "Cache Write Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/LLMMode"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "prompt_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Versions",
+          "type": "object"
+        },
+        "replay_hits": {
+          "default": 0,
+          "title": "Replay Hits",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at",
+        "duration_ms",
+        "mode"
+      ],
+      "title": "RunMeta",
+      "type": "object"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a fact came from. The quote is verbatim and has been located by code.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PDF points [x0, y0, x1, y1] of the quote on the page.",
+          "title": "Bbox"
+        },
+        "doc_id": {
+          "description": "Content-addressed document id.",
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Revision"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "match_score": {
+          "description": "Quote match score (100 = exact).",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Match Score",
+          "type": "number"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; None for DOCX.",
+          "title": "Page"
+        },
+        "paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Spec paragraph, e.g. '2.2.1'.",
+          "title": "Paragraph Id"
+        },
+        "quote": {
+          "description": "Verbatim text located on the page.",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "file_name",
+        "quote",
+        "match_score"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "UnknownItem": {
+      "additionalProperties": false,
+      "properties": {
+        "ask_vendor": {
+          "description": "Question to send the vendor to close this gap.",
+          "title": "Ask Vendor",
+          "type": "string"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "req_id",
+        "parameter",
+        "ask_vendor"
+      ],
+      "title": "UnknownItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "basis_of_design": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Basis Of Design"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "constraints": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "object"
+    },
+    "equiv_id": {
+      "title": "Equiv Id",
+      "type": "string"
+    },
+    "excluded": {
+      "items": {
+        "$ref": "#/$defs/ExcludedCandidate"
+      },
+      "title": "Excluded",
+      "type": "array"
+    },
+    "reqset_id": {
+      "title": "Reqset Id",
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "const": true,
+      "default": true,
+      "title": "Requires Human Approval",
+      "type": "boolean"
+    },
+    "run": {
+      "$ref": "#/$defs/RunMeta"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "search_scope": {
+      "description": "What was searched; never implies a full market search.",
+      "title": "Search Scope",
+      "type": "string"
+    },
+    "substitution_request_markdown": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Substitution Request Markdown"
+    }
+  },
+  "required": [
+    "equiv_id",
+    "reqset_id",
+    "candidates",
+    "search_scope",
+    "run"
+  ],
+  "title": "EquivalentsReport",
+  "type": "object"
+}

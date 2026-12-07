@@ -1,0 +1,564 @@
+{
+  "$defs": {
+    "DocRole": {
+      "enum": [
+        "spec",
+        "submittal",
+        "catalog",
+        "proposal",
+        "other"
+      ],
+      "title": "DocRole",
+      "type": "string"
+    },
+    "DocumentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "manufacturer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Verbatim from the document or from human registration.",
+          "title": "Manufacturer"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pages"
+        },
+        "product_family": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Family"
+        },
+        "retrieved_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision"
+        },
+        "role": {
+          "$ref": "#/$defs/DocRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": false,
+          "description": "True for team-generated sample documents.",
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "sha256",
+        "file_name",
+        "role"
+      ],
+      "title": "DocumentInfo",
+      "type": "object"
+    },
+    "LLMMode": {
+      "enum": [
+        "live",
+        "record",
+        "replay",
+        "auto"
+      ],
+      "title": "LLMMode",
+      "type": "string"
+    },
+    "MatrixCell": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "finding_id": {
+          "title": "Finding Id",
+          "type": "string"
+        },
+        "vendor_label": {
+          "title": "Vendor Label",
+          "type": "string"
+        },
+        "verdict": {
+          "$ref": "#/$defs/Verdict"
+        }
+      },
+      "required": [
+        "vendor_label",
+        "verdict",
+        "confidence",
+        "finding_id"
+      ],
+      "title": "MatrixCell",
+      "type": "object"
+    },
+    "MatrixRow": {
+      "additionalProperties": false,
+      "properties": {
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/MatrixCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        },
+        "parameter": {
+          "title": "Parameter",
+          "type": "string"
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        }
+      },
+      "required": [
+        "req_id",
+        "parameter",
+        "severity",
+        "cells"
+      ],
+      "title": "MatrixRow",
+      "type": "object"
+    },
+    "RunMeta": {
+      "additionalProperties": false,
+      "description": "Cost, speed and model trail for one tool run.",
+      "properties": {
+        "cache_read_tokens": {
+          "default": 0,
+          "title": "Cache Read Tokens",
+          "type": "integer"
+        },
+        "cache_write_tokens": {
+          "default": 0,
+          "title": "Cache Write Tokens",
+          "type": "integer"
+        },
+        "cost_usd": {
+          "default": 0.0,
+          "title": "Cost Usd",
+          "type": "number"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/LLMMode"
+        },
+        "models": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Models",
+          "type": "array"
+        },
+        "output_tokens": {
+          "default": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "prompt_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Versions",
+          "type": "object"
+        },
+        "replay_hits": {
+          "default": 0,
+          "title": "Replay Hits",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "started_at": {
+          "format": "date-time",
+          "title": "Started At",
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "run_id",
+        "started_at",
+        "duration_ms",
+        "mode"
+      ],
+      "title": "RunMeta",
+      "type": "object"
+    },
+    "ScopeClause": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/ScopeClauseKind"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "related_req_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Req Ids",
+          "type": "array"
+        },
+        "source": {
+          "$ref": "#/$defs/SourceRef"
+        },
+        "vendor_label": {
+          "title": "Vendor Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vendor_label",
+        "kind",
+        "source",
+        "note"
+      ],
+      "title": "ScopeClause",
+      "type": "object"
+    },
+    "ScopeClauseKind": {
+      "enum": [
+        "exclusion",
+        "clarification",
+        "assumption",
+        "deviation_statement"
+      ],
+      "title": "ScopeClauseKind",
+      "type": "string"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "SourceRef": {
+      "additionalProperties": false,
+      "description": "Where a fact came from. The quote is verbatim and has been located by code.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 4,
+              "minItems": 4,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "PDF points [x0, y0, x1, y1] of the quote on the page.",
+          "title": "Bbox"
+        },
+        "doc_id": {
+          "description": "Content-addressed document id.",
+          "pattern": "^doc_[0-9a-f]{16}$",
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "doc_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doc Revision"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "match_score": {
+          "description": "Quote match score (100 = exact).",
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Match Score",
+          "type": "number"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1-based page; None for DOCX.",
+          "title": "Page"
+        },
+        "paragraph_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Spec paragraph, e.g. '2.2.1'.",
+          "title": "Paragraph Id"
+        },
+        "quote": {
+          "description": "Verbatim text located on the page.",
+          "maxLength": 600,
+          "title": "Quote",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "file_name",
+        "quote",
+        "match_score"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "VendorColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "minimum": 0,
+          "title": "Blocking",
+          "type": "integer"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "doc": {
+          "$ref": "#/$defs/DocumentInfo"
+        },
+        "report_id": {
+          "title": "Report Id",
+          "type": "string"
+        },
+        "unknown_critical": {
+          "minimum": 0,
+          "title": "Unknown Critical",
+          "type": "integer"
+        },
+        "vendor_label": {
+          "title": "Vendor Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vendor_label",
+        "doc",
+        "report_id",
+        "counts",
+        "blocking",
+        "unknown_critical"
+      ],
+      "title": "VendorColumn",
+      "type": "object"
+    },
+    "Verdict": {
+      "description": "Outcome for one requirement against one document.",
+      "enum": [
+        "complies",
+        "deviates",
+        "missing",
+        "needs_review",
+        "not_applicable"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "matrix_id": {
+      "title": "Matrix Id",
+      "type": "string"
+    },
+    "reqset_id": {
+      "title": "Reqset Id",
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "$ref": "#/$defs/MatrixRow"
+      },
+      "title": "Rows",
+      "type": "array"
+    },
+    "run": {
+      "$ref": "#/$defs/RunMeta"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope_clauses": {
+      "items": {
+        "$ref": "#/$defs/ScopeClause"
+      },
+      "title": "Scope Clauses",
+      "type": "array"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "vendors": {
+      "items": {
+        "$ref": "#/$defs/VendorColumn"
+      },
+      "title": "Vendors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "matrix_id",
+    "reqset_id",
+    "vendors",
+    "rows",
+    "summary",
+    "run"
+  ],
+  "title": "VendorMatrix",
+  "type": "object"
+}

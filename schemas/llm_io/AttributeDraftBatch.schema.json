@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "AttributeDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/ConditionDraft"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "found": {
+          "title": "Found",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Note"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/Qualifier"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Exact words copied from that page. Null if not found.",
+          "title": "Quote"
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Max"
+        },
+        "value_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Text"
+        },
+        "variant_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Model or rating column the value belongs to, exactly as printed.",
+          "title": "Variant Label"
+        }
+      },
+      "required": [
+        "req_id",
+        "found",
+        "page",
+        "quote",
+        "value_text",
+        "value",
+        "value_max",
+        "unit",
+        "qualifier",
+        "conditions",
+        "variant_label",
+        "note"
+      ],
+      "title": "AttributeDraft",
+      "type": "object"
+    },
+    "ConditionDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "snake_case condition name, e.g. load_pct, ambient_c, altitude_m.",
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "ge",
+            "le",
+            "between"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "text": {
+          "description": "Condition exactly as written.",
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Max"
+        }
+      },
+      "required": [
+        "key",
+        "op",
+        "value",
+        "value_max",
+        "unit",
+        "text"
+      ],
+      "title": "ConditionDraft",
+      "type": "object"
+    },
+    "Qualifier": {
+      "description": "How a value is stated. 'typical' never satisfies a guaranteed requirement on its own.",
+      "enum": [
+        "exact",
+        "min",
+        "max",
+        "up_to",
+        "typical",
+        "nominal",
+        "range",
+        "unspecified"
+      ],
+      "title": "Qualifier",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "attributes": {
+      "items": {
+        "$ref": "#/$defs/AttributeDraft"
+      },
+      "title": "Attributes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "attributes"
+  ],
+  "title": "AttributeDraftBatch",
+  "type": "object"
+}

@@ -1,0 +1,97 @@
+{
+  "additionalProperties": false,
+  "description": "Dates Amber already knows. SpecProof never predicts lead times.",
+  "properties": {
+    "need_on_site_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Need On Site Date"
+    },
+    "order_by_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order By Date"
+    },
+    "package_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Package Id"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "quoted_lead_time_weeks": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quoted Lead Time Weeks"
+    },
+    "resubmittal_prep_days": {
+      "default": 7,
+      "minimum": 0,
+      "title": "Resubmittal Prep Days",
+      "type": "integer"
+    },
+    "review_cycle_days": {
+      "default": 14,
+      "minimum": 0,
+      "title": "Review Cycle Days",
+      "type": "integer"
+    },
+    "shipping_days": {
+      "default": 7,
+      "minimum": 0,
+      "title": "Shipping Days",
+      "type": "integer"
+    },
+    "submittal_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Submittal Date"
+    }
+  },
+  "required": [
+    "project_id"
+  ],
+  "title": "ProjectContext",
+  "type": "object"
+}

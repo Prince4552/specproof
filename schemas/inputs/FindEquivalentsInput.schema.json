@@ -1,0 +1,61 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "basis_of_design": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Basis Of Design"
+    },
+    "exclude_manufacturers": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclude Manufacturers",
+      "type": "array"
+    },
+    "known_lead_times_weeks": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Key 'Manufacturer|Product family'; caller-supplied only.",
+      "title": "Known Lead Times Weeks",
+      "type": "object"
+    },
+    "max_candidates": {
+      "default": 5,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "Max Candidates",
+      "type": "integer"
+    },
+    "need_on_site_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Need On Site Date"
+    },
+    "reqset_id": {
+      "title": "Reqset Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reqset_id"
+  ],
+  "title": "FindEquivalentsInput",
+  "type": "object"
+}

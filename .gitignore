@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Secrets (never commit)
+.env
+.env.local
+.env.production
+
+# Local state and third-party documents (never commit)
+var/
+data/raw/
+
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

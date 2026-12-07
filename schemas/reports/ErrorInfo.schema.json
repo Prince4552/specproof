@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "enum": [
+        "E_INVALID_INPUT",
+        "E_DOC_NOT_FOUND",
+        "E_PARSE_FAILED",
+        "E_BUDGET_EXCEEDED",
+        "E_LLM_UNAVAILABLE",
+        "E_REPLAY_MISS",
+        "E_CONTRACT_VIOLATION",
+        "E_INTERNAL"
+      ],
+      "title": "Code",
+      "type": "string"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "retryable": {
+      "title": "Retryable",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "retryable"
+  ],
+  "title": "ErrorInfo",
+  "type": "object"
+}

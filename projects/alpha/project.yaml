@@ -1,0 +1,49 @@
+# Project Alpha: a FICTIONAL hyperscale data-center build used for SpecProof demos and evaluation.
+# Not a real project. Dates are illustrative; the switchgear order-by date echoes the Kaya brief's
+# Project Alpha example ("ordered by 2027-03-15").
+project_id: alpha
+name: "Project Alpha (fictional)"
+description: >
+  Fictional hyperscale data hall with 480Y/277 V distribution. Used to give SpecProof realistic
+  procurement context (order-by and need-on-site dates) for schedule impact.
+
+packages:
+  - package_id: SWGR-480
+    title: "480 V low-voltage switchgear lineups for data hall 1"
+    spec_section: "26 23 00"
+    spec_source_id: UFGS-26-23-00
+    equipment_class: lv_switchgear
+    context:
+      submittal_date: 2026-12-08
+      review_cycle_days: 14
+      resubmittal_prep_days: 7
+      shipping_days: 7
+      order_by_date: 2027-03-15
+      need_on_site_date: 2027-12-15
+      # quoted_lead_time_weeks comes from each vendor submittal (or Amber); never predicted.
+
+  - package_id: UPS-480
+    title: "480 V static UPS systems for data hall 1"
+    spec_section: "26 33 53"
+    spec_source_id: UFGS-26-33-53
+    equipment_class: static_ups
+    context:
+      submittal_date: 2026-12-08
+      review_cycle_days: 14
+      resubmittal_prep_days: 7
+      shipping_days: 10
+      order_by_date: 2027-04-30
+      need_on_site_date: 2027-11-30
+
+  - package_id: GEN-HELDOUT
+    title: "2-3 MW standby diesel generator sets (held-out evaluation only)"
+    spec_section: "26 32 15"
+    spec_source_id: UFGS-26-32-15
+    equipment_class: diesel_genset
+    context:
+      submittal_date: 2026-12-08
+      review_cycle_days: 21
+      resubmittal_prep_days: 10
+      shipping_days: 14
+      order_by_date: 2027-02-28
+      need_on_site_date: 2028-01-31

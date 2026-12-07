@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "BaselineVerdict": {
+      "additionalProperties": false,
+      "description": "Output of the naive one-shot baseline used only in evaluation.",
+      "properties": {
+        "page": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Page"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quote"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "req_id": {
+          "title": "Req Id",
+          "type": "string"
+        },
+        "verdict": {
+          "enum": [
+            "complies",
+            "deviates",
+            "missing",
+            "needs_review",
+            "not_applicable"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "req_id",
+        "verdict",
+        "page",
+        "quote",
+        "reason"
+      ],
+      "title": "BaselineVerdict",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "verdicts": {
+      "items": {
+        "$ref": "#/$defs/BaselineVerdict"
+      },
+      "title": "Verdicts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "verdicts"
+  ],
+  "title": "BaselineBatch",
+  "type": "object"
+}

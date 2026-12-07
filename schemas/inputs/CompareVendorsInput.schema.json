@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "DocumentRef": {
+      "additionalProperties": false,
+      "description": "Point at a document in exactly one way.",
+      "properties": {
+        "content_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Raw file bytes, base64.",
+          "title": "Content Base64"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A document already ingested.",
+          "title": "Doc Id"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required with content_base64.",
+          "title": "Filename"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local path readable by the server.",
+          "title": "Path"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "https URL; downloaded and hashed.",
+          "title": "Url"
+        }
+      },
+      "title": "DocumentRef",
+      "type": "object"
+    },
+    "VendorDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/DocumentRef"
+        },
+        "vendor_label": {
+          "title": "Vendor Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vendor_label",
+        "document"
+      ],
+      "title": "VendorDocument",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/VendorDocument"
+      },
+      "maxItems": 8,
+      "minItems": 2,
+      "title": "Documents",
+      "type": "array"
+    },
+    "extract_scope_clauses": {
+      "default": true,
+      "title": "Extract Scope Clauses",
+      "type": "boolean"
+    },
+    "reqset_id": {
+      "title": "Reqset Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reqset_id",
+    "documents"
+  ],
+  "title": "CompareVendorsInput",
+  "type": "object"
+}

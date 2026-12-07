@@ -1,0 +1,63 @@
+{
+  "$defs": {
+    "LLMMode": {
+      "enum": [
+        "live",
+        "record",
+        "replay",
+        "auto"
+      ],
+      "title": "LLMMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "catalog_documents": {
+      "minimum": 0,
+      "title": "Catalog Documents",
+      "type": "integer"
+    },
+    "mode": {
+      "$ref": "#/$defs/LLMMode"
+    },
+    "models": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Models",
+      "type": "object"
+    },
+    "name": {
+      "const": "specproof",
+      "default": "specproof",
+      "title": "Name",
+      "type": "string"
+    },
+    "schema_version": {
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "schema_version",
+    "mode",
+    "models",
+    "catalog_documents",
+    "tools"
+  ],
+  "title": "ServerInfo",
+  "type": "object"
+}

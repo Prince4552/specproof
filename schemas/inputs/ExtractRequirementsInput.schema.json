@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "DocumentRef": {
+      "additionalProperties": false,
+      "description": "Point at a document in exactly one way.",
+      "properties": {
+        "content_base64": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Raw file bytes, base64.",
+          "title": "Content Base64"
+        },
+        "doc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A document already ingested.",
+          "title": "Doc Id"
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required with content_base64.",
+          "title": "Filename"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Local path readable by the server.",
+          "title": "Path"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "https URL; downloaded and hashed.",
+          "title": "Url"
+        }
+      },
+      "title": "DocumentRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "apply_overrides": {
+      "default": true,
+      "title": "Apply Overrides",
+      "type": "boolean"
+    },
+    "equipment_class": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Equipment Class"
+    },
+    "project_id": {
+      "default": "alpha",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "spec": {
+      "$ref": "#/$defs/DocumentRef"
+    },
+    "spec_section": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "e.g. '26 23 00'; detected if None.",
+      "title": "Spec Section"
+    }
+  },
+  "required": [
+    "spec"
+  ],
+  "title": "ExtractRequirementsInput",
+  "type": "object"
+}

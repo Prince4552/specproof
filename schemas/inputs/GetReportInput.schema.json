@@ -1,0 +1,14 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id"
+  ],
+  "title": "GetReportInput",
+  "type": "object"
+}

@@ -1,0 +1,288 @@
+{
+  "$defs": {
+    "ConditionDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "snake_case condition name, e.g. load_pct, ambient_c, altitude_m.",
+          "title": "Key",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "ge",
+            "le",
+            "between"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "text": {
+          "description": "Condition exactly as written.",
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Max"
+        }
+      },
+      "required": [
+        "key",
+        "op",
+        "value",
+        "value_max",
+        "unit",
+        "text"
+      ],
+      "title": "ConditionDraft",
+      "type": "object"
+    },
+    "Op": {
+      "description": "How a requirement's target is compared with the provided value.",
+      "enum": [
+        "ge",
+        "le",
+        "gt",
+        "lt",
+        "eq",
+        "between",
+        "one_of",
+        "contains_all",
+        "exists",
+        "is_true",
+        "supports",
+        "qualitative"
+      ],
+      "title": "Op",
+      "type": "string"
+    },
+    "Qualifier": {
+      "description": "How a value is stated. 'typical' never satisfies a guaranteed requirement on its own.",
+      "enum": [
+        "exact",
+        "min",
+        "max",
+        "up_to",
+        "typical",
+        "nominal",
+        "range",
+        "unspecified"
+      ],
+      "title": "Qualifier",
+      "type": "string"
+    },
+    "ReqCategory": {
+      "enum": [
+        "electrical_rating",
+        "performance",
+        "safety_listing",
+        "construction",
+        "environmental",
+        "controls_monitoring",
+        "documentation",
+        "testing",
+        "warranty_service",
+        "other"
+      ],
+      "title": "ReqCategory",
+      "type": "string"
+    },
+    "RequirementDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Values",
+          "type": "array"
+        },
+        "ambiguity": {
+          "description": "Flags: unresolved_bracket, as_indicated, drawing_reference, conflicting.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Ambiguity",
+          "type": "array"
+        },
+        "category": {
+          "$ref": "#/$defs/ReqCategory"
+        },
+        "checkable_from_product_data": {
+          "title": "Checkable From Product Data",
+          "type": "boolean"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/ConditionDraft"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "mandatory": {
+          "description": "True for 'shall', False for 'should'.",
+          "title": "Mandatory",
+          "type": "boolean"
+        },
+        "op": {
+          "$ref": "#/$defs/Op"
+        },
+        "paragraph_id": {
+          "description": "Paragraph number the quote comes from.",
+          "title": "Paragraph Id",
+          "type": "string"
+        },
+        "parameter": {
+          "description": "snake_case parameter, e.g. short_circuit_rating_ka.",
+          "title": "Parameter",
+          "type": "string"
+        },
+        "qualifier": {
+          "$ref": "#/$defs/Qualifier"
+        },
+        "quote": {
+          "description": "Exact words copied from that paragraph. No paraphrase.",
+          "title": "Quote",
+          "type": "string"
+        },
+        "text": {
+          "description": "The single requirement restated plainly.",
+          "title": "Text",
+          "type": "string"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "value_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value Max"
+        },
+        "value_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Target exactly as written, e.g. '100 kA'.",
+          "title": "Value Text"
+        }
+      },
+      "required": [
+        "paragraph_id",
+        "quote",
+        "text",
+        "category",
+        "parameter",
+        "op",
+        "value_text",
+        "value",
+        "value_max",
+        "unit",
+        "qualifier",
+        "allowed_values",
+        "conditions",
+        "mandatory",
+        "checkable_from_product_data",
+        "ambiguity"
+      ],
+      "title": "RequirementDraft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Notes"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/RequirementDraft"
+      },
+      "title": "Requirements",
+      "type": "array"
+    },
+    "skipped_paragraph_ids": {
+      "description": "Paragraphs with no product requirement.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Skipped Paragraph Ids",
+      "type": "array"
+    }
+  },
+  "required": [
+    "requirements",
+    "skipped_paragraph_ids",
+    "notes"
+  ],
+  "title": "RequirementDraftBatch",
+  "type": "object"
+}

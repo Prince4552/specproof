@@ -1,0 +1,20 @@
+# Project Alpha choices for bracketed options in the guide specs (e.g. "[480Y/277] [208Y/120] volts").
+# Claude Code drafts the choices in M6-T2 with status: draft. A person reviews them, then sets
+# status: approved and approved_by. SpecReader ignores this file until it is approved.
+status: draft
+approved_by: null
+approved_on: null
+context: "Fictional hyperscale data hall, 480Y/277 V distribution, indoor electrical rooms, continuous critical load."
+
+sections:
+  "26 23 00":
+    source_id: UFGS-26-23-00
+    choices: []
+    # - paragraph_id: "2.x.x"
+    #   original_text: "[option A] [option B]"
+    #   chosen_text: "option A"
+    #   rationale: "One line: why this fits a 480 V data hall."
+
+  "26 33 53":
+    source_id: UFGS-26-33-53
+    choices: []
