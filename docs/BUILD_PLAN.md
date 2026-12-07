@@ -93,7 +93,7 @@ Goal: the shared data contract every lane builds against, reviewed, completed an
 
 - [x] M1-T1 Review `src/specproof/contracts/` against `docs/PRD.md` §5 and `docs/CONTRACTS.md`. For each functional requirement, confirm a field carries it. Fix gaps now; update `examples.py` and the doc in the same commit.
 - [x] M1-T2 `uv run specproof export-schemas`; commit `schemas/`. Add a CI step that regenerates schemas and fails on `git diff --exit-code schemas/`.
-- [ ] M1-T3 `errors.py`: `SpecProofError` base plus one subclass per `ErrorInfo.code`, each with `retryable`. `config.py`: pydantic-settings reading the variables in `.env.example` (paths default to `./var` and `./data/raw` when unset). Tests.
+- [x] M1-T3 `errors.py`: `SpecProofError` base plus one subclass per `ErrorInfo.code`, each with `retryable`. `config.py`: pydantic-settings reading the variables in `.env.example` (paths default to `./var` and `./data/raw` when unset). Tests.
 - [ ] M1-T4 `store.py`: content-addressed store (put bytes → `DocumentInfo` with `doc_id` from sha256; paths for pages/paragraphs/tables/renders; save/load JSON artifacts by id with atomic writes: temp file + rename, safe for parallel lanes). Tests with temp dirs.
 - [ ] M1-T5 Extend mypy `files` to `contracts`, `config.py`, `store.py`, `errors.py`; strict passes.
 - [ ] M1-T6 Mark ADR-0002 and ADR-0005 Accepted; write "Contracts frozen at v0.1.0" in STATUS.
