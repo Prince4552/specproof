@@ -122,8 +122,8 @@ Lane: B · Branch: `m3-llm-layer` · Depends on: M1 · Time box: 2 h · Tag: `v0
 
 Goal: one gateway for every model call, with typed outputs, replay, cost, budget and audit.
 
-- [ ] M3-T1 `llm/provider.py`: `LLMProvider.parse(role, system, messages, output_model, max_tokens) -> ParsedResult(obj, usage, model, latency_ms)`. `OllamaProvider` (default, free, local; see AUTOPILOT §1 and ADR-0007) via httpx and `/api/chat` with a JSON-schema `format`; `AnthropicProvider` kept optional. Tenacity retries with jitter.
-- [ ] M3-T2 Validation and repair: pydantic validation of every response, one repair retry with the error message; long prompts trimmed to retrieved pages to fit `num_ctx`.
+- [x] M3-T1 `llm/provider.py`: `LLMProvider.parse(role, system, messages, output_model, max_tokens) -> ParsedResult(obj, usage, model, latency_ms)`. `OllamaProvider` (default, free, local; see AUTOPILOT §1 and ADR-0007) via httpx and `/api/chat` with a JSON-schema `format`; `AnthropicProvider` kept optional. Tenacity retries with jitter.
+- [x] M3-T2 Validation and repair: pydantic validation of every response, one repair retry with the error message; long prompts trimmed to retrieved pages to fit `num_ctx`.
 - [ ] M3-T3 `llm/router.py`: role → model from `config/models.yaml`, with per-role parameters.
 - [ ] M3-T4 `llm/cache.py` record/replay: key = sha256(provider, model, prompt name+version, system, messages, output schema JSON, params). Entries in `$SPECPROOF_VAR_DIR/llm_cache/`; `specproof replay export --run <run_id>` copies a run's entries to `fixtures/llm_replay/`. Modes `live|record|replay|auto` from `SPECPROOF_LLM_MODE`. Atomic writes. A replay miss raises `E_REPLAY_MISS` naming the prompt and key.
 - [ ] M3-T5 `llm/cost.py`: prices from `config/pricing.yaml` (Haiku 5.5 tiered by prompt length); per-call cost; `RunMeter` → `RunMeta`.
