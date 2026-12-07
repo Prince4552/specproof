@@ -126,7 +126,7 @@ Goal: one gateway for every model call, with typed outputs, replay, cost, budget
 - [x] M3-T2 Validation and repair: pydantic validation of every response, one repair retry with the error message; long prompts trimmed to retrieved pages to fit `num_ctx`.
 - [x] M3-T3 `llm/router.py`: role → model from `config/models.yaml`, with per-role parameters.
 - [x] M3-T4 `llm/cache.py` record/replay: key = sha256(provider, model, prompt name+version, system, messages, output schema JSON, params). Entries in `$SPECPROOF_VAR_DIR/llm_cache/`; `specproof replay export --run <run_id>` copies a run's entries to `fixtures/llm_replay/`. Modes `live|record|replay|auto` from `SPECPROOF_LLM_MODE`. Atomic writes. A replay miss raises `E_REPLAY_MISS` naming the prompt and key.
-- [ ] M3-T5 `llm/cost.py`: prices from `config/pricing.yaml` (Haiku 5.5 tiered by prompt length); per-call cost; `RunMeter` → `RunMeta`.
+- [x] M3-T5 `llm/cost.py`: prices from `config/pricing.yaml` (Haiku 5.5 tiered by prompt length); per-call cost; `RunMeter` → `RunMeta`.
 - [ ] M3-T6 `llm/budget.py`: per-run cap `SPECPROOF_MAX_USD_PER_RUN`; projected cost checked before each call; `E_BUDGET_EXCEEDED`.
 - [ ] M3-T7 `llm/audit.py`: JSON lines in `$SPECPROOF_VAR_DIR/runs/<run_id>/audit.jsonl` (time, role, model, prompt+version, cache key, tokens, cost, latency, replay hit, validation retries). Hashes only: never document text or keys.
 - [ ] M3-T8 `prompts/` loader: markdown with front matter (`name`, `version`, `role`), jinja2 rendering, documents wrapped in `<document id="…" page="…">` tags, shared untrusted-content preamble in every system prompt.
