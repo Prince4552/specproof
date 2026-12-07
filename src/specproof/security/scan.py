@@ -93,13 +93,27 @@ def scan_pdf(
         flags.append(SecurityFlag(kind=kind, detail=detail, source=src))
 
     try:
-        for pno, page in enumerate(doc, start=1):
+        for pno in range(1, doc.page_count + 1):
+            page = doc[pno - 1]
             fills = [
                 (pymupdf.Rect(d["rect"]), tuple(d.get("fill") or ()))
                 for d in page.get_drawings()
                 if d.get("fill") is not None
             ]
             page_rect = page.rect
+            # Text drawn outside the page box is dropped by get_text(); the trace keeps it.
+            for trace in page.get_texttrace():
+                tb = pymupdf.Rect(trace["bbox"])
+                if not tb.intersects(page_rect):
+                    off_text = "".join(chr(ch[0]) for ch in trace.get("chars", ())).strip()
+                    if off_text:
+                        add(
+                            SecurityFlagKind.HIDDEN_TEXT,
+                            "text placed outside the page",
+                            pno,
+                            off_text,
+                            [float(v) for v in trace["bbox"]],
+                        )
             data = page.get_text("dict")
             for block in data.get("blocks", []):
                 for line in block.get("lines", []):
@@ -135,25 +149,61 @@ def scan_pdf(
                                 text,
                                 bbox,
                             )
-            plain = page.get_text("text")
-            for label, pattern in INSTRUCTION_PATTERNS:
-                for m in pattern.finditer(plain):
-                    line_start = plain.rfind("\n", 0, m.start()) + 1
-                    line_end = plain.find("\n", m.end())
-                    quote = " ".join(
-                        plain[line_start : line_end if line_end >= 0 else None].split()
-                    )
-                    hits = page.search_for(m.group(0)[:60])
-                    bbox = [float(v) for v in hits[0]] if hits else None
-                    add(
-                        SecurityFlagKind.INSTRUCTION_LIKE_TEXT,
-                        f"instruction-like text ({label})",
-                        pno,
-                        quote,
-                        bbox,
-                    )
+            for label, quote, phrase in instruction_hits(page.get_text("text")):
+                hits = page.search_for(phrase[:40])
+                hit_box = [float(v) for v in hits[0]] if hits else None
+                add(
+                    SecurityFlagKind.INSTRUCTION_LIKE_TEXT,
+                    f"instruction-like text ({label})",
+                    pno,
+                    quote,
+                    hit_box,
+                )
     finally:
         doc.close()
+    return flags
+
+
+def instruction_hits(text: str) -> list[tuple[str, str, str]]:
+    """(label, sentence, matched phrase) for instruction-like text. Whitespace is collapsed
+    first, so phrases wrapped across lines are still found."""
+    flat = " ".join(text.split())
+    hits = []
+    for label, pattern in INSTRUCTION_PATTERNS:
+        for m in pattern.finditer(flat):
+            start = flat.rfind(". ", 0, m.start())
+            start = 0 if start < 0 else start + 2
+            end = flat.find(". ", m.end())
+            stop = end + 1 if end >= 0 else min(len(flat), m.end() + 120)
+            hits.append((label, flat[start:stop].strip()[:300], m.group(0)))
+    return hits
+
+
+def scan_text(
+    text: str, doc_id: str, file_name: str, *, revision: str | None = None
+) -> list[SecurityFlag]:
+    """Instruction-like text in documents without page geometry (DOCX)."""
+    flags: list[SecurityFlag] = []
+    seen: set[str] = set()
+    for label, quote, _phrase in instruction_hits(text):
+        if quote in seen:
+            continue
+        seen.add(quote)
+        src = SourceRef(
+            doc_id=doc_id,
+            file_name=file_name,
+            page=None,
+            quote=quote or "(empty)",
+            match_score=100.0,
+            doc_revision=revision,
+        )
+        flags.append(
+            SecurityFlag(
+                kind=SecurityFlagKind.INSTRUCTION_LIKE_TEXT,
+                detail=f"instruction-like text ({label})",
+                source=src,
+            )
+        )
     return flags
 
 

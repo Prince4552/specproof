@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from specproof.contracts import Evidence, SourceRef
 from specproof.errors import InvalidInputError
-from specproof.ingest.locate import locate_on_page
+from specproof.ingest.locate import locate_on_page, words_in_box
 from specproof.ingest.pipeline import load_pages
 from specproof.ingest.render import png_base64, render_crop
 from specproof.store import Store
@@ -23,14 +23,17 @@ def get_evidence(
     if page not in pages:
         raise InvalidInputError(f"{doc_id} has no page {page}")
     pdata = pages[page]
-    score = 100.0
-    text = quote or ""
     if quote:
         loc = locate_on_page(pdata, quote)
         if loc is None:
             raise InvalidInputError(f"quote not found on page {page} of {info.file_name}")
-        bbox, score = loc.bbox, loc.score
-    elif bbox is None:
+        bbox, score, text = loc.bbox, loc.score, loc.page_quote  # verbatim page words
+    elif bbox is not None:
+        text = words_in_box(pdata, bbox)
+        if not text:
+            raise InvalidInputError(f"no text inside the box on page {page}")
+        score = 100.0
+    else:
         raise InvalidInputError("give a quote or a bbox")
     excerpt = " ".join(pdata.text.split())
     if quote:
@@ -42,7 +45,7 @@ def get_evidence(
         doc_id=doc_id,
         file_name=info.file_name,
         page=None if pdata.virtual else page,
-        quote=(text or excerpt[:200])[:600],
+        quote=text[:600],
         bbox=bbox,
         match_score=score,
         url=info.url,

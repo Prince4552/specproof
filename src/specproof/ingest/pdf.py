@@ -17,7 +17,7 @@ def open_pdf(source: Path | bytes) -> pymupdf.Document:
         if isinstance(source, bytes):
             return pymupdf.open(stream=source, filetype="pdf")
         return pymupdf.open(str(source))
-    except (RuntimeError, ValueError, pymupdf.FileDataError) as exc:  # type: ignore[attr-defined]
+    except (RuntimeError, ValueError, pymupdf.FileDataError) as exc:
         raise ParseFailedError(f"cannot open PDF: {exc}") from exc
 
 
@@ -26,7 +26,8 @@ def parse_pdf(source: Path | bytes) -> list[PageData]:
     doc = open_pdf(source)
     pages: list[PageData] = []
     try:
-        for i, page in enumerate(doc, start=1):
+        for i in range(1, doc.page_count + 1):
+            page = doc[i - 1]
             words = [
                 Word(
                     text=str(w[4]),

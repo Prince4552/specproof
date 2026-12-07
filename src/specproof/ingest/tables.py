@@ -19,7 +19,8 @@ def extract_tables(source: Path | bytes) -> list[Table]:
     doc = open_pdf(source)
     tables: list[Table] = []
     try:
-        for pno, page in enumerate(doc, start=1):
+        for pno in range(1, doc.page_count + 1):
+            page = doc[pno - 1]
             try:
                 found = page.find_tables()
             except Exception as exc:  # pragma: no cover - PyMuPDF edge cases

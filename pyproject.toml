@@ -64,4 +64,8 @@ python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
-files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py", "src/specproof/llm"]
+# PyMuPDF is only partly typed: allow its untyped calls in the PDF modules.
+overrides = [
+  { module = ["specproof.ingest.*", "specproof.security.*"], disallow_untyped_calls = false, warn_return_any = false },
+]
+files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py", "src/specproof/llm", "src/specproof/ingest", "src/specproof/security"]

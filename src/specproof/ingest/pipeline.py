@@ -14,7 +14,7 @@ from specproof.ingest.models import PageData, Paragraph, SpecMeta, Table
 from specproof.ingest.pdf import parse_pdf
 from specproof.ingest.spec_paragraphs import parse_spec
 from specproof.ingest.tables import extract_tables
-from specproof.security.scan import scan_pdf
+from specproof.security.scan import scan_pdf, scan_text
 from specproof.store import Store, atomic_write_text, read_jsonl, write_jsonl
 
 
@@ -42,7 +42,10 @@ def ingest_bytes(
     ext = check_supported(file_name)
     info = store.put_document(data, file_name, role, **meta)
     doc_id = info.doc_id
-    if not force and store.pages_path(doc_id).exists() and store.flags_path(doc_id).exists():
+    have_all = store.pages_path(doc_id).exists() and store.flags_path(doc_id).exists()
+    if role == DocRole.SPEC and not store.paragraphs_path(doc_id).exists():
+        have_all = False  # first seen with another role: parse the spec structure now
+    if not force and have_all:
         return summarize(store, info)
     pages = parse_pdf(data) if ext == ".pdf" else parse_docx(data)
     write_jsonl(store.pages_path(doc_id), pages)
@@ -55,7 +58,10 @@ def ingest_bytes(
         )
     tables = extract_tables(data) if ext == ".pdf" else []
     write_jsonl(store.tables_path(doc_id), tables)
-    flags = scan_pdf(data, doc_id, info.file_name, revision=info.revision) if ext == ".pdf" else []
+    if ext == ".pdf":
+        flags = scan_pdf(data, doc_id, info.file_name, revision=info.revision)
+    else:
+        flags = scan_text(pages[0].text, doc_id, info.file_name, revision=info.revision)
     atomic_write_text(
         store.flags_path(doc_id), json.dumps([f.model_dump(mode="json") for f in flags], indent=1)
     )

@@ -54,10 +54,16 @@ def normalize_word(word: str) -> str:
 
 
 def numbers_in(text: str) -> list[str]:
-    """Numbers as canonical strings: '65,000' -> '65000', '0.25' -> '0.25', '96.50' -> '96.5'."""
+    """Numbers as canonical strings: '65,000' -> '65000', '96.50' -> '96.5', '-20' -> '-20'."""
     out = []
-    for m in _NUM.finditer(unicodedata.normalize("NFKC", text)):
+    t = unicodedata.normalize("NFKC", text).replace("−", "-")
+    for m in _NUM.finditer(t):
         raw = m.group(0)
+        # A minus sign directly before the number, not part of a range like "0-40" / "0 - 40".
+        before = t[: m.start()]
+        negative = bool(re.search(r"(?:^|[^0-9A-Za-z)])-$", before)) and not re.search(
+            r"\d\s+-$", before
+        )
         # A comma followed by exactly three digits is a thousands separator.
         s = re.sub(r",(?=\d{3}(?:\D|$))", "", raw).replace(",", ".")
         if "." in s:
@@ -65,7 +71,7 @@ def numbers_in(text: str) -> list[str]:
         s = s.lstrip("0") or "0"
         if s.startswith("."):
             s = "0" + s
-        out.append(s)
+        out.append(f"-{s}" if negative and s != "0" else s)
     return out
 
 
