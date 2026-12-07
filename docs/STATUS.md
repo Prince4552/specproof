@@ -18,6 +18,7 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 3. M2 ingest.
 
 ## Waiting on human
+- **Fix `.env` (2 min).** Settings read from `.env` show `SPECPROOF_PROVIDER=anthropic` and an empty `SPECPROOF_LOCAL_MODEL` (it looks copied from the older template). Open `.env` in a text editor and set `SPECPROOF_PROVIDER=ollama` and `SPECPROOF_LOCAL_MODEL=qwen3:8b`. Overnight, the autopilot passed these two values as shell variables, so only the free local model was used; the Anthropic adapter is disabled in code anyway.
 - **Install the GitHub CLI (`gh`).** The `gh` on PATH is an unrelated Python package (`pip`'s "gh" 0.0.4), so the autopilot could not create PRs, issues, labels or milestones, or watch CI. Fix (5 min): `winget install --id GitHub.cli`, open a new terminal, `gh auth login`, then `bash scripts/bootstrap_github.sh specproof` (adds labels, milestones and tracking issues; the repo already exists and stays private). Until then, each milestone branch is pushed and squash-merged into `main` locally after local checks pass, then tagged. The milestone branches stay on GitHub so you can open PRs for the record afterwards.
 - **Check CI on GitHub.** Open https://github.com/Prince4552/specproof/actions and confirm the CI runs are green (the autopilot can't read Actions for a private repo without `gh`).
 
