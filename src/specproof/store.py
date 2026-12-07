@@ -10,6 +10,7 @@ Writes are atomic (temp file + rename), so parallel processes never see half a f
 from __future__ import annotations
 
 import os
+import re
 import tempfile
 import time
 from collections.abc import Iterable
@@ -20,9 +21,13 @@ from pydantic import BaseModel
 
 from specproof.contracts import DocRole, DocumentInfo
 from specproof.contracts.ids import doc_id_from_sha256, sha256_bytes
+from specproof.contracts.models import DOC_ID_PATTERN
 from specproof.errors import DocNotFoundError, InvalidInputError
 
 M = TypeVar("M", bound=BaseModel)
+
+_DOC_ID_RE = re.compile(DOC_ID_PATTERN.strip("^$"))
+_RESERVED_META = {"doc_id", "sha256", "file_name", "role"}
 
 ARTIFACT_KINDS = (
     "reqsets",
@@ -82,6 +87,9 @@ class Store:
     # -- documents ---------------------------------------------------------
 
     def document_dir(self, doc_id: str) -> Path:
+        """Folder of one document; rejects anything that is not a `doc_<16 hex>` id."""
+        if not _DOC_ID_RE.fullmatch(doc_id or ""):
+            raise InvalidInputError(f"bad document id {doc_id!r}")
         return self.root / "documents" / doc_id
 
     def put_document(
@@ -97,14 +105,17 @@ class Store:
         sha = sha256_bytes(data)
         doc_id = doc_id_from_sha256(sha)
         ddir = self.document_dir(doc_id)
+        reserved = _RESERVED_META & set(meta)
+        if reserved:
+            raise InvalidInputError(f"metadata may not set {sorted(reserved)}")
         ext = Path(file_name).suffix.lower() or ".bin"
-        original = ddir / f"original{ext}"
-        if not original.exists():
-            atomic_write_bytes(original, data)
+        if not any(ddir.glob("original.*")):
+            atomic_write_bytes(ddir / f"original{ext}", data)
         given = {k: v for k, v in meta.items() if v is not None}
         if self.has_document(doc_id):
-            # Same bytes seen before: keep the first registration, add any new metadata.
-            data_ = self.get_document(doc_id).model_dump() | given
+            # Same bytes seen before: keep the first registration, only fill unset fields.
+            data_ = self.get_document(doc_id).model_dump()
+            data_ |= {k: v for k, v in given.items() if data_.get(k) in (None, "", False)}
             info = DocumentInfo.model_validate(data_)
         else:
             info = DocumentInfo.model_validate(
@@ -189,7 +200,10 @@ class Store:
 
     def save_text(self, kind: str, name: str, text: str) -> Path:
         """Side files such as rendered reports (`<id>.md`, `<id>.html`)."""
-        path = self.root / kind / name
+        stem, _, ext = name.rpartition(".")
+        if not stem or not ext.isalnum():
+            raise InvalidInputError(f"bad side-file name {name!r}")
+        path = self.artifact_path(kind, stem).with_suffix(f".{ext}")
         atomic_write_text(path, text)
         return path
 

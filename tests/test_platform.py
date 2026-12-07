@@ -109,3 +109,31 @@ def test_atomic_writes_under_threads(tmp_path: Path) -> None:
     text = path.read_text()
     assert len(text) == 1000 and len(set(text)) == 1
     assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_store_rejects_path_traversal(tmp_path: Path) -> None:
+    store = Store(tmp_path)
+    for bad in ("../../x", "doc_../../etc", "", "doc_ZZZZZZZZZZZZZZZZ"):
+        with pytest.raises(InvalidInputError):
+            store.get_document(bad)
+    with pytest.raises(InvalidInputError):
+        store.save_text("reports", "../x.html", "x")
+    with pytest.raises(InvalidInputError):
+        store.save_text("nope", "x.html", "x")
+    assert store.save_text("reports", "rpt_1.html", "<p>").name == "rpt_1.html"
+
+
+def test_store_metadata_keeps_first_registration(tmp_path: Path) -> None:
+    store = Store(tmp_path)
+    a = store.put_document(b"bytes", "a.pdf", DocRole.CATALOG, manufacturer="First")
+    b = store.put_document(b"bytes", "b.PDF", DocRole.SPEC, manufacturer="Second", revision="R1")
+    assert b.manufacturer == "First" and b.revision == "R1"
+    assert b.file_name == "a.pdf" and b.role == DocRole.CATALOG
+    assert len(list(store.document_dir(a.doc_id).glob("original.*"))) == 1
+    with pytest.raises(InvalidInputError):
+        store.put_document(b"bytes", "a.pdf", DocRole.SPEC, sha256="0" * 64)
+
+
+def test_raw_dir_when_data_dir_is_raw(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("SPECPROOF_DATA_DIR", str(tmp_path / "raw"))
+    assert Settings(_env_file=None).raw_dir == tmp_path / "raw"  # type: ignore[call-arg]

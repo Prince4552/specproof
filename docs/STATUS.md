@@ -4,9 +4,9 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 
 ## Now
 - **Time (IST):** 2026-12-08, overnight autopilot (docs/AUTOPILOT.md)
-- **Branch:** main
-- **Milestone:** M1 contracts freeze (branch m1-contracts). **Contracts frozen at v0.1.0.**
-- **In progress:** M1 contracts freeze
+- **Branch:** main (M1 merged)
+- **Milestone:** M1 done: package v0.1.0, `SCHEMA_VERSION` 1.0 frozen. Next: M3.
+- **In progress:** M3 LLM layer
 
 ## Done
 - Kit: docs, Claude Code config, GitHub automation, data sources, contracts as code.

@@ -63,4 +63,4 @@ jobs:
       - run: uv sync --frozen
       - run: uv run specproof export-schemas
       - name: Fail on stale schemas
-        run: git diff --exit-code schemas/
+        run: git add -N schemas/ && git diff --exit-code schemas/
