@@ -14,8 +14,16 @@ from pydantic import BaseModel
 from specproof.contracts import llm_io, mcp_io, models
 
 FORBIDDEN_KEYWORDS = ("oneOf", "not", "patternProperties")
-STRIPPED_BY_SDK = ("minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum",
-                   "minLength", "maxLength", "pattern", "maxItems")
+STRIPPED_BY_SDK = (
+    "minimum",
+    "maximum",
+    "exclusiveMinimum",
+    "exclusiveMaximum",
+    "minLength",
+    "maxLength",
+    "pattern",
+    "maxItems",
+)
 
 REPORT_MODELS: tuple[type[BaseModel], ...] = (
     models.RequirementSet,
@@ -105,7 +113,9 @@ def structured_output_issues(model: type[BaseModel]) -> tuple[list[str], list[st
         required = set(body.get("required", []))
         missing = sorted(set(props) - required)
         if missing:
-            issues.append(f"$defs/{name}: optional fields {missing} (make them required + nullable)")
+            issues.append(
+                f"$defs/{name}: optional fields {missing} (make them required + nullable)"
+            )
     top_props = schema.get("properties", {})
     top_missing = sorted(set(top_props) - set(schema.get("required", [])))
     if top_missing:

@@ -8,6 +8,7 @@ Never use these as eval data or as answers.
 from datetime import UTC, date, datetime
 
 from specproof.contracts.enums import (
+    STAMP_LABELS,
     BackCheckStatus,
     DecidedBy,
     DocRole,
@@ -20,7 +21,6 @@ from specproof.contracts.enums import (
     SecurityFlagKind,
     Severity,
     Stamp,
-    STAMP_LABELS,
     Verdict,
 )
 from specproof.contracts.models import (
@@ -388,7 +388,9 @@ def example_review_draft() -> ReviewDraft:
 
 
 def example_evidence() -> Evidence:
-    return Evidence(source=EVIDENCE_REF, page_text_excerpt="… Short-circuit withstand rating: 65 kA …")
+    return Evidence(
+        source=EVIDENCE_REF, page_text_excerpt="… Short-circuit withstand rating: 65 kA …"
+    )
 
 
 def example_server_info() -> ServerInfo:

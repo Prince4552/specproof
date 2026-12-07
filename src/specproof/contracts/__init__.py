@@ -67,6 +67,8 @@ from specproof.contracts.models import (
 )
 
 __all__ = [
+    "SCHEMA_VERSION",
+    "STAMP_LABELS",
     "BackCheckItem",
     "BackCheckReport",
     "BackCheckStatus",
@@ -109,8 +111,6 @@ __all__ = [
     "ReviewDraft",
     "ReviewerComment",
     "RunMeta",
-    "SCHEMA_VERSION",
-    "STAMP_LABELS",
     "ScheduleImpact",
     "ScopeClause",
     "ScopeClauseKind",

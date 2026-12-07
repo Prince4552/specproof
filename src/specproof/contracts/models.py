@@ -353,7 +353,9 @@ class Candidate(Contract):
     confidence: float = Field(ge=0, le=1)
     why_matches: list[str] = Field(default_factory=list)
     why_falls_short: list[str] = Field(default_factory=list)
-    lead_time_weeks: float | None = Field(default=None, description="Only if the caller supplied it.")
+    lead_time_weeks: float | None = Field(
+        default=None, description="Only if the caller supplied it."
+    )
     lead_time_source: str | None = None
 
 
@@ -444,7 +446,9 @@ class ReviewDraft(Contract):
 class Evidence(Contract):
     source: SourceRef
     page_text_excerpt: str
-    image_png_base64: str | None = Field(default=None, description="Page crop with the quote boxed.")
+    image_png_base64: str | None = Field(
+        default=None, description="Page crop with the quote boxed."
+    )
 
 
 class ServerInfo(Contract):

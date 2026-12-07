@@ -27,9 +27,11 @@ ALLOWED_FILES = {"scripts/check_secrets.py"}  # contains the patterns themselves
 
 
 def git_files(all_files: bool) -> list[str]:
-    cmd = ["git", "ls-files", "-z"] if all_files else [
-        "git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"
-    ]
+    cmd = (
+        ["git", "ls-files", "-z"]
+        if all_files
+        else ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]
+    )
     out = subprocess.run(cmd, capture_output=True, check=True).stdout
     return [p for p in out.decode("utf-8", "replace").split("\0") if p]
 
