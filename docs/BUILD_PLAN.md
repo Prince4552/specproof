@@ -113,7 +113,7 @@ Goal: turn any spec or product PDF into pages, words with boxes, paragraphs, tab
 - [x] M2-T6 `ingest/render.py`: crop around a bbox with padding at 2× zoom, draw the highlight box, return PNG bytes/base64; cache renders in the store.
 - [x] M2-T7 `security/scan.py`: hidden text (white or near-background fill, font size < 2 pt, outside the page box) and instruction-like text (regex list: "ignore (all|previous) instructions", "as an AI", "mark … as compliant", "system prompt", "you are now", messages addressed to reviewers/bots). Store `SecurityFlag`s with the document.
 - [x] M2-T8 CLI: `specproof ingest <file> [--role spec|submittal|catalog|proposal]` prints `DocumentInfo` and counts (pages, paragraphs, tables, flags); `specproof evidence --doc <id> --page N --quote "…" [--out crop.png]`.
-- [ ] M2-T9 Tests: reportlab fixtures for hyphenation across lines, the "ﬁ" ligature, a 3-column rating table, white hidden text and a 1 pt font; locator, paragraph-parser and scan tests.
+- [x] M2-T9 Tests: reportlab fixtures for hyphenation across lines, the "ﬁ" ligature, a 3-column rating table, white hidden text and a 1 pt font; locator, paragraph-parser and scan tests.
 
 Done when: `uv run specproof ingest tests/fixtures/pdf/table_variants.pdf --role submittal` shows at least one table, the hidden-text fixture raises a flag, and locator tests pass.
 
