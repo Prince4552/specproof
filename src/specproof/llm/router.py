@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -46,8 +45,6 @@ class Router:
             ocfg = self.config.get("ollama", {}) or {}
             choice = (self.config.get("roles", {}) or {}).get(role, "local")
             model = self.settings.local_model if choice == "local" else str(choice)
-            if choice == "local" and ocfg.get("model_env"):
-                model = os.environ.get(str(ocfg["model_env"]), model) or model
             options = {**(ocfg.get("options") or {})}
             options["num_ctx"] = self.settings.num_ctx or options.get("num_ctx", 16384)
             params: dict[str, Any] = {"options": options, "think": ocfg.get("think", False)}

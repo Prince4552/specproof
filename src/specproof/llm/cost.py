@@ -14,6 +14,7 @@ import yaml
 from specproof.config import REPO_ROOT
 from specproof.contracts import LLMMode, RunMeta
 from specproof.contracts.ids import run_id as new_run_id
+from specproof.errors import InvalidInputError
 
 PRICING_YAML = REPO_ROOT / "config" / "pricing.yaml"
 
@@ -37,7 +38,10 @@ def call_cost(
         return 0.0
     entry = (pricing.get(provider) or {}).get(model)
     if not entry:
-        return 0.0
+        raise InvalidInputError(
+            f"no price for {provider}/{model} in config/pricing.yaml; "
+            "refusing an unmetered paid call"
+        )
     rates = entry
     for tier in entry.get("tiers", []) or []:
         limit = tier.get("max_prompt_tokens")

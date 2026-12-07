@@ -17,7 +17,13 @@ from pydantic import BaseModel, ValidationError
 
 from specproof.config import Settings, get_settings
 from specproof.contracts import LLMMode, RunMeta
-from specproof.errors import ContractViolationError, ReplayMissError, SpecProofError
+from specproof.errors import (
+    ContractViolationError,
+    InternalError,
+    InvalidInputError,
+    ReplayMissError,
+    SpecProofError,
+)
 from specproof.llm.audit import AuditLog, AuditRecord, messages_digest, sha256_text
 from specproof.llm.budget import BudgetGuard
 from specproof.llm.cache import CacheEntry, LLMCache, cache_key
@@ -108,6 +114,8 @@ class LLMGateway:
         prompt = load_prompt(prompt_name)
         route = self._route(role or prompt.role)
         vars_ = dict(variables or {})
+        if documents is not None and "documents" in vars_:
+            raise InvalidInputError("pass documents as `documents` or in variables, not both")
         if documents is not None:
             sys0, user0 = prompt.render(**vars_, documents="")
             num_ctx = int(route.params.get("options", {}).get("num_ctx", self.settings.num_ctx))
@@ -130,7 +138,7 @@ class LLMGateway:
             max_tokens=max_tokens,
             params={**route.params, "_prompt": prompt_name},
         )
-        return req, route, prompt.version
+        return req, route, prompt.full_version
 
     async def parse(
         self,
@@ -222,7 +230,8 @@ class LLMGateway:
         try:
             async with self._sem:
                 result: ParsedResult[T] = await self.provider.parse(req, output_model)
-        except SpecProofError as exc:
+        except Exception as exc:
+            code = exc.code if isinstance(exc, SpecProofError) else InternalError.code
             self.audit.write(
                 AuditRecord(
                     **base,
@@ -232,7 +241,7 @@ class LLMGateway:
                     latency_ms=0,
                     replay_hit=False,
                     validation_retries=0,
-                    error=exc.code,
+                    error=code,
                 )
             )
             raise

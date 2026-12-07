@@ -13,8 +13,8 @@ class BudgetGuard:
 
     def check(self, spent_usd: float, projected_call_usd: float) -> None:
         """Raise `BudgetExceededError` if this call could push the run over the cap."""
-        if self.max_usd <= 0:
-            return
+        if projected_call_usd <= 0 and spent_usd <= self.max_usd:
+            return  # free local calls never hit the cap
         if spent_usd + projected_call_usd > self.max_usd:
             raise BudgetExceededError(
                 f"run budget ${self.max_usd:.2f} would be exceeded "

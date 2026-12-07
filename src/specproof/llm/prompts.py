@@ -29,6 +29,7 @@ import yaml
 from specproof.errors import InvalidInputError
 
 PROMPTS_DIR = Path(__file__).resolve().parents[1] / "prompts"
+PREAMBLE_VERSION = "1"  # bump when prompts/_preamble.md changes
 CHARS_PER_TOKEN = 3.5  # conservative estimate for budgeting context
 
 _env = jinja2.Environment(
@@ -59,6 +60,11 @@ class Prompt:
         user = _env.from_string(self.user_template).render(**variables).strip()
         preamble = _preamble()
         return (f"{preamble}\n\n{system}" if preamble else system), user
+
+    @property
+    def full_version(self) -> str:
+        """Prompt version plus the shared preamble version, e.g. '1+p1'."""
+        return f"{self.version}+p{PREAMBLE_VERSION}"
 
 
 def _parse(text: str, source: str) -> Prompt:
@@ -98,7 +104,10 @@ def load_prompt(name: str, prompts_dir: Path = PROMPTS_DIR) -> Prompt:
 @lru_cache(maxsize=1)
 def _preamble() -> str:
     path = PROMPTS_DIR / "_preamble.md"
-    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
+    if not path.exists():
+        return ""
+    text = re.sub(r"<!--.*?-->", "", path.read_text(encoding="utf-8"), flags=re.S)
+    return text.strip()
 
 
 def _neutralize(text: str) -> str:
