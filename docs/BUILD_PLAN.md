@@ -130,7 +130,7 @@ Goal: one gateway for every model call, with typed outputs, replay, cost, budget
 - [x] M3-T6 `llm/budget.py`: per-run cap `SPECPROOF_MAX_USD_PER_RUN`; projected cost checked before each call; `E_BUDGET_EXCEEDED`.
 - [x] M3-T7 `llm/audit.py`: JSON lines in `$SPECPROOF_VAR_DIR/runs/<run_id>/audit.jsonl` (time, role, model, prompt+version, cache key, tokens, cost, latency, replay hit, validation retries). Hashes only: never document text or keys.
 - [x] M3-T8 `prompts/` loader: markdown with front matter (`name`, `version`, `role`), jinja2 rendering, documents wrapped in `<document id="…" page="…">` tags, shared untrusted-content preamble in every system prompt.
-- [ ] M3-T9 `FakeLLM` (canned objects by prompt name) for tests; `specproof llm-smoke` (live, marked) parses a tiny schema. **HUMAN** runs it once with the real key.
+- [x] M3-T9 `FakeLLM` (canned objects by prompt name) for tests; `specproof llm-smoke` (live, marked) parses a tiny schema. **HUMAN** runs it once with the real key.
 
 Done when: tests for cache hit/miss/replay-miss, Haiku tier pricing, budget guard and audit format pass; the live smoke prints a parsed object, tokens and cost.
 
