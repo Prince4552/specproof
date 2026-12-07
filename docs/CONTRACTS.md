@@ -100,3 +100,30 @@ Errors come back as MCP tool errors whose text is an `ErrorInfo` JSON: `E_INVALI
 | Bids from several vendors | `compare_vendors` | feed Kaya's commercial bid leveling |
 | PM asks "show me" | `get_evidence` | display the page crop |
 | Review ready | `draft_review` | PM edits and stamps; Amber sends the transmittal after approval |
+
+## 6. M1 review: functional requirements → fields
+Reviewed at the M1 freeze against `docs/PRD.md` §5. No gaps were found, so the schema stays at `1.0`.
+
+| FR | Carried by |
+|---|---|
+| SR-1 section/title | `RequirementSet.spec_section`, `spec_title`, `spec_doc` |
+| SR-2 atomic, quoted | `Requirement.text`, `source: SourceRef` (located quote, `match_score`, `bbox`) |
+| SR-3 classify | `Requirement.category`, `parameter`, `op`, `target: Quantity` (`unit`, `kind`, `qualifier`), `conditions`, `mandatory`, `severity` |
+| SR-4 ambiguity | `Requirement.ambiguity` |
+| SR-5 overrides | `RequirementSet.overrides_applied: Override[]` (`approved_by`) |
+| SR-6 not checkable | `Requirement.checkable_from_product_data` → `Verdict.not_applicable` |
+| SC-1 identity, variant | `ComplianceReport.vendor_as_stated`, `submittal.manufacturer/revision`, `variant: VariantContext` |
+| SC-2 coverage | `Coverage.unaccounted == 0`, `findings_total` |
+| SC-3 verdicts, citations | `Finding.verdict`, `spec_ref`, `evidence_refs`, `provided[].source` |
+| SC-4 code decides, kinds | `Finding.decided_by`, `rule`, `Quantity.kind`, flag `kind_mismatch` |
+| SC-5 qualifiers, conditions | `Quantity.qualifier`, `Condition`, flags `typical_value`, `condition_mismatch` |
+| SC-6 variants | `ProductAttribute.variant_label`, flag `variant_ambiguous` |
+| SC-7 confidence | `Finding.confidence`, `confidence_factors` |
+| SC-8 stamp, comments, approval | `stamp_recommendation`, `stamp_provisional`, `stamp_confidence`, `reviewer_comments`, `requires_human_approval: true` |
+| SC-9 schedule | `ScheduleImpact` (+ `assumptions`), `ProjectContext` |
+| SC-10 security | `ComplianceReport.security_flags`, flag `injection_nearby` |
+| BC-1..3 | `BackCheckReport.items[].status`, `counts`, `stamp_recommendation` |
+| EQ-1..5 | `EquivalentsReport.search_scope`, `candidates[]` (`blocking`, `unknowns[].ask_vendor`, `fit_score`, `source_docs`), `excluded`, `substitution_request_markdown` |
+| VM-1..2 | `VendorMatrix.rows[].cells[]`, `scope_clauses[].source` |
+| RD-1 | `ReviewDraft.transmittal_markdown`, `comments`, `stamp_label` |
+| PL-4 cost, tokens, latency | `RunMeta` on every output (`models`, tokens, `cost_usd`, `duration_ms`, `warnings`) |

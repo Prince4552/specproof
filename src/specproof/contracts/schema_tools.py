@@ -135,7 +135,8 @@ def export_all(out_dir: Path) -> list[Path]:
         for model in model_list:
             path = out_dir / group / f"{model.__name__}.schema.json"
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(model.model_json_schema(), indent=2, sort_keys=True) + "\n")
+            text = json.dumps(model.model_json_schema(), indent=2, sort_keys=True) + "\n"
+            path.write_bytes(text.encode("utf-8"))  # LF on every OS, so CI can diff schemas/
             written.append(path)
     return written
 
