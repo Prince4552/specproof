@@ -77,12 +77,12 @@ Lane: Integrator · Branch: `main` (bootstrap exception: no CI exists yet) · De
 
 Goal: a private GitHub repo that mirrors this kit, with labels, milestones, tracking issues, a secret-scanning hook and green CI.
 
-- [ ] M0-T1 Run `uv sync`; confirm `uv run specproof version` prints `specproof 0.1.0 (schema 1.0)` and `uv run pytest -q` passes (contract tests ship with the kit).
-- [ ] M0-T2 Enable the hook: `git config core.hooksPath .githooks`. Prove it works: stage a temp file containing a fake key shaped like `sk-ant-` followed by 30 letters, confirm the commit is blocked, then delete the file.
-- [ ] M0-T3 License: `gh api /licenses/apache-2.0 --jq .body > LICENSE`.
-- [ ] M0-T4 Run `bash scripts/bootstrap_github.sh "${GITHUB_REPO_NAME:-specproof}"`: creates the **private** repo, pushes `main`, creates labels, GitHub milestones and one tracking issue per milestone. Confirm with `gh repo view --json visibility,url` and `gh issue list`.
-- [ ] M0-T5 Write `.github/workflows/ci.yml` per `docs/GITHUB_WORKFLOW.md` §CI (look up the current major versions of `actions/checkout` and `astral-sh/setup-uv` in their READMEs). Commit, push, confirm green with `gh run list --limit 1`.
-- [ ] M0-T6 Update `docs/STATUS.md` (Now, Next, Waiting on human). Commit and push.
+- [x] M0-T1 Run `uv sync`; confirm `uv run specproof version` prints `specproof 0.1.0 (schema 1.0)` and `uv run pytest -q` passes (contract tests ship with the kit).
+- [x] M0-T2 Enable the hook: `git config core.hooksPath .githooks`. Prove it works: stage a temp file containing a fake key shaped like `sk-ant-` followed by 30 letters, confirm the commit is blocked, then delete the file.
+- [x] M0-T3 License: `gh api /licenses/apache-2.0 --jq .body > LICENSE`.
+- [ ] M0-T4 (partly done by the human: private repo exists and `main` is pushed; labels, milestones and issues wait for the GitHub CLI, see STATUS) Run `bash scripts/bootstrap_github.sh "${GITHUB_REPO_NAME:-specproof}"`: creates the **private** repo, pushes `main`, creates labels, GitHub milestones and one tracking issue per milestone. Confirm with `gh repo view --json visibility,url` and `gh issue list`.
+- [x] M0-T5 Write `.github/workflows/ci.yml` per `docs/GITHUB_WORKFLOW.md` §CI (look up the current major versions of `actions/checkout` and `astral-sh/setup-uv` in their READMEs). Commit, push, confirm green with `gh run list --limit 1`.
+- [x] M0-T6 Update `docs/STATUS.md` (Now, Next, Waiting on human). Commit and push.
 
 Done when: the repo is private, has one tracking issue per milestone, CI is green on `main`, and the version command works.
 
