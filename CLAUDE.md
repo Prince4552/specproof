@@ -97,7 +97,7 @@ Run milestones with **/milestone Mx** (`.claude/skills/milestone/SKILL.md`):
 1. Sync `main`, create or switch to the milestone branch named in the plan.
 2. For each task `Mx-Tn` in order: implement, add tests, run checks, commit (Conventional Commit ending in `(Mx-Tn)`), `git push`, tick the box in `docs/BUILD_PLAN.md`.
 3. Prove every "Done when" check.
-4. Finish with **/ship Mx**: status + changelog, independent **rules-reviewer** subagent pass, PR, CI, squash-merge, tag, sync.
+4. Finish with **/finish-milestone Mx**: status + changelog, independent **rules-reviewer** subagent pass, PR, CI, squash-merge, tag, sync.
 
 Push after every task, so GitHub always mirrors progress. Never commit failing tests to `main`. On a branch, a session that must end mid-task may commit with a `wip:` prefix.
 Details: `docs/GITHUB_WORKFLOW.md`.

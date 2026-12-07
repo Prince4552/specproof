@@ -1,6 +1,6 @@
 # Status: flight recorder
 
-Claude Code rewrites the top sections at the end of every milestone, before a session ends, and every ~2 hours (`/status`). A fresh session reads this first.
+Claude Code rewrites the top sections at the end of every milestone, before a session ends, and every ~2 hours (`/update-status`). A fresh session reads this first.
 
 ## Now
 - **Time (IST):** 2026-12-07, kit delivered

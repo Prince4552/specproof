@@ -37,7 +37,7 @@ Types: `feat`, `fix`, `test`, `docs`, `refactor`, `perf`, `chore`, `ci`, `eval`.
 3. The **rules-reviewer** subagent reviews `git diff origin/main...HEAD` before the PR opens. Every BLOCKER must be fixed.
 4. `gh pr checks --watch` until green.
 5. `gh pr merge --squash --delete-branch`.
-6. Tag on `main` (below), push the tag, `/status`.
+6. Tag on `main` (below), push the tag, `/update-status`.
 
 ## 5. Tags and releases
 | Milestone | Tag |
@@ -67,8 +67,8 @@ Use the current major versions of `actions/checkout` and `astral-sh/setup-uv` (c
 
 ## 7. Automation scripts
 - `scripts/bootstrap_github.sh [repo-name]`: idempotent. Creates the private repo from the current folder (`gh repo create --private --source=. --remote=origin --push`), topics, labels (`gh label create --force`), milestones (`gh api repos/{owner}/{repo}/milestones`) and one tracking issue per milestone (skipped if one exists).
-- `.claude/skills/`: `/milestone`, `/ship`, `/status`, `/demo-check`, `/eval-report` encode the loop so every session runs the same way.
-- `.claude/agents/rules-reviewer.md`: the independent reviewer used by `/ship`.
+- `.claude/skills/`: `/milestone`, `/finish-milestone`, `/update-status`, `/demo-check`, `/eval-report` encode the loop so every session runs the same way.
+- `.claude/agents/rules-reviewer.md`: the independent reviewer used by `/finish-milestone`.
 
 ## 8. Parallel lanes
 Each lane runs Claude Code in its own worktree (`claude --worktree lane-b`) on its own milestone branch. Lanes touch disjoint folders (A: `ingest/`, `spec_reader/`; B: `llm/`, `check/`, `schedule/`, `backcheck/`, `review/`; C: `synth/`, `eval/`, `data/`; D: `mcp_server/`, `report/`, `equivalents/`, `vendors/`), so conflicts are rare. Shared files (`config/`, `docs/STATUS.md`, `CHANGELOG.md`, `pyproject.toml`) are edited in small commits and rebased before the PR. The integrator merges in dependency order; on a conflict, the later PR rebases.

@@ -12,7 +12,7 @@ uv run pytest -q -m "not live and not data"
 ## Workflow
 - One branch per milestone (`m<N>-<slug>`); Conventional Commits ending in the task id, e.g. `feat(check): add supports comparator (M5-T6)`.
 - Push after every task. Open one PR per milestone with the template filled in, wait for green CI, squash-merge, tag. Details: `docs/GITHUB_WORKFLOW.md`.
-- Claude Code sessions follow `CLAUDE.md` and use `/milestone`, `/ship`, `/status`, `/demo-check`, `/eval-report`.
+- Claude Code sessions follow `CLAUDE.md` and use `/milestone`, `/finish-milestone`, `/update-status`, `/demo-check`, `/eval-report`.
 
 ## Rules that block a merge
 - Facts in outputs that aren't backed by a verified quote.

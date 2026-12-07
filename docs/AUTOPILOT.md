@@ -46,7 +46,7 @@ Disclose in `docs/DATASET.md` that gold sets were curated by the build agent and
 ## 4. Overnight safety
 - Stay inside the repo folder. No force-push, no deleting branches/tags/releases, no visibility change, no installing system software, no paid services.
 - If a permission prompt or block stops a step, skip it, note it in STATUS, and carry on with the next step.
-- Push after every task. Run `/status` at the end of every milestone, so GitHub and STATUS always show the latest state.
+- Push after every task. Run `/update-status` at the end of every milestone, so GitHub and STATUS always show the latest state.
 - If GitHub CI fails for a reason you can't fix (e.g. Actions disabled), note it and keep merging only when local checks pass.
 - If you hit a usage limit, first write in STATUS exactly where you stopped and what's next, then push.
 

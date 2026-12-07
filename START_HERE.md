@@ -133,7 +133,7 @@ Rules for tonight:
 1. Free only. The AI model is the local Ollama model named in .env (SPECPROOF_LOCAL_MODEL). Never use paid APIs, never add API keys, never sign up for anything, never use Gemini or any hosted model.
 2. Don't wait for me. When a step needs a human, do everything around it, add the exact request to "Waiting on human" in docs/STATUS.md, and move on to the next step that doesn't depend on it.
 3. I already ran scripts/bootstrap_github.sh: the private GitHub repo exists and main is pushed. Continue M0 from the first task that isn't done.
-4. For each milestone, follow .claude/skills/milestone/SKILL.md and finish with .claude/skills/ship/SKILL.md: branch, tests, one commit and push per task, PR, CI, squash-merge, tag. Don't stop to report between milestones; go straight to the next one.
+4. For each milestone, follow .claude/skills/milestone/SKILL.md and finish with .claude/skills/finish-milestone/SKILL.md: branch, tests, one commit and push per task, PR, CI, squash-merge, tag. Don't stop to report between milestones; go straight to the next one.
 5. Keep the repo private. Never force-push, delete branches or tags, or change visibility.
 6. If something fails 3 times, write it in docs/STATUS.md, push, and continue with the next independent step. If you are about to hit a usage limit, write where you stopped in docs/STATUS.md first and push.
 7. When you finish or can't continue, write the "Morning briefing" at the top of docs/STATUS.md as described in docs/AUTOPILOT.md section 5 (written for a beginner), push, and stop.

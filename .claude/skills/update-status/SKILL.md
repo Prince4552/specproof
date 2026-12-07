@@ -1,5 +1,5 @@
 ---
-name: status
+name: update-status
 description: Update docs/STATUS.md, the project's flight recorder, so any new session can resume from files alone. Use after each milestone, before a session ends, after a human decision, and about every two hours.
 ---
 

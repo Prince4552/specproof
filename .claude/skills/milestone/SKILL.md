@@ -1,6 +1,6 @@
 ---
 name: milestone
-description: Execute one SpecProof build milestone end to end (branch, tasks, tests, one commit and push per task, then /ship). Use when asked to run, start or continue a milestone, e.g. "/milestone M5".
+description: Execute one SpecProof build milestone end to end (branch, tasks, tests, one commit and push per task, then /finish-milestone). Use when asked to run, start or continue a milestone, e.g. "/milestone M5".
 argument-hint: "<milestone id, e.g. M5 or M9a>"
 ---
 
@@ -18,6 +18,6 @@ Follow `CLAUDE.md` throughout.
    5. Commit with a Conventional Commit message ending in `($ARGUMENTS-Tn)`, then `git push -u origin HEAD`.
    6. If the task needs a **HUMAN**: finish everything around it and write the exact request under "Waiting on human" in `docs/STATUS.md` (commit and push). In autopilot (`docs/AUTOPILOT.md`) don't wait: continue with the next step that doesn't depend on it. Otherwise ask the user plainly (what, where, how long) and wait.
 4. **Prove it.** Run every command under "Done when" and keep the key output lines for the PR body. If a check fails, fix it first.
-5. **Ship.** Run `/ship $ARGUMENTS`.
+5. **Ship.** Run `/finish-milestone $ARGUMENTS`.
 
 Never: start the next milestone unless asked, change frozen contracts without an ADR, commit secrets or third-party PDFs, force-push, or tune anything on `test`/`real`/`heldout` data.
