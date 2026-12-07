@@ -12,6 +12,10 @@ Build **SpecProof**, a suite of specialist agents that Kaya's procurement agent 
 Domain: long-lead data-center electrical equipment. Dev classes: 480 V low-voltage switchgear (UFGS 26 23 00) and static UPS (UFGS 26 33 53). Held-out class: diesel generator sets (UFGS 26 32 15).
 Context: Kaya AI Grand Challenge, Track 03 (Vertical Agents), Students division. Judges score **Accuracy, Customer value, Trustworthiness, Build quality**. Every change should move at least one of them.
 
+## Free mode and autopilot
+- The project costs **nothing**. Runtime model: a local open-weight model served by **Ollama** on the laptop (`SPECPROOF_LOCAL_MODEL`, e.g. `qwen3:8b`), see ADR-0007. No hosted model APIs (no Gemini, no Groq, no OpenAI); Anthropic stays an optional, unused adapter. Never enable billing or add API keys. Where other docs say Sonnet/Haiku or "API credit", read "the local model configured in `config/models.yaml`" and "laptop time".
+- When the user says **follow docs/AUTOPILOT.md**, that file overrides BUILD_PLAN's order, HUMAN steps (queue them, don't stop), provider choice and eval set sizes.
+
 ## Read first in every session
 1. `docs/STATUS.md`: where we are, what's next, what waits on a human.
 2. `docs/BUILD_PLAN.md`: the section for the milestone you are running.
@@ -34,14 +38,14 @@ Context: Kaya AI Grand Challenge, Track 03 (Vertical Agents), Students division.
 ## Stop and ask the human before
 - changing repository visibility, deleting branches/tags/releases, force-pushing, rewriting history;
 - changing a frozen contract;
-- any command you estimate will spend more than $5 of API credit (print the estimate first);
+- anything that would cost money or need a new account or key (billing, hosted APIs, paid plans): never do it;
 - running the held-out evaluation;
 - steps marked **HUMAN** in the plan: Project Alpha spec choices, gold requirement review, real-document label verification, manual downloads.
 When you stop, write the exact request under "Waiting on human" in `docs/STATUS.md`, push, and tell the user.
 
 ## Stack
-Python 3.11+, uv, pydantic v2, `anthropic` (Messages API; structured outputs via `client.messages.parse(..., output_format=Model)`), `mcp` (official Python SDK, typed tool returns give `outputSchema` + `structuredContent`), PyMuPDF, rapidfuzz, pint, rank-bm25, reportlab, python-docx, typer + rich, jinja2, pyyaml, httpx, tenacity, matplotlib. Dev: pytest, pytest-asyncio, ruff, mypy.
-Before using `anthropic` or `mcp`, check the installed version's docs (`uv pip show`, then the official docs). Both move fast; don't code from memory.
+Python 3.11+, uv, pydantic v2, httpx calling the local Ollama server (`/api/chat` with a JSON-schema `format`; default provider), `anthropic` (optional, unused), `mcp` (official Python SDK, typed tool returns give `outputSchema` + `structuredContent`), PyMuPDF, rapidfuzz, pint, rank-bm25, reportlab, python-docx, typer + rich, jinja2, pyyaml, httpx, tenacity, matplotlib. Dev: pytest, pytest-asyncio, ruff, mypy.
+Before using the Ollama API, `anthropic` or `mcp`, check the installed version's docs (`uv pip show`, then the official docs). Both move fast; don't code from memory.
 
 ## Commands
 ```bash

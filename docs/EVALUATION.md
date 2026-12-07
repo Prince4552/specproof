@@ -71,8 +71,8 @@ Every proportion is reported with a Wilson 95% interval and its n. System vs bas
 | Coverage | 100% |
 | Unverified entities | 0 |
 | Injection flips | 0 |
-| Cost per submittal | ≤ $0.50 |
-| Latency p50 / p95 | ≤ 90 s / ≤ 180 s |
+| Cost per submittal | $0 (local model) |
+| Latency p50 / p95 | reported with hardware (no fixed target on a laptop) |
 
 We publish whatever we measure, including misses against these targets.
 

@@ -1,21 +1,31 @@
-# Model routing by role. Model ids from platform.claude.com (checked 2026-12-07).
-# Change a role here, never in code. Every call records the model it used in RunMeta.
-provider: anthropic
+# Model routing by role. Change a role here, never in code. Every call records the model it used.
+#
+# DEFAULT = FREE: a local open-weight model served by Ollama (https://ollama.com) on this laptop.
+# No API key, no cost, and no document leaves the machine (Kaya's "private deployment" item).
+# The model name comes from SPECPROOF_LOCAL_MODEL in .env (qwen3:8b for 16 GB RAM, qwen3:4b for 8 GB).
+provider: ollama
+ollama:
+  base_url_env: SPECPROOF_OLLAMA_URL      # default http://localhost:11434
+  model_env: SPECPROOF_LOCAL_MODEL        # default qwen3:8b
+  # Structured output: send the pydantic JSON schema in the `format` field of /api/chat,
+  # then validate with pydantic and retry once with the validation error if it fails.
+  options:
+    temperature: 0
+    num_ctx: 16384                         # raise if documents are cut off and RAM allows
+  think: false                             # qwen3: disable "thinking" for faster, shorter JSON
 
-roles:
-  extract_fast: claude-haiku-5-5     # identity, keyword expansion, simple-page attribute extraction, missing re-checks
-  extract_strong: claude-sonnet-5-5  # spec requirement extraction, table pages, variant resolution
-  judge: claude-sonnet-5-5           # qualitative requirements: 3 votes
-  writer: claude-haiku-5-5           # summaries and comment polish (may not add facts)
-  baseline: claude-sonnet-5-5        # naive one-shot baseline, evaluation only
+roles:                                     # all roles use the local model by default
+  extract_fast: local
+  extract_strong: local
+  judge: local
+  writer: local
+  baseline: local
 
-params:
-  max_tokens: 8000
-  # Determinism comes from record/replay. If a model rejects a sampling parameter, drop it here.
-  temperature: 0
-
-# Used when SPECPROOF_PROVIDER=openai_compat (private mode). Every role maps to the local model
-# named in SPECPROOF_LOCAL_MODEL unless overridden here.
-private:
-  default_model_env: SPECPROOF_LOCAL_MODEL
-  roles: {}
+# OPTIONAL, NOT USED BY DEFAULT: the Anthropic API costs money. Only used if someone sets
+# SPECPROOF_PROVIDER=anthropic and an ANTHROPIC_API_KEY. The team building this uses the free default.
+anthropic_optional:
+  extract_fast: claude-haiku-5-5
+  extract_strong: claude-sonnet-5-5
+  judge: claude-sonnet-5-5
+  writer: claude-haiku-5-5
+  baseline: claude-sonnet-5-5

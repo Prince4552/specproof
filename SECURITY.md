@@ -4,10 +4,10 @@
 Report vulnerabilities privately to the maintainers (team email: TODO before the repo goes public). Please don't open public issues for security problems.
 
 ## Data handling
-- Documents are processed locally. Text is sent only to the configured model provider (the Anthropic API by default, or a local OpenAI-compatible server in private mode).
+- Documents are processed locally. By default the model also runs locally (Ollama on the same machine, ADR-0007), so no document text leaves the laptop. An optional cloud provider (Anthropic API) exists in code but is unused.
 - Third-party documents are stored outside the repository (`$SPECPROOF_DATA_DIR`) and never committed.
 - Logs and audit files contain hashes, ids, token counts and costs, never document text or credentials.
-- API keys come only from environment variables (`.env`, which is gitignored and blocked by the pre-commit hook).
+- No API keys are needed by default. If an optional key is ever used, it comes only from environment variables (`.env`, gitignored and blocked by the pre-commit hook).
 
 ## Threat model (summary; finished in M10)
 
@@ -20,7 +20,7 @@ Report vulnerabilities privately to the maintainers (team email: TODO before the
 | Malicious or malformed files | Oversized or crafted PDF | Size and page limits; parse timeouts; PyMuPDF kept current; errors return `E_PARSE_FAILED` |
 | Network exposure of the MCP HTTP transport | Server reachable from the LAN | Binds to 127.0.0.1 by default; optional bearer token (`SPECPROOF_MCP_TOKEN`); stdio by default |
 | Supply chain | Vulnerable dependency | Locked dependencies (`uv.lock`); dependency audit recorded in M10 |
-| Data residency | Customer can't use public cloud | Private mode with a local open-weight model (ROADMAP R1) |
+| Data residency | Customer can't use public cloud | Default mode already runs fully offline with a local open-weight model (ADR-0007) |
 
 ## Supported versions
 Only the latest release gets fixes during the hackathon.

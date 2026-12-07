@@ -10,7 +10,7 @@ flowchart LR
   Eng["Engineer / PM<br/>CLI + HTML report"] --> SP
   SP --> Store[("Content-addressed store<br/>$SPECPROOF_VAR_DIR/store")]
   SP --> GW["LLM gateway<br/>routing · replay · cost · budget · audit"]
-  GW --> Cloud["Anthropic API<br/>(Sonnet 5.5 / Haiku 5.5)"]
+  GW --> Cloud["Local model via Ollama (default, free)<br/>Anthropic API (optional, unused)"]
   GW -. "private mode" .-> Local["Local OpenAI-compatible server<br/>(open-weight model)"]
   Catalog[("Manufacturer catalog<br/>public datasheets")] --> SP
 ```
@@ -153,8 +153,8 @@ For each candidate: `blocking` = critical deviations; `unknown_critical` = criti
 A final pass over every outgoing report: any model number, manufacturer, standard, value or page in free text that isn't backed by a verified SourceRef in that report is removed or marked "unverified". The count is reported (target 0) and checked in the eval.
 
 ## 5. LLM gateway (`llm/`)
-- **Providers:** `AnthropicProvider` uses the Messages API with structured outputs (`client.messages.parse(..., output_format=Model)`); `OpenAICompatProvider` serves private mode against a local server. Retries with jitter honor `retry-after`.
-- **Roles** (`config/models.yaml`): `extract_fast` (Haiku 5.5), `extract_strong` (Sonnet 5.5), `judge` (Sonnet 5.5), `writer` (Haiku 5.5), `baseline` (Sonnet 5.5).
+- **Providers:** `OllamaProvider` is the default: a local open-weight model (e.g. `qwen3:8b`) through Ollama's `/api/chat` with a JSON-schema `format`, then pydantic validation + one repair retry. Free, offline, no data leaves the machine (ADR-0007). `AnthropicProvider` is optional and unused.
+- **Roles** (`config/models.yaml`): all roles map to the local model by default; a bigger local model can be assigned to `extract_strong`/`judge` if RAM allows.
 - **Record/replay cache:** the key covers provider, model, prompt name and version, system, messages, output schema and params. Modes `live | record | replay | auto`. Curated runs export to `fixtures/llm_replay/` for CI and the keyless demo.
 - **Cost meter:** `config/pricing.yaml` (Haiku 5.5 priced by prompt length). **Budget guard:** per-run cap. **Audit log:** JSON lines per call, with hashes rather than document text.
 - **Prompts:** versioned markdown templates; the version is part of the cache key.
@@ -191,4 +191,4 @@ Structured logs (JSON lines with `SPECPROOF_LOG_JSON=1`); `RunMeta` on every out
 - **Private mode:** `SPECPROOF_PROVIDER=openai_compat` pointing at a local OpenAI-compatible server running an open-weight model; eval reports the accuracy gap against cloud.
 
 ## 11. Performance budget (targets, measured in M10)
-Per submittal with ≤ 60 requirements: about 6–12 extraction calls, ≤ 15 qualitative votes, 1 identity call and 1 variant call. Target p50 ≤ 90 s, p95 ≤ 180 s, cost ≤ $0.50.
+Per submittal with ≤ 60 requirements: about 6–12 extraction calls, ≤ 15 qualitative votes, 1 identity call and 1 variant call. $0 per run (local model). Latency depends on the laptop: report p50/p95 with the hardware.

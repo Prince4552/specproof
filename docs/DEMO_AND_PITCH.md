@@ -37,7 +37,7 @@ Record in replay mode (`scripts/demo_run.sh`) so the run is deterministic, then 
 - **Accomplishments:** the headline numbers, 0 unverified entities, keyless demo.
 - **What we learned:** where models are strong (reading) and where code must decide (comparisons).
 - **What's next:** ROADMAP R1–R3.
-- **Built with:** Python, Claude Sonnet 5.5 and Haiku 5.5 (Anthropic API), MCP Python SDK, PyMuPDF, rapidfuzz, pint, rank-bm25, reportlab, typer.
+- **Built with:** Python, a local open-weight model (Qwen3 via Ollama; runs offline, $0 per run), Claude Code for development, MCP Python SDK, PyMuPDF, rapidfuzz, pint, rank-bm25, reportlab, typer.
 - **Models, cost, latency:** from the README's cost block.
 
 ## 4. Finale (17 Dec, Mumbai)

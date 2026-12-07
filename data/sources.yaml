@@ -169,7 +169,7 @@ documents:
     manufacturer: Eaton
     product_family: "Magnum DS low-voltage switchgear"
     title: "Eaton Magnum DS low-voltage switchgear product page (ratings)"
-    url: "https://www.eaton.com/us/en-us/catalog/low-voltage-power-distribution-controls-systems/magnum-ds-low-voltage-switchgear.html"
+    url: "https://www.eaton.com/ca/en-gb/catalog/low-voltage-power-distribution-controls-systems/front-access-magnum-ds-low-voltage-switchgear.html"
     manual: true
     notes: "HTML page: open in a browser, Print -> Save as PDF."
     filename: EATON-MAGNUM-DS-PRODUCT-PAGE.pdf
@@ -193,7 +193,7 @@ documents:
     role: catalog
     manufacturer: null
     product_family: null
-    title: "Second 2-3 MW standby diesel generator spec sheet (Cummins, Kohler or mtu; team's choice)"
+    title: "OPTIONAL second 2-3 MW standby diesel generator spec sheet (Cummins, Kohler or mtu; team's choice)"
     url: null
     manual: true
     notes: "HUMAN: pick one from the maker's site, save as GEN-B.pdf, paste its URL and fill manufacturer/product_family."

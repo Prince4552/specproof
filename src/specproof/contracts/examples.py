@@ -99,13 +99,13 @@ CATALOG_DOC = DocumentInfo(
 )
 
 
-def example_run(mode: LLMMode = LLMMode.REPLAY, cost: float = 0.21) -> RunMeta:
+def example_run(mode: LLMMode = LLMMode.REPLAY, cost: float = 0.0) -> RunMeta:
     return RunMeta(
         run_id="run_20261208T093000Z_abc123",
         started_at=_T0,
         duration_ms=41_250,
         mode=mode,
-        models=["claude-sonnet-5-5", "claude-haiku-5-5"],
+        models=["qwen3:8b (local, Ollama)"],
         llm_calls=9,
         input_tokens=61_400,
         output_tokens=7_900,
@@ -167,7 +167,7 @@ def example_requirement_set() -> RequirementSet:
         requirements=[REQ_SCCR],
         paragraphs_scanned=48,
         dropped_unverified=1,
-        run=example_run(cost=0.12),
+        run=example_run(),
     )
 
 
@@ -283,7 +283,7 @@ def example_backcheck_report() -> BackCheckReport:
         counts={BackCheckStatus.RESOLVED.value: 1},
         stamp_recommendation=Stamp.A,
         summary="All prior comments resolved; no regressions.",
-        run=example_run(cost=0.18),
+        run=example_run(),
     )
 
 
@@ -326,7 +326,7 @@ def example_equivalents_report() -> EquivalentsReport:
         ],
         search_scope="Local catalog: 1 document from 1 manufacturer. Not a market-wide search.",
         substitution_request_markdown="# Substitution request (draft)\n\n…",
-        run=example_run(cost=0.44),
+        run=example_run(),
     )
 
 
@@ -371,7 +371,7 @@ def example_vendor_matrix() -> VendorMatrix:
             )
         ],
         summary="Vendor A: 1 critical deviation, 1 scope exclusion.",
-        run=example_run(cost=0.52),
+        run=example_run(),
     )
 
 
@@ -396,7 +396,7 @@ def example_server_info() -> ServerInfo:
         version="0.1.0",
         schema_version="1.0",
         mode=LLMMode.REPLAY,
-        models={"extract_strong": "claude-sonnet-5-5", "extract_fast": "claude-haiku-5-5"},
+        models={"extract_strong": "qwen3:8b", "extract_fast": "qwen3:8b"},
         catalog_documents=0,
         tools=[
             "extract_requirements",

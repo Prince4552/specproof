@@ -17,6 +17,8 @@ PATTERNS = {
     "GitHub token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})"),
     "AWS access key id": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     "Private key block": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----"),
+    "Google API key": re.compile(r"\bAIza[0-9A-Za-z_\-]{35}\b"),
+    "Groq API key": re.compile(r"\bgsk_[A-Za-z0-9]{40,}"),
     "Slack token": re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}"),
 }
 BLOCKED_NAMES = {".env", ".env.local", ".env.production"}

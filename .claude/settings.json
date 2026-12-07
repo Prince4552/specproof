@@ -57,7 +57,11 @@
       "WebFetch(domain:docs.astral.sh)",
       "WebFetch(domain:pymupdf.readthedocs.io)",
       "WebFetch(domain:pint.readthedocs.io)",
-      "WebFetch(domain:www.wbdg.org)"
+      "WebFetch(domain:www.wbdg.org)",
+      "WebFetch(domain:docs.ollama.com)",
+      "WebFetch(domain:ollama.com)",
+      "Bash(ollama list)",
+      "Bash(ollama ps)"
     ],
     "ask": [
       "Bash(gh repo edit *)",

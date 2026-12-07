@@ -2,7 +2,6 @@
 name: milestone
 description: Execute one SpecProof build milestone end to end (branch, tasks, tests, one commit and push per task, then /ship). Use when asked to run, start or continue a milestone, e.g. "/milestone M5".
 argument-hint: "<milestone id, e.g. M5 or M9a>"
-disable-model-invocation: true
 ---
 
 # Run milestone $ARGUMENTS
@@ -17,7 +16,7 @@ Follow `CLAUDE.md` throughout.
    3. Run `uv run ruff check . --fix`, `uv run ruff format .`, `uv run pytest -q -m "not live and not data"`, and `uv run mypy` if you touched typed modules. Fix failures before committing.
    4. Tick the task's checkbox in `docs/BUILD_PLAN.md`.
    5. Commit with a Conventional Commit message ending in `($ARGUMENTS-Tn)`, then `git push -u origin HEAD`.
-   6. If the task needs a **HUMAN**: finish everything around it, write the exact request under "Waiting on human" in `docs/STATUS.md`, commit and push, then ask the user plainly (what, where, how long) and wait.
+   6. If the task needs a **HUMAN**: finish everything around it and write the exact request under "Waiting on human" in `docs/STATUS.md` (commit and push). In autopilot (`docs/AUTOPILOT.md`) don't wait: continue with the next step that doesn't depend on it. Otherwise ask the user plainly (what, where, how long) and wait.
 4. **Prove it.** Run every command under "Done when" and keep the key output lines for the PR body. If a check fails, fix it first.
 5. **Ship.** Run `/ship $ARGUMENTS`.
 

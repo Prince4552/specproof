@@ -27,7 +27,7 @@ git clone <repo-url> specproof && cd specproof
 uv sync
 uv run specproof demo --replay      # TODO(M8): Project Alpha demo from recorded model responses
 ```
-With a key (`cp .env.example .env`):
+Live, still free: install Ollama, run `ollama pull qwen3:8b`, then `cp .env.example .env`:
 ```bash
 uv run specproof fetch-data
 uv run specproof extract-reqs "$SPECPROOF_DATA_DIR/raw/UFGS-26-23-00.pdf" --project alpha

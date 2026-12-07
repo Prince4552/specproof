@@ -17,9 +17,8 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 3. Start lanes A–D (START_HERE §4).
 
 ## Waiting on human
-- Create `.env` from `.env.example` (API key, shared data/var paths, repo name).
-- `gh auth login` on every laptop that runs Claude Code.
-- Write the exact Devpost deadline into START_HERE §2.1.
+- Done by the human before autopilot (see START_HERE): tools installed, `gh auth login`, `ollama pull <model>`, `.env` created, `uv sync`, `scripts/bootstrap_github.sh` run.
+- Free mode: local model via Ollama, no API keys (ADR-0007). Overnight: follow docs/AUTOPILOT.md.
 
 ## Risks / blockers
 - None yet.

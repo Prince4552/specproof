@@ -3,7 +3,8 @@
 ## Setup
 ```bash
 uv sync
-cp .env.example .env        # fill in values; never commit .env
+ollama pull qwen3:8b        # free local model (ADR-0007); no API key needed
+cp .env.example .env        # never commit .env
 git config core.hooksPath .githooks
 uv run pytest -q -m "not live and not data"
 ```
@@ -19,7 +20,8 @@ uv run pytest -q -m "not live and not data"
 - Hard-coded answers, special cases for files or products, or eval labels used outside `eval/`.
 - Contract changes without an ADR and a schema version bump.
 - Secrets, `.env`, or third-party PDFs in git.
-- Tests that need the network or an API key without the `live`/`data` marker.
+- Tests that need the network, Ollama or an API key without the `live`/`data` marker.
+- Any paid service, hosted model API or required API key (free mode, ADR-0007).
 
 ## Adding things
 - **A prompt:** `src/specproof/prompts/<name>.md` with a front-matter `version`; bump the version on every edit.

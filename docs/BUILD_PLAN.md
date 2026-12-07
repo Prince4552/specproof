@@ -1,6 +1,7 @@
 # Build plan: SpecProof v1.0 (hackathon submission)
 
 How to use this file:
+- **Free mode / overnight run:** `docs/AUTOPILOT.md` overrides this plan's order, HUMAN steps and provider (free local model via Ollama; no hosted APIs) and shrinks eval sets to laptop size.
 - Claude Code runs one milestone at a time with `/milestone Mx` and ticks each task box as it pushes.
 - Every milestone has a lane, a branch, dependencies, a time box, tasks, "Done when" checks and a tag.
 - Tasks marked **HUMAN** need a person; Claude Code prepares everything around them and stops to ask.
@@ -121,8 +122,8 @@ Lane: B · Branch: `m3-llm-layer` · Depends on: M1 · Time box: 2 h · Tag: `v0
 
 Goal: one gateway for every model call, with typed outputs, replay, cost, budget and audit.
 
-- [ ] M3-T1 `llm/provider.py`: `LLMProvider.parse(role, system, messages, output_model, max_tokens) -> ParsedResult(obj, usage, model, latency_ms)`. `AnthropicProvider` with the async client and `messages.parse(..., output_format=Model)` (confirm the current signature in the SDK docs); tenacity retries on 429/5xx/overloaded with jitter and `retry-after`.
-- [ ] M3-T2 `OpenAICompatProvider` (experimental, private mode): JSON-schema response format where the server supports it, else a JSON-only instruction plus pydantic validation and one repair retry.
+- [ ] M3-T1 `llm/provider.py`: `LLMProvider.parse(role, system, messages, output_model, max_tokens) -> ParsedResult(obj, usage, model, latency_ms)`. `OllamaProvider` (default, free, local; see AUTOPILOT §1 and ADR-0007) via httpx and `/api/chat` with a JSON-schema `format`; `AnthropicProvider` kept optional. Tenacity retries with jitter.
+- [ ] M3-T2 Validation and repair: pydantic validation of every response, one repair retry with the error message; long prompts trimmed to retrieved pages to fit `num_ctx`.
 - [ ] M3-T3 `llm/router.py`: role → model from `config/models.yaml`, with per-role parameters.
 - [ ] M3-T4 `llm/cache.py` record/replay: key = sha256(provider, model, prompt name+version, system, messages, output schema JSON, params). Entries in `$SPECPROOF_VAR_DIR/llm_cache/`; `specproof replay export --run <run_id>` copies a run's entries to `fixtures/llm_replay/`. Modes `live|record|replay|auto` from `SPECPROOF_LLM_MODE`. Atomic writes. A replay miss raises `E_REPLAY_MISS` naming the prompt and key.
 - [ ] M3-T5 `llm/cost.py`: prices from `config/pricing.yaml` (Haiku 5.5 tiered by prompt length); per-call cost; `RunMeter` → `RunMeta`.

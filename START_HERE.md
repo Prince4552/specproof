@@ -1,150 +1,162 @@
-# SpecProof: start here
+# SpecProof: start here (beginner guide, free version)
 
-**Kaya AI Grand Challenge · Track 03 (Vertical Agents) · Students division**
+You don't write code. Claude Code (on your Claude Enterprise plan) builds everything overnight. The AI model inside the product runs **free on your own laptop** through Ollama: no API keys, no payments, no Gemini.
 
-SpecProof is a set of specialist agents that Kaya's procurement agent, Amber, calls over MCP. They turn a construction spec into checkable requirements, prove whether a vendor submittal meets them (citing both documents), re-check resubmittals, find verified equivalents when equipment fails the spec or arrives too late, compare vendors technically and draft the review.
+Total hands-on time tonight: **about 40 minutes**, mostly waiting for downloads.
 
-This kit is the plan and the rulebook. **Claude Code does the building, testing and GitHub work. You do the few things that need a person**: accounts, a handful of downloads, engineering sign-offs, the video and the submission.
+---
 
-## 1. What's in the kit
+## PART A. Tonight, before you sleep (in this order)
 
-| File | Purpose | Read by |
-|---|---|---|
-| `START_HERE.md` | This guide: setup, manual steps, checkpoints, submission checklist | You |
-| `CLAUDE.md` | Rules and workflow Claude Code follows every session | Claude Code |
-| `docs/BUILD_PLAN.md` | Milestones M0–M12: tasks, checks, lanes, clock, cut list | Both |
-| `docs/PRD.md` | Problem, users, requirements, success metrics | Both, judges |
-| `docs/ARCHITECTURE.md` | How it works inside (algorithms, confidence, stamps, schedule math) | Claude Code, judges |
-| `docs/CONTRACTS.md` | Data formats and the MCP tool API | Claude Code, Amber |
-| `docs/EVALUATION.md` | How accuracy is measured and reported honestly | Both, judges |
-| `docs/DATASET.md` | Sources, Project Alpha, synthetic data, labeling protocol | Both, judges |
-| `docs/GITHUB_WORKFLOW.md` | Branches, commits, PRs, CI, tags, releases, automation | Claude Code |
-| `docs/ROADMAP.md` | Future scope, ranked, for spare time and the finale | Both, judges |
-| `docs/DEMO_AND_PITCH.md` | Video script, deck outline, Devpost text, finale Q&A | You |
-| `docs/STATUS.md` | Live progress log Claude Code keeps current | Both |
-| `docs/adr/` | Architecture decision records | Claude Code, judges |
-| `src/specproof/contracts/` | The data contracts as tested code (24 tests pass) | Claude Code |
-| `.claude/` | Permission rules, slash commands, independent reviewer subagent | Claude Code |
-| `scripts/` | GitHub bootstrap, secret scan | Claude Code |
-| `data/sources.yaml` | Every public document used, with URLs | Both |
-| `config/` | Model routing and verified API prices | Claude Code |
-| `projects/alpha/` | The fictional "Project Alpha" data center job | Both |
+### A1. Check two rules on Devpost (2 min)
+- Deadline: **8 Dec 2026, 11:59 pm IST**.
+- Teams must have **2–4 members, all students**. Make sure at least one teammate is registered with you.
 
-## 2. Before you start (about 40 minutes)
+### A2. Check your laptop's RAM (1 min)
+- Windows: Settings → System → About → "Installed RAM".
+- Mac: Apple menu → About This Mac → "Memory".
 
-### 2.1 Team and deadline
-- [ ] 2–4 members, **all students** (one working professional moves the whole team to the Professional division).
-- [ ] Everyone registered on Devpost and joined to the team.
-- [ ] The exact Devpost deadline, hour and time zone: `________________`
-- [ ] Names and colleges for the submission form.
-- [ ] Roles: one **integrator**, lanes A–D (see §4).
+Remember the number: **16 GB or more** → you'll use `qwen3:8b`. **8 GB** → `qwen3:4b`.
 
-### 2.2 Install on every laptop that runs Claude Code
+### A3. Install five free programs (15–25 min)
 
-| Tool | Check | Notes |
-|---|---|---|
-| Git | `git --version` | Windows: install Git for Windows and use Git Bash for every command here |
-| GitHub CLI | `gh --version` | from cli.github.com |
-| uv | `uv --version` | from docs.astral.sh/uv, then `uv python install 3.12` |
-| Claude Code | `claude --version` | update to the latest release |
-| Docker (optional) | `docker --version` | container demo only |
-| Node 20+ (optional) | `node -v` | MCP Inspector and deck export |
-
-### 2.3 Accounts and keys
-- [ ] `gh auth login` (GitHub.com → HTTPS → log in with a browser), then `gh auth status`.
-- [ ] `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
-- [ ] An Anthropic API key from platform.claude.com. The API has no free tier (the minimum credit purchase is $5), but Max, Ultra and Team plans include monthly API credits you can claim. Budget **$15–30** for the build and evals. SpecProof meters every call and stops at the per-run cap you set in `.env`.
-- [ ] `cp .env.example .env`, then fill in the key and paths. Never commit `.env` (a git hook blocks it).
-
-Prices used by the cost meter (checked 7 Dec 2026 on platform.claude.com): Sonnet 5.5 $2 / $10 per million input/output tokens; Haiku 5.5 $0.10 / $0.50 for prompts up to 100k tokens. They live in `config/pricing.yaml`.
-
-### 2.4 One shared folder for data and the LLM cache
-Parallel sessions share downloads and cached model responses through a folder outside the repo:
-```bash
-mkdir -p ~/specproof-shared/data ~/specproof-shared/var
+**Windows**
+1. **Git for Windows** (gives you the "Git Bash" terminal): https://git-scm.com/downloads/win. Run the installer and keep the default options.
+2. **GitHub CLI** (lets Claude Code upload to GitHub): https://cli.github.com. Download and run the Windows installer.
+3. **Ollama** (runs the free AI model on your laptop): https://ollama.com/download. Install it; it starts by itself.
+4. **uv** (runs the Python project) and **Claude Code** (the builder): open **PowerShell** (Start menu → type "PowerShell") and paste these two lines, one at a time:
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+irm https://claude.ai/install.ps1 | iex
 ```
-Put the absolute paths in `.env` as `SPECPROOF_DATA_DIR` and `SPECPROOF_VAR_DIR`.
 
-## 3. Kick off Claude Code
+**Mac**
+1. **Git**: open Terminal and run `git --version`. If it offers to install developer tools, accept.
+2. **GitHub CLI**: https://cli.github.com, download the macOS installer.
+3. **Ollama**: https://ollama.com/download.
+4. **uv** and **Claude Code**: paste these two lines in Terminal, one at a time:
 ```bash
-cd specproof
-git init -b main
-claude --permission-mode auto        # or --permission-mode acceptEdits if auto isn't available to you
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://claude.ai/install.sh | bash
 ```
-Accept the workspace-trust dialog (it lists the permission rules from `.claude/settings.json`). Then paste:
 
-> Read CLAUDE.md, START_HERE.md, docs/STATUS.md and docs/BUILD_PLAN.md. Run /milestone M0. When M0 is done, run /milestone M1. Then stop and tell me we're ready for parallel lanes.
+Then **close every terminal window and open a new one**, so the new programs are found. Check with `claude --version`, `uv --version`, `gh --version` and `ollama --version`: each should print a version number.
 
-M0 creates a **private** GitHub repo and pushes. From then on, every task is committed and pushed as it's finished, and every milestone becomes a pull request with CI, merged and tagged. You can watch progress on GitHub (commits, PRs, issues, tags) and in `docs/STATUS.md`.
+### A4. Open the right terminal in the project folder (2 min)
+1. Unzip `specproof-kit-v2.zip` somewhere easy, e.g. `Documents`. You get a folder named `specproof`.
+2. Windows: open the `specproof` folder in File Explorer → right-click on empty space → **Open Git Bash here** (Windows 11: click "Show more options" first).
+   Mac: open Terminal, type `cd ` (with a space), drag the `specproof` folder into the window, press Enter.
 
-## 4. Run lanes in parallel (recommended)
-After M1 merges (about 2 hours in), open one terminal per lane, on different laptops or one laptop:
+Every command below goes into this window. Paste one line at a time and press Enter.
+
+### A5. Log in to GitHub and set your name (3 min)
 ```bash
-claude --worktree lane-a    # then type: /milestone M2   (later: /milestone M4)
-claude --worktree lane-b    # then type: /milestone M3   (later: /milestone M5, then /milestone M9b)
-claude --worktree lane-c    # then type: /milestone M6   (later: /milestone M7)
-claude --worktree lane-d    # then type: /milestone M8   (later: /milestone M9a)
+gh auth login
 ```
-The **integrator** stays in the main checkout, merges PRs in dependency order (see the diagram in BUILD_PLAN) and runs `/demo-check` on `main` after each merge. `.worktreeinclude` copies your `.env` into each worktree.
+Choose: **GitHub.com** → **HTTPS** → **Yes** (authenticate Git) → **Login with a web browser**. Copy the code it shows, press Enter, paste the code in the browser, approve.
 
-- **Two people:** lanes B and D on one laptop, A and C on the other.
-- **Solo:** two terminals (B and C), and follow "Solo or two-person order" in BUILD_PLAN.
-- **Overnight:** before you sleep, give each lane a bounded instruction: *"Finish the remaining tasks of M5. Push after each task. Do not start a new milestone. Write blockers in docs/STATUS.md."* Its work lands on its branch, never directly on `main`.
-- **Fresh session or confusion:** `/clear`, then *"Read docs/STATUS.md and continue /milestone M5 from the first unticked task."*
+Then (use your real name and the email of your GitHub account):
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
 
-## 5. Who does what
+### A6. Download the free AI model (5–15 min, depends on internet)
+```bash
+ollama pull qwen3:8b
+```
+(Use `ollama pull qwen3:4b` instead if you have 8 GB RAM.) Then test it:
+```bash
+ollama run qwen3:8b "Say hello in five words"
+```
+If it answers, it works. Type `/bye` if it stays open.
 
-| Claude Code | You |
-|---|---|
-| Writes all code, tests, prompts, configs, CI, Dockerfile and docs | Install tools, log in to GitHub, buy or claim API credit |
-| Creates the GitHub repo, labels, milestones and issues; pushes every task; PR + CI + merge + tag per milestone | Pick the repo name; approve making it public at the end |
-| Downloads every public document it can (`specproof fetch-data`) | Save the few files sites block (§6) |
-| Drafts the Project Alpha choices for the spec's bracketed options | Approve or edit them (15 min) |
-| Extracts requirements and proposes the gold set | Accept/edit/reject them in `specproof review-reqs` (45–60 min) |
-| Pre-labels real datasheets with evidence quotes | Two of you verify the labels (45–60 min) |
-| Generates synthetic submittals with seeded faults (labels automatic) | Read 10 findings for engineering sense (15 min) |
-| Runs evals, baseline, ablations, calibration; writes results tables | Give the go-ahead for the one-time held-out run |
-| Drafts the deck (Marp), video script, Devpost text, README | Record and edit the video, polish the deck, submit on Devpost |
+### A7. Prepare the project and create your GitHub repo (3 min)
+```bash
+cp .env.example .env
+uv sync
+bash scripts/bootstrap_github.sh specproof
+```
+- 8 GB RAM? Open `.env` (Windows: `notepad .env`, Mac: `open -e .env`), change `qwen3:8b` to `qwen3:4b`, save.
+- `uv sync` downloads Python libraries (1–2 min).
+- The last command creates a **private** repo on your GitHub and uploads the kit. It ends with `Repo: https://github.com/<you>/specproof (private)`. Open that link to check.
 
-## 6. Manual downloads (only what scripts can't fetch)
-In M6, Claude Code runs `specproof fetch-data` over `data/sources.yaml` and prints a table of `OK` / `FAILED`. For each failed item:
-1. Open its URL in a browser (fallback URLs are listed too).
-2. Save the PDF to `$SPECPROOF_DATA_DIR/raw/manual/` using the `filename` shown in the table. For HTML product pages, use the browser's Print → Save as PDF.
-3. Tell Claude Code: "manual files are in". It runs `specproof register-manual` to hash and record them.
+### A8. Keep the laptop awake all night (1 min)
+- Plug in the charger. Keep the lid **open**.
+- Windows: Settings → System → Power (& battery) → Screen and sleep → set "When plugged in, put my device to sleep after" to **Never**.
+- Mac: open a second Terminal window and run `caffeinate -dims`. Leave that window open.
+- Make sure the Ollama app is running (its icon is in the taskbar / menu bar).
 
-Always manual, for the held-out test: **one more 2–3 MW standby diesel generator spec sheet** (Cummins, Kohler or mtu; your pick), saved as `GEN-B.pdf`, with its URL pasted into the `GEN-B` entry of `data/sources.yaml`.
+### A9. Log in to Claude Code and start the overnight build (2 min)
+In the project terminal:
+```bash
+claude --permission-mode auto
+```
+- First time: it opens a browser to log in. Log in with your **Claude Enterprise** account.
+- It asks whether you trust this folder: choose **Yes**.
+- If it says auto mode isn't available, exit (`/exit`) and run `claude --permission-mode acceptEdits` instead (it may pause at some commands; see "If it stopped" below).
 
-## 7. Clock
-See "Suggested clock" in `docs/BUILD_PLAN.md`. In short: M0+M1 by 19:45, engine and data overnight, first full demo by 13:00, hardening by 16:00, final eval and v1.0.0 by 17:00, video and deck by 21:00, submitted by 22:00.
+Then paste the **overnight prompt** (section C) and press Enter. Watch the first few minutes to make sure it starts making commits, then go to sleep.
 
-## 8. When Claude Code stops for you
+---
 
-| When | What you do | Time |
-|---|---|---|
-| M0 | confirm the repo name; it stays private | 1 min |
-| M3 | run `uv run specproof llm-smoke` once with the real key | 2 min |
-| M6 | download FAILED files (§6) | 15 min |
-| M6 | approve Project Alpha spec choices (`projects/alpha/spec_overrides.yaml`) | 15 min |
-| M6 | review gold requirements (`specproof review-reqs`) | 45–60 min |
-| M6/M7 | verify real-document labels, two people | 45–60 min |
-| M7 | read 10 random findings in `ERRORS.md` | 15 min |
-| M11 | go-ahead for the held-out run; approve the GitHub release | 5 min |
-| M12 | video, deck, approve making the repo public, submit | 3 h |
+## PART B. Tomorrow morning (about 2.5 hours of your time)
 
-## 9. Submission checklist
-- [ ] `main` green; tag `v1.0.0`; GitHub release with the eval report attached
-- [ ] Fresh clone → `uv sync && uv run specproof demo --replay` works with **no API key**
-- [ ] README has setup, MCP config, models + cost + latency, results table, data sources, limitations
-- [ ] Video ≤ 5 min, uploaded unlisted, link tested in a private window
-- [ ] Deck, 8–10 slides, exported to PDF
-- [ ] Repo made public (you approved it) and checked while logged out
-- [ ] Devpost: Track 03 + the challenge, Students division, repo link, video, deck, every member's name and college
-- [ ] Submitted at least 1 hour before the deadline
+1. **Read the briefing (5 min).** Open `docs/STATUS.md` (or on GitHub). The top section "Morning briefing" lists what works and your to-do list.
+2. **Download blocked files (10 min).** Websites sometimes block scripts. For each file listed as FAILED, open its link in your browser, save the PDF into the folder `data/raw/manual/` inside `specproof` with the exact file name shown, then tell Claude Code: "manual files are in". The usual suspects:
+   - Eaton Magnum DS page: https://www.eaton.com/ca/en-gb/catalog/low-voltage-power-distribution-controls-systems/front-access-magnum-ds-low-voltage-switchgear.html → browser menu → Print → **Save as PDF** → `EATON-MAGNUM-DS-PRODUCT-PAGE.pdf`
+   - Cat C175-16 generator: https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/1000028916.html → download the spec sheet PDF on the page (or Print → Save as PDF) → `CAT-C175-16-60HZ.pdf`
+   - Everything else has its link in `data/sources.yaml`.
+3. **Approve the project choices (15 min).** Open `projects/alpha/spec_overrides.yaml`. Each choice says what was picked and why. If they look sensible for a 480 V data center, change `status:` to `approved` and fill `approved_by:` with your name. Tell Claude Code "overrides approved".
+4. **Spot-check 15 requirements (15 min).** Claude Code tells you which file. For each item, check the quote really says what the requirement says. Write "ok" or what's wrong.
+5. **Optional: check labels on 2 datasheets (30 min)** if the briefing asks.
+6. **Record the demo video (60 min).** See part D.
+7. **Deck (30 min).** Claude Code writes `docs/pitch/deck.md`. Ask it to export a PDF, or paste the slide text into Google Slides/Canva.
+8. **Make the repo public and submit (15 min).** Tell Claude Code "make the repo public", approve when it asks, then submit on Devpost: repo link, video link, deck PDF, Track 03, Students division, all members' names and colleges.
 
-## 10. If something goes wrong
-- **Rate limits or API errors:** set `SPECPROOF_CONCURRENCY=3`; route `extract_strong` to Haiku in `config/models.yaml` for development runs.
-- **A datasheet won't parse:** use another document from `data/sources.yaml`; scanned PDFs are a known limit.
-- **Behind schedule:** apply the cut list at the end of BUILD_PLAN. Never cut the eval, quote verification, coverage or the keyless demo.
-- **A worktree session lost the API key:** check `.env` exists in the main checkout and `.worktreeinclude` lists it, then start a new worktree session.
-- **CI fails only on GitHub:** `gh run view --log-failed`, fix on the branch, push.
-- **Budget alarm:** the cost meter stops at `SPECPROOF_MAX_USD_PER_RUN`; read `var/runs/<run_id>/audit.jsonl` for which prompt spent it.
+### If it stopped during the night
+Open the project terminal, run `claude --permission-mode auto`, and paste:
+> Read docs/STATUS.md and continue following docs/AUTOPILOT.md from where you stopped.
+
+If it hit a Claude usage limit, wait until the limit resets, then do the same.
+
+---
+
+## PART C. The overnight prompt (copy everything inside the box)
+
+```text
+Read CLAUDE.md, docs/AUTOPILOT.md, docs/STATUS.md and docs/BUILD_PLAN.md.
+
+I'm going to sleep. Follow docs/AUTOPILOT.md and build SpecProof on your own until every step in it is done or blocked.
+
+Rules for tonight:
+1. Free only. The AI model is the local Ollama model named in .env (SPECPROOF_LOCAL_MODEL). Never use paid APIs, never add API keys, never sign up for anything, never use Gemini or any hosted model.
+2. Don't wait for me. When a step needs a human, do everything around it, add the exact request to "Waiting on human" in docs/STATUS.md, and move on to the next step that doesn't depend on it.
+3. I already ran scripts/bootstrap_github.sh: the private GitHub repo exists and main is pushed. Continue M0 from the first task that isn't done.
+4. For each milestone, follow .claude/skills/milestone/SKILL.md and finish with .claude/skills/ship/SKILL.md: branch, tests, one commit and push per task, PR, CI, squash-merge, tag. Don't stop to report between milestones; go straight to the next one.
+5. Keep the repo private. Never force-push, delete branches or tags, or change visibility.
+6. If something fails 3 times, write it in docs/STATUS.md, push, and continue with the next independent step. If you are about to hit a usage limit, write where you stopped in docs/STATUS.md first and push.
+7. When you finish or can't continue, write the "Morning briefing" at the top of docs/STATUS.md as described in docs/AUTOPILOT.md section 5 (written for a beginner), push, and stop.
+
+Start now.
+```
+
+---
+
+## PART D. The demo video (you record it; Claude Code prepares everything)
+Claude Code can't film your screen or speak for you, so you record it. It prepares the script (`docs/pitch/video_script.md`), a one-command demo (`bash scripts/demo_run.sh`) and the report pages to show.
+
+1. Free recorder: Windows **Clipchamp** (preinstalled on Windows 11) or **Xbox Game Bar** (press Win + Alt + R to start/stop); Mac: press **Cmd + Shift + 5**. Or OBS Studio (https://obsproject.com) on either.
+2. Do one practice run reading the script, then record. Up to 5 minutes. Speak simply: problem → live demo → results → how Amber uses it.
+3. Upload to YouTube as **Unlisted**, open the link in a private window to check it plays, and paste it into Devpost.
+
+---
+
+## What's free and what's not
+Everything here is free: Git, GitHub (free account), GitHub CLI, uv, Python libraries, Ollama and the Qwen3 model, Claude Code through your existing Enterprise plan. Nothing asks for a card. If anything ever asks for payment or an API key, stop and don't enter it.
+
+## What's in the kit (for reference)
+- `CLAUDE.md`: rules Claude Code follows. `docs/AUTOPILOT.md`: the overnight plan. `docs/BUILD_PLAN.md`: all milestones and tasks.
+- `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/CONTRACTS.md`, `docs/EVALUATION.md`, `docs/DATASET.md`: what the product is and how it's proven.
+- `docs/ROADMAP.md`: future ideas. `docs/DEMO_AND_PITCH.md`: video, deck, Devpost text, judge Q&A.
+- `docs/STATUS.md`: live progress, written by Claude Code. Check it on GitHub any time.

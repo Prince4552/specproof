@@ -92,7 +92,7 @@ SpecProof is a suite of specialist agents that Kaya's Amber calls to answer, wit
 | Accuracy | Targets in `docs/EVALUATION.md` §5, reported with confidence intervals and a baseline |
 | Trust | 0 unverified entities in outputs; 100% coverage; every finding cites the spec, plus evidence or the reason there is none |
 | Latency | p50 ≤ 90 s, p95 ≤ 180 s per submittal with ≤ 60 requirements (live, concurrency 6) |
-| Cost | ≤ $0.50 per submittal check (target), metered and printed |
+| Cost | $0: runs on a local open-weight model (no API fees); latency and hardware reported per run |
 | Determinism | Replay reproduces reports byte-for-byte apart from run ids and timestamps |
 | Security | Untrusted-document handling; secrets never logged; injection flags; localhost HTTP with token |
 | Privacy | Data leaves only to the configured LLM endpoint; private mode keeps it on-premises |
@@ -110,7 +110,7 @@ SpecProof is a suite of specialist agents that Kaya's Amber calls to answer, wit
 v0.1 contracts → v0.5 check core → v0.9 full suite → **v1.0.0 submission (8 Dec)** → v1.1 finale (17 Dec): BidScope, measured private mode, a larger evaluation.
 
 ## 9. Assumptions and constraints
-Public data only; a fictional project; synthetic vendors clearly marked. English-language US specs with mixed SI/US units. API budget about $30. Thirty hours of build time.
+Public data only; a fictional project; synthetic vendors clearly marked. English-language US specs with mixed SI/US units. API budget $0: a local model via Ollama, no hosted APIs. Thirty hours of build time.
 
 ## 10. Risks
 
