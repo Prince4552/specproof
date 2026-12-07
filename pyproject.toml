@@ -52,7 +52,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # allow ≥ ≤ – in strings and docs
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q"
+addopts = "-q -m 'not live and not data'"
 asyncio_default_fixture_loop_scope = "function"
 markers = [
   "live: calls a real LLM provider or the network (skipped in CI)",
@@ -64,4 +64,4 @@ python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
-files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py"]
+files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py", "src/specproof/llm"]

@@ -4,6 +4,7 @@ All notable changes are listed here. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 ### Added
+- M3 (v0.3.0): LLM gateway (`llm/`): OllamaProvider (local qwen3:8b via `/api/chat` + JSON-schema `format`, one repair retry), role router, record/replay cache with `replay export`, cost meter (tier support, $0 local), budget guard, hash-only audit log, versioned prompts with an untrusted-content preamble, FakeLLM, `specproof llm-smoke` (live: 255/55 tokens, $0).
 - M1 (v0.1.0): contracts frozen at schema 1.0 with a FR→field map; `errors.py` (one class per `ErrorInfo.code`), `config.py` (pydantic-settings), content-addressed `store.py` with atomic writes; stale-schema CI check; mypy strict on platform modules.
 - M0: Apache-2.0 license, secret hook enabled and proven, CI (lint, format, tests, types), LF line endings.
 - Free mode: local open-weight model via Ollama by default (ADR-0007); overnight autopilot plan (`docs/AUTOPILOT.md`).
