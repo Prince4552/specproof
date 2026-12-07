@@ -53,6 +53,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # allow ≥ ≤ – in strings and docs
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"
 markers = [
   "live: calls a real LLM provider or the network (skipped in CI)",
   "data: needs downloaded third-party documents",
