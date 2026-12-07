@@ -105,7 +105,7 @@ Lane: A · Branch: `m2-ingest` · Depends on: M1 · Time box: 2.5 h · Tag: `v0.
 
 Goal: turn any spec or product PDF into pages, words with boxes, paragraphs, tables and security flags; locate any quote and draw it.
 
-- [ ] M2-T1 `ingest/pdf.py`: PyMuPDF; per page store words with bboxes, blocks, text, size; flag pages with fewer than 50 text characters as `needs_ocr`. Persist `pages.jsonl` in the store.
+- [x] M2-T1 `ingest/pdf.py`: PyMuPDF; per page store words with bboxes, blocks, text, size; flag pages with fewer than 50 text characters as `needs_ocr`. Persist `pages.jsonl` in the store.
 - [ ] M2-T2 `ingest/docx.py` (python-docx): paragraphs with index locators (`page=None`). RTF and other formats fail with `E_PARSE_FAILED` and a message to export PDF.
 - [ ] M2-T3 `ingest/spec_paragraphs.py`: CSI/UFGS structure: PART 1/2/3, paragraph numbers (`^\d+(\.\d+)+`), titles, page spans; strip spec-writer NOTE blocks (the boxed notes between lines of asterisks); record every bracketed option `[ … ]` with its position. Persist `paragraphs.jsonl`.
 - [ ] M2-T4 `ingest/tables.py`: `page.find_tables()`; cells with bboxes, header row, column x-ranges; serialize rows as `header: value | header: value` for retrieval.
