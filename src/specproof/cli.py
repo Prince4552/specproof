@@ -131,5 +131,21 @@ def evidence(
         typer.echo(f"wrote {out}")
 
 
+@app.command("serve-mcp")
+def serve_mcp(
+    http: bool = typer.Option(False, "--http", help="streamable HTTP on 127.0.0.1 (default stdio)"),
+    port: int = typer.Option(8765, "--port"),
+) -> None:
+    """Run the SpecProof MCP server (stdio by default; bearer token from SPECPROOF_MCP_TOKEN)."""
+    import logging
+    import sys
+
+    from specproof.mcp_server.server import serve
+
+    # stdout carries the MCP protocol in stdio mode: logs go to stderr only.
+    logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
+    serve(http=http, port=port)
+
+
 if __name__ == "__main__":
     app()
