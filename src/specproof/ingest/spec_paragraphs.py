@@ -15,7 +15,7 @@ _ASTERISKS = re.compile(r"^\s*([\[\]]*)\s*\*{10,}\s*$")
 _FOOTER = re.compile(r"^\s*SECTION\s+\d{2}\s?\d{2}\s?\d{2}(?:\.\d+)?\s+Page\s+\d+\s*$", re.I)
 _TOC_END = re.compile(r"--\s*End of Section Table of Contents\s*--", re.I)
 _SECTION = re.compile(r"^\s*SECTION\s+(\d{2}\s?\d{2}\s?\d{2}(?:\.\d+)?)\s*$", re.I)
-_PART = re.compile(r"^\s*PART\s+([1-3])\s+(.+?)\s*$")
+_PART = re.compile(r"^\s*([\[\]]*)\s*PART\s+([1-3])\s+(.+?)\s*$")
 _HEADING = re.compile(r"^\s*([\[\]]*)\s*(\d{1,2}(?:\.\d{1,2}){1,5})\.?\s{2,}(\S.{0,118})$")
 _END = re.compile(r"^\s*--\s*End of Section\s*--\s*$", re.I)
 
@@ -127,11 +127,15 @@ def parse_spec(pages: list[PageData]) -> tuple[SpecMeta, list[Paragraph]]:
         if _END.match(ln.text):
             break
         pm = _PART.match(ln.text)
-        if pm and pm.group(2).strip().isupper():
+        if pm and pm.group(3).strip().isupper():
+            # A closing bracket glued to the PART line ends the previous optional paragraph.
+            closing = pm.group(1).rstrip("[")
+            if closing and cur_lines:
+                cur_lines.append(_Line(ln.page, closing))
             flush()
             cur_id = None
             cur_lines = []
-            part = int(pm.group(1))
+            part = int(pm.group(2))
             continue
         hm = _HEADING.match(ln.text)
         if hm and part is not None and hm.group(2).split(".")[0] == str(part):

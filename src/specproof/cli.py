@@ -1,8 +1,25 @@
 """SpecProof command line. Milestones add commands here (see docs/BUILD_PLAN.md)."""
 
+from __future__ import annotations
+
+import sys
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Annotated
+
 import typer
 
 from specproof import __version__
+
+# Windows consoles default to cp1252; reports contain characters like "≥" and "°".
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure") and (_stream.encoding or "").lower() not in (
+        "utf-8",
+        "utf8",
+    ):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
+if TYPE_CHECKING:
+    from specproof.data_sources import ManifestEntry
 
 app = typer.Typer(
     help="SpecProof: proof-carrying spec compliance agents for Kaya's Amber.",
@@ -208,6 +225,209 @@ def serve_mcp(
     # stdout carries the MCP protocol in stdio mode: logs go to stderr only.
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
     serve(http=http, port=port)
+
+
+@app.command()
+def check(
+    reqs: str = typer.Option(..., "--reqs", help="RequirementSet JSON file or stored reqset id"),
+    submittal: str = typer.Option(..., "--submittal", help="submittal PDF or DOCX"),
+    project: str | None = typer.Option(None, "--project", help="project id, e.g. alpha"),
+    package: str | None = typer.Option(None, "--package", help="package id, e.g. SWGR-480"),
+    variant: str | None = typer.Option(None, "--variant", help="proposed model / rating"),
+    lead_time_weeks: float | None = typer.Option(None, "--lead-time-weeks"),
+    out: str | None = typer.Option(None, "--out", help="write the report JSON here"),
+) -> None:
+    """SubmittalCheck: one cited finding per requirement, stamp and schedule impact."""
+    import asyncio
+    from pathlib import Path
+
+    from specproof.check.pipeline import check_submittal
+    from specproof.check.project import load_project_context
+    from specproof.contracts import RequirementSet
+    from specproof.llm import LLMGateway
+    from specproof.store import default_store
+
+    path = Path(reqs)
+    if path.exists():
+        reqset = RequirementSet.model_validate_json(path.read_text(encoding="utf-8"))
+    else:
+        reqset = default_store().load("reqsets", reqs, RequirementSet)
+    ctx = load_project_context(project, package) if project else None
+    if ctx is not None and lead_time_weeks is not None:
+        ctx = ctx.model_copy(update={"quoted_lead_time_weeks": lead_time_weeks})
+    gateway = LLMGateway.from_settings()
+    report = asyncio.run(
+        check_submittal(
+            reqset, Path(submittal), gateway=gateway, project=ctx, proposed_variant=variant
+        )
+    )
+    text = report.model_dump_json(indent=2)
+    if out:
+        Path(out).write_text(text, encoding="utf-8")
+        typer.echo(f"wrote {out}")
+    else:
+        typer.echo(text)
+    typer.echo(f"\n# {report.report_id}\n\n{report.summary}\n")
+    typer.echo("| req_id | verdict | conf | page | rationale |\n|---|---|---|---|---|")
+    for f in report.findings:
+        page = f.evidence_refs[0].page if f.evidence_refs else ""
+        why = f.rationale.replace("|", "/")[:90]
+        typer.echo(f"| {f.req_id} | {f.verdict.value} | {f.confidence:.2f} | {page} | {why} |")
+    run = report.run
+    typer.echo(
+        f"\ncalls={run.llm_calls} replay_hits={run.replay_hits} tokens in/out="
+        f"{run.input_tokens}/{run.output_tokens} cost=${run.cost_usd:.4f} "
+        f"duration={run.duration_ms} ms"
+    )
+    for w in run.warnings:
+        typer.echo(f"note: {w}")
+
+
+@app.command("extract-reqs")
+def extract_reqs(
+    spec: str = typer.Argument(..., help="spec section PDF or DOCX"),
+    project: str = typer.Option("alpha", "--project"),
+    section: str | None = typer.Option(None, "--section", help='e.g. "26 23 00"'),
+    out: str | None = typer.Option(None, "--out", help="write the RequirementSet JSON here"),
+    no_overrides: bool = typer.Option(False, "--no-overrides", help="ignore project overrides"),
+) -> None:
+    """SpecReader: turn a spec section into verified, atomic requirements (JSON + Markdown)."""
+    import asyncio
+    from pathlib import Path
+
+    from specproof.llm.gateway import LLMGateway
+    from specproof.spec_reader.pipeline import extract_requirements
+    from specproof.spec_reader.review import to_markdown
+
+    gw = LLMGateway.from_settings()
+    rs = asyncio.run(
+        extract_requirements(
+            Path(spec),
+            gateway=gw,
+            project_id=project,
+            section=section,
+            apply_overrides=not no_overrides,
+        )
+    )
+    md = to_markdown(rs)
+    if out:
+        out_path = Path(out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(rs.model_dump_json(indent=2), encoding="utf-8")
+        out_path.with_suffix(".md").write_text(md, encoding="utf-8")
+        typer.echo(f"wrote {out_path} and {out_path.with_suffix('.md')}")
+    else:
+        typer.echo(rs.model_dump_json(indent=2))
+    typer.echo(md)
+
+
+@app.command("review-reqs")
+def review_reqs(
+    reqset: str = typer.Argument(..., help="RequirementSet JSON file or a stored reqset_id"),
+    out: str = typer.Option(..., "--out", help="eval/gold/<section>/requirements.gold.json"),
+    reject: Annotated[
+        list[str] | None, typer.Option("--reject", help="req_id to drop (repeatable)")
+    ] = None,
+) -> None:
+    """Curate a RequirementSet into a gold file (non-interactive; human spot check pending)."""
+    from pathlib import Path
+
+    from specproof.contracts import RequirementSet
+    from specproof.spec_reader.review import curate, write_gold
+    from specproof.store import default_store
+
+    reject = list(reject or [])
+    path = Path(reqset)
+    if path.exists():
+        rs = RequirementSet.model_validate_json(path.read_text(encoding="utf-8"))
+    else:
+        rs = default_store().load("reqsets", reqset, RequirementSet)
+    try:
+        curated = curate(rs, reject)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    written = write_gold(curated, Path(out), reject, reqset)
+    typer.echo(
+        f"wrote {written} ({len(curated.requirements)} kept, {len(reject)} rejected) "
+        f"and {written.parent / 'CURATION.md'}"
+    )
+
+
+def _print_manifest(entries: Mapping[str, ManifestEntry], only: list[str] | None = None) -> None:
+    """Print an OK/FAILED table of manifest entries."""
+    typer.echo(f"{'STATUS':<14} {'ID':<36} {'BYTES':>10}  DETAIL")
+    counts: dict[str, int] = {}
+    for key in sorted(entries):
+        e = entries[key]
+        if only and e.id not in only:
+            continue
+        counts[e.status] = counts.get(e.status, 0) + 1
+        size = str(e.bytes) if e.bytes is not None else "-"
+        typer.echo(f"{e.status:<14} {e.id:<36} {size:>10}  {e.detail[:80]}")
+    typer.echo(" ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+
+
+@app.command("fetch-data")
+def fetch_data(
+    only: list[str] | None = typer.Option(None, "--only", help="source id(s) to fetch"),  # noqa: B008
+) -> None:
+    """Download public documents from data/sources.yaml into $SPECPROOF_DATA_DIR/raw/."""
+    from specproof import data_sources
+    from specproof.config import get_settings
+
+    entries = data_sources.fetch_all(get_settings(), only=only or None)
+    _print_manifest(entries, only or None)
+
+
+@app.command("register-manual")
+def register_manual() -> None:
+    """Hash documents a person saved into raw/manual/ and update the manifest."""
+    from specproof import data_sources
+    from specproof.config import get_settings
+
+    _print_manifest(data_sources.register_manual(get_settings()))
+
+
+synth_app = typer.Typer(help="Synthetic submittal generator.", no_args_is_help=True)
+app.add_typer(synth_app, name="synth")
+
+
+@synth_app.command("build")
+def synth_build(
+    set_name: str = typer.Option(..., "--set", help="smoke | dev | test"),
+    gold: list[str] | None = typer.Option(  # noqa: B008
+        None, "--gold", help="gold requirements.gold.json (default: eval/gold/*/)"
+    ),
+    per_spec: int | None = typer.Option(None, "--per-spec", help="cases per gold set"),
+    seed: int | None = typer.Option(None, "--seed"),
+    out: str | None = typer.Option(
+        None, "--out", help="dataset folder (default eval/datasets/<set>)"
+    ),
+) -> None:
+    """Build synthetic cases: case.yaml, submittal.pdf and labels.json per case."""
+    from pathlib import Path
+
+    from specproof.synth.build import DATASETS, DEFAULTS, build_from_gold, build_smoke, gold_files
+
+    if set_name not in DEFAULTS:
+        typer.echo(f"unknown set {set_name!r}; use smoke, dev or test", err=True)
+        raise typer.Exit(code=2)
+    n_default, seed_default = DEFAULTS[set_name]
+    n, s = per_spec or n_default, seed if seed is not None else seed_default
+    out_dir = Path(out) if out else DATASETS / set_name
+    if set_name == "smoke" and not gold:
+        labels = build_smoke(out_dir=out_dir, n=n, seed=s)
+    else:
+        paths = [Path(g) for g in gold] if gold else gold_files()
+        if not paths:
+            typer.echo("no gold sets found under eval/gold/*/requirements.gold.json", err=True)
+            raise typer.Exit(code=1)
+        labels = []
+        for i, p in enumerate(paths):
+            labels += build_from_gold(p, set_name=set_name, out_dir=out_dir, n=n, seed=s + i)
+    for lab in labels:
+        typer.echo(f"{lab.case_id:<22} {','.join(lab.operators)}")
+    typer.echo(f"wrote {len(labels)} cases to {out_dir / 'cases'}")
 
 
 if __name__ == "__main__":

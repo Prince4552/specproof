@@ -1,0 +1,34 @@
+case_id: smoke-04
+set: smoke
+spec_section: 26 99 01
+reqset_path: eval/datasets/smoke/requirements.gold.json
+seed: 104
+revision: R1
+vendor: Vendor-X (SYNTHETIC)
+project_name: Project Alpha (fictional)
+package_id: UPS-480
+variants:
+- SYN-SU-100
+- SYN-SU-200
+- SYN-SU-300
+proposed_variant: SYN-SU-100
+quoted_lead_time_weeks: 20.0
+submittal_date: '2026-12-08'
+mutations:
+- op: resubmittal_pair
+  req_id: null
+  note: ''
+- op: value_shift_fail
+  req_id: 269901/2.2#1
+  note: unresolved from R0
+- op: resubmittal_pair
+  req_id: 269901/2.3#1
+  note: fixed in R1
+- op: resubmittal_pair
+  req_id: 269901/2.2#5
+  note: fixed in R1
+- op: value_shift_fail
+  req_id: 269901/2.1#1
+  note: regression in R1
+clean_twin: null
+prior_case: smoke-03
