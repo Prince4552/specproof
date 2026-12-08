@@ -21,9 +21,9 @@ from specproof.contracts import (
     DocRole,
     LLMMode,
     Op,
+    Qualifier,
     Quantity,
     QuantityKind,
-    Qualifier,
     ReqCategory,
     Requirement,
     RequirementSet,
@@ -79,7 +79,9 @@ def main(yaml_path: Path, spec_pdf: Path) -> Path:
                 kind=kind,
                 qualifier=Qualifier(t.get("qualifier", "unspecified")),
             )
-        sev = Severity(item["severity"]) if "severity" in item else sev_rules.severity_for(cat, param)
+        sev = (
+            Severity(item["severity"]) if "severity" in item else sev_rules.severity_for(cat, param)
+        )
         reqs.append(
             Requirement(
                 req_id=req_id(section, pid, counters[pid]),
