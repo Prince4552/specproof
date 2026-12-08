@@ -175,6 +175,25 @@ def demo(
     console.print("Every result is a recommendation; a person reviews and applies the stamp.")
 
 
+@app.command("mcp-smoke")
+def mcp_smoke(
+    full: bool | None = typer.Option(
+        None, "--full/--quick", help="also run the model-backed tools on the smoke set (replay)"
+    ),
+) -> None:
+    """Spawn the MCP server over stdio, list tools, check outputSchemas, call tools (no model)."""
+    import asyncio
+
+    from specproof.mcp_server.smoke import run_smoke
+
+    res = asyncio.run(run_smoke(full=full))
+    for name, passed, detail in res.checks:
+        typer.echo(f"{'PASS' if passed else 'FAIL'}  {name}" + (f"  ({detail})" if detail else ""))
+    typer.echo("mcp smoke: OK" if res.ok else "mcp smoke: FAILED")
+    if not res.ok:
+        raise typer.Exit(code=1)
+
+
 @app.command("serve-mcp")
 def serve_mcp(
     http: bool = typer.Option(False, "--http", help="streamable HTTP on 127.0.0.1 (default stdio)"),
