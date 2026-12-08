@@ -235,7 +235,7 @@ Done when: the demo shows ranked equivalents with sources from real catalog docu
 ## M9b: BackCheck and ReviewDraft
 Lane: B · Branch: `m9b-backcheck-review` · Depends on: M5 · Time box: 2 h · Tag: `v0.9.1`
 
-- [ ] M9b-T1 `backcheck`: check the resubmittal against the same RequirementSet; diff by req_id → statuses; regressions highlighted; summary; stamp.
+- [x] M9b-T1 `backcheck`: check the resubmittal against the same RequirementSet; diff by req_id → statuses; regressions highlighted; summary; stamp.
 - [ ] M9b-T2 `draft_review`: stamp label; transmittal Markdown (project, package, spec, revision, action, summary, numbered comments with paragraph and page refs, needs-review list, disclaimers, "for reviewer approval"). DOCX export is a stretch.
 - [ ] M9b-T3 Tests on the synthetic R0/R1 pair; CLI and MCP wiring.
 
