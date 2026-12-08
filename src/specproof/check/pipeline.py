@@ -281,9 +281,11 @@ def _decide_one(
         return decide_rule(r, items, ctx, variant)
     hits = scan_hits[r.req_id] if r.req_id in scan_hits else scan_pages(r, ctx)
     other_variants = extraction.verified.get(r.req_id, [])
-    if hits or other_variants:
-        rejected = sum(1 for x in extraction.rejected if x.req_id == r.req_id)
-        d = decide_unproven(r, hits or sorted({v.page for v in other_variants}), rejected)
+    rejected = [x for x in extraction.rejected if x.req_id == r.req_id]
+    if hits or other_variants or rejected:
+        # The model pointed at something (even if unproven): a person decides, never `missing`.
+        pages = hits or sorted({v.page for v in other_variants} | {x.page or 0 for x in rejected})
+        d = decide_unproven(r, [p for p in pages if p], len(rejected))
         if other_variants:
             d.flags.append("variant_value_missing")
         return d

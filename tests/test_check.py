@@ -117,6 +117,20 @@ def test_verify_variant_column_and_numbers(ctx: DocContext) -> None:
     assert isinstance(kept, Verified) and kept.attr.source.match_score == 0
 
 
+def test_verify_table_row_fallback(ctx: DocContext) -> None:
+    _trap, honest = DRAFTS[R_SCCR.req_id]
+    loose = honest.model_copy(update={"quote": "Short-circuit rating: 50 kA"})
+    v = verify_draft(loose, R_SCCR, ctx, shown_pages=[2])
+    assert isinstance(v, Verified) and v.attr.source.match_score == 92.0
+    assert v.attr.source.quote == "Short-circuit rating (kA) 65 50"
+    assert v.attr.variant_label == "SYN-500"
+    trap = loose.model_copy(update={"value": 65.0})  # SYN-400's value claimed for SYN-500
+    assert isinstance(verify_draft(trap, R_SCCR, ctx, shown_pages=[2]), Rejected)
+    short = honest.model_copy(update={"quote": "50"})
+    s = verify_draft(short, R_SCCR, ctx, shown_pages=[2])
+    assert isinstance(s, Verified) and s.attr.variant_label == "SYN-500"
+
+
 def test_verify_qualifier_and_conditions(ctx: DocContext) -> None:
     thd = verify_draft(DRAFTS[R_THD.req_id][0], R_THD, ctx)
     assert isinstance(thd, Verified) and thd.attr.value.qualifier == Qualifier.TYPICAL

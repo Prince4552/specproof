@@ -23,14 +23,15 @@ from specproof.check.context import DocContext
 from specproof.check.identity import looks_like_variant
 from specproof.contracts import Condition, ProductAttribute, Qualifier, Requirement
 from specproof.contracts.llm_io import AttributeDraft
-from specproof.ingest.locate import LocateResult, find_bounded
+from specproof.ingest.locate import LocateResult, find_bounded, words_in_box
 from specproof.ingest.models import PageData, Table, Word
-from specproof.ingest.normalize import normalize_text, numbers_in
+from specproof.ingest.normalize import normalize_text, numbers_in, numbers_present
 from specproof.ingest.tables import column_for_x
 
 log = logging.getLogger(__name__)
 
 UnitSource = Literal["explicit", "header", "none"]
+TABLE_ROW_SCORE = 92.0  # quote rebuilt from a table row: lowest accepted locator score
 _TYPICAL = re.compile(r"\btyp(?:ical|ically|\.)?(?=\W|$)")
 _NOMINAL = re.compile(r"\bnom(?:inal|\.)?(?=\W|$)")
 _UP_TO = re.compile(r"\bup to\b")
@@ -145,14 +146,78 @@ def verify_draft(
     shown_pages: list[int] | None = None,
     no_quote_verification: bool = False,
 ) -> Verified | Rejected:
-    """Turn one draft into a verified attribute, or say why not."""
+    """Turn one draft into a verified attribute, or say why not.
+
+    If the quote is not located (or points at the wrong table column), a table row whose label
+    shares a word with the quote and whose cell in the draft's variant column holds the value
+    is tried (every number in the model's quote must be in that row); its quote is rebuilt from
+    the page's own words (match_score 92).
+    """
     if not draft.found or not draft.quote:
         return Rejected(draft.req_id, draft.page, "no quote")
     loc = ctx.locate(draft.quote, draft.page, shown_pages)
-    if loc is None:
-        if not no_quote_verification:
-            return Rejected(draft.req_id, draft.page, "quote not located on the page")
+    if loc is None and no_quote_verification:
         return _unverified(draft, req, ctx)
+    first: Verified | Rejected = (
+        _check(draft, req, ctx, loc)
+        if loc is not None
+        else Rejected(draft.req_id, draft.page, "quote not located on the page")
+    )
+    if isinstance(first, Verified):
+        return first
+    cell = table_locate(draft, ctx, shown_pages)
+    if cell is not None:
+        second = _check(draft, req, ctx, cell)
+        if isinstance(second, Verified):
+            log.info("draft for %s verified from a table row on page %d", draft.req_id, cell.page)
+            return second
+    return first
+
+
+def table_locate(
+    draft: AttributeDraft, ctx: DocContext, shown_pages: list[int] | None = None
+) -> LocateResult | None:
+    """Locate a table value by row label words + value (+ variant column), from page words."""
+    if draft.value is None:
+        return None
+    want = num_str(draft.value)
+    qwords = {w for w in re.findall(r"[a-z]{3,}", normalize_text(draft.quote or ""))}
+    label = (draft.variant_label or "").strip() or None
+    order = [p for p in [draft.page, *(shown_pages or [])] if p is not None and p in ctx.pages]
+    best: tuple[int, LocateResult] | None = None
+    for pno in dict.fromkeys(order):
+        page = ctx.pages[pno]
+        for t in ctx.tables.get(pno, []):
+            for row in t.rows:
+                if not row or row[0].bbox is None:
+                    continue
+                overlap = len(qwords & set(re.findall(r"[a-z]{3,}", normalize_text(row[0].text))))
+                if overlap == 0:
+                    continue
+                for ci, cell in enumerate(row[1:], start=1):
+                    if cell.bbox is None or want not in numbers_in(cell.text):
+                        continue
+                    head = t.header[ci] if ci < len(t.header) else ""
+                    if label and not _has(normalize_text(head), label):
+                        continue
+                    box = [
+                        row[0].bbox[0],
+                        min(row[0].bbox[1], cell.bbox[1]),
+                        cell.bbox[2],
+                        max(row[0].bbox[3], cell.bbox[3]),
+                    ]
+                    text = words_in_box(page, box)
+                    if not text or not numbers_present(draft.quote or "", text):
+                        continue
+                    loc = LocateResult(pno, TABLE_ROW_SCORE, box, normalize_text(text), (), text)
+                    if best is None or overlap > best[0]:
+                        best = (overlap, loc)
+    return best[1] if best else None
+
+
+def _check(
+    draft: AttributeDraft, req: Requirement, ctx: DocContext, loc: LocateResult
+) -> Verified | Rejected:
     page = ctx.pages[loc.page]
     located = loc.page_quote or loc.matched_text
     label = (draft.variant_label or "").strip() or None
