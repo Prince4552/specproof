@@ -29,6 +29,9 @@ class CacheEntry(BaseModel):
     provider: str
     model: str
     output_json: str
+    # Set when the model's output was unusable (ContractViolationError): replay then reproduces
+    # the failure, so code paths that react to it (e.g. a larger retry) replay faithfully.
+    error: str | None = None
     input_tokens: int = 0
     output_tokens: int = 0
     latency_ms: int = 0
