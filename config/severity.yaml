@@ -5,10 +5,10 @@ rules:
     fundamental: true
     parameter_patterns: ["^system_voltage$", "^phases_wires$", "^frequency$", "^equipment_type$"]
   - severity: critical
-    parameter_patterns: ["short_circuit", "interrupting", "withstand", "ampacity", "^rated_k(va|w)$", "listing", "arc_resist", "battery_runtime"]
+    parameter_patterns: ["short_circuit", "interrupting", "withstand", "ampacity", "^rated_k(va|w)$", "listing", "arc_resist", "battery_runtime", "static_switch_rating", "^breaker_type$", "seismic"]
     categories: [electrical_rating, safety_listing]
   - severity: major
-    parameter_patterns: ["efficiency", "thd", "temperature_rise", "noise", "sound", "dimension", "power_factor"]
+    parameter_patterns: ["efficiency", "thd", "temperature_rise", "noise", "sound", "dimension", "power_factor", "regulation", "transient", "overload", "neutral_bus", "control_voltage", "communication"]
     categories: [performance, environmental, construction, controls_monitoring]
   - severity: minor
     parameter_patterns: ["finish", "paint", "nameplate", "color"]
