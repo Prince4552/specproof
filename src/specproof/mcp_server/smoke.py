@@ -14,11 +14,14 @@ import sys
 import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from mcp import Client, StdioServerParameters
 
 from specproof.config import REPO_ROOT
+
+if TYPE_CHECKING:
+    from specproof.store import Store
 
 SMOKE_DIR = REPO_ROOT / "eval" / "datasets" / "smoke"
 
@@ -51,7 +54,10 @@ def _err(result: Any) -> dict[str, Any]:
 
 
 def _code(result: Any) -> str:
-    return str(_err(result).get("code", "")) if result.is_error else ""
+    if not result.is_error:
+        return ""
+    e = _err(result)
+    return f"{e.get('code', '')}: {str(e.get('message', ''))[:200]}"
 
 
 async def run_smoke(var_dir: Path | None = None, full: bool | None = None) -> SmokeResult:
@@ -123,13 +129,13 @@ async def run_smoke(var_dir: Path | None = None, full: bool | None = None) -> Sm
             res.add(f"{cut} says not available", r.is_error and "not available" in str(_err(r)))
 
         if full:
-            await _full(c, res)
+            await _full(c, res, store)
     return res
 
 
-async def _full(c: Client, res: SmokeResult) -> None:
+async def _full(c: Client, res: SmokeResult, store: Store) -> None:
     """Model-backed tools on the smoke set (replay mode: answers must be recorded)."""
-    from specproof.synth.labels import iter_cases, load_case
+    from specproof.synth.labels import load_case
 
     r = await c.call_tool(
         "extract_requirements",
@@ -138,28 +144,40 @@ async def _full(c: Client, res: SmokeResult) -> None:
     res.add("extract_requirements", not r.is_error, _code(r))
     if r.is_error:
         return
-    reqset_id = (r.structured_content or {})["reqset_id"]
-    cases = [(p, load_case(p)) for p in iter_cases(SMOKE_DIR)]
-    r0 = next(((p, lab) for p, lab in cases if not lab.prior_case), None)
-    if r0 is None:
+    # Same story as `specproof demo`: the gold smoke requirement set (reproducible), the R0
+    # case that has a resubmittal, and the case's project context and proposed variant.
+    from specproof.contracts import RequirementSet
+    from specproof.demo import _pick_cases
+
+    gold = RequirementSet.model_validate_json(
+        (SMOKE_DIR / "requirements.gold.json").read_text(encoding="utf-8")
+    )
+    store.save("reqsets", gold.reqset_id, gold)
+    r0_dir, r1_dir = _pick_cases(SMOKE_DIR)
+    if r0_dir is None:
         res.add("smoke cases", False, "no R0 case")
         return
-    r = await c.call_tool(
-        "check_submittal",
-        {"request": {"reqset_id": reqset_id, "submittal": {"path": str(r0[0] / r0[1].submittal)}}},
-    )
+    r0 = load_case(r0_dir)
+    request: dict[str, Any] = {
+        "reqset_id": gold.reqset_id,
+        "submittal": {"path": str(r0_dir / r0.submittal)},
+        "proposed_variant": r0.proposed_variant,
+    }
+    if r0.project_context is not None:
+        request["project_context"] = r0.project_context.model_dump(mode="json")
+    r = await c.call_tool("check_submittal", {"request": request})
     res.add("check_submittal", not r.is_error, _code(r))
     if r.is_error:
         return
     report_id = (r.structured_content or {})["report_id"]
-    r1 = next(((p, lab) for p, lab in cases if lab.prior_case == r0[1].case_id), None)
-    if r1 is not None:
+    if r1_dir is not None:
+        r1 = load_case(r1_dir)
         r = await c.call_tool(
             "backcheck_submittal",
             {
                 "request": {
                     "prior_report_id": report_id,
-                    "resubmittal": {"path": str(r1[0] / r1[1].submittal)},
+                    "resubmittal": {"path": str(r1_dir / r1.submittal)},
                 }
             },
         )

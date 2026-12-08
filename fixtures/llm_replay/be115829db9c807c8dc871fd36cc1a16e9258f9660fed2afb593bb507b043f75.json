@@ -1,0 +1,13 @@
+{
+ "key": "be115829db9c807c8dc871fd36cc1a16e9258f9660fed2afb593bb507b043f75",
+ "prompt": "check_extract",
+ "prompt_version": "1+p1",
+ "provider": "ollama",
+ "model": "qwen3:8b",
+ "output_json": "",
+ "error": "E_CONTRACT_VIOLATION: model output failed validation twice for AttributeDraftBatch: - : Invalid JSON: EOF while parsing an object at line 180 column 20",
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "latency_ms": 0,
+ "created_at": "2026-12-08T10:21:31.114798Z"
+}
