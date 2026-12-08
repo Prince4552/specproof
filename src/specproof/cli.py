@@ -131,6 +131,50 @@ def evidence(
         typer.echo(f"wrote {out}")
 
 
+@app.command()
+def demo(
+    replay: bool = typer.Option(False, "--replay", help="no model calls: recorded answers only"),
+    out: str = typer.Option("var/demo", "--out", help="folder for report.html and friends"),
+) -> None:
+    """The Project Alpha story on the smoke set: extract, check R0, draft review, back-check R1."""
+    import asyncio
+    import time
+    from pathlib import Path
+
+    from rich.console import Console
+    from rich.table import Table
+
+    from specproof.demo import run_demo
+    from specproof.errors import SpecProofError
+
+    console = Console()
+    t0 = time.perf_counter()
+    try:
+        res = asyncio.run(run_demo(Path(out), replay=replay))
+    except SpecProofError as exc:
+        console.print(f"[bold red]demo failed[/] {exc.code}: {exc.message}")
+        if exc.code == "E_REPLAY_MISS":
+            console.print("A recorded model answer is missing; record it or run without --replay.")
+        raise typer.Exit(code=1) from exc
+    table = Table(title="SpecProof demo: Project Alpha (smoke set)")
+    for col in ("Step", "Time", "LLM calls", "Cost", "Result"):
+        table.add_column(col)
+    for s in res.steps:
+        calls = "stub" if s.stub else (str(s.run.llm_calls) if s.run else "-")
+        cost = "stub" if s.stub else (f"${s.run.cost_usd:.2f}" if s.run else "-")
+        table.add_row(s.name, f"{s.seconds:.1f} s", calls, cost, s.detail)
+    console.print(table)
+    for note in res.notes:
+        console.print(f"[yellow]note[/] {note}")
+    console.print(
+        f"total {time.perf_counter() - t0:.1f} s, {res.llm_calls} LLM calls,"
+        f" cost ${res.cost_usd:.2f} (local model), mode {'replay' if replay else 'configured'}"
+    )
+    for f in res.files:
+        console.print(f"wrote {f}")
+    console.print("Every result is a recommendation; a person reviews and applies the stamp.")
+
+
 @app.command("serve-mcp")
 def serve_mcp(
     http: bool = typer.Option(False, "--http", help="streamable HTTP on 127.0.0.1 (default stdio)"),

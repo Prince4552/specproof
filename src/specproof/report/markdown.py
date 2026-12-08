@@ -8,7 +8,15 @@ from __future__ import annotations
 
 import re
 
-from specproof.contracts import ComplianceReport, Finding, SourceRef, Verdict
+from specproof.contracts import (
+    BackCheckReport,
+    ComplianceReport,
+    Finding,
+    RequirementSet,
+    SourceRef,
+    Verdict,
+)
+from specproof.contracts.enums import STAMP_LABELS
 from specproof.report.common import (
     VERDICT_LABEL,
     all_disclaimers,
@@ -153,4 +161,54 @@ def render_markdown(report: ComplianceReport) -> str:
         *[f"- {md(d)}" for d in all_disclaimers(r)],
         "",
     ]
+    return "\n".join(lines)
+
+
+def render_backcheck_markdown(bc: BackCheckReport) -> str:
+    """A back-check (resubmittal vs prior review) as Markdown."""
+    lines = [
+        "# Back-check (resubmittal vs prior review)",
+        "",
+        f"**Recommended stamp: {bc.stamp_recommendation.value}"
+        f" ({STAMP_LABELS[bc.stamp_recommendation]})**. Requires human approval.",
+        "",
+        md(bc.summary),
+        "",
+        f"Prior report {md(bc.prior_report_id)}, new report {md(bc.new_report_id)}.",
+        "",
+        "Counts: " + (", ".join(f"{k} {v}" for k, v in sorted(bc.counts.items())) or "none"),
+        "",
+        "| Requirement | Parameter | Prior | Now | Status | Note |",
+        "|---|---|---|---|---|---|",
+    ]
+    for it in bc.items:
+        prior = it.prior_verdict.value if it.prior_verdict else "-"
+        lines.append(
+            f"| {md(it.req_id)} | {md(it.parameter)} | {prior} | {it.new_verdict.value} |"
+            f" {it.status.value} | {md(it.note)} |"
+        )
+    lines += ["", f"Run {md(bc.run.run_id)}, cost ${bc.run.cost_usd:.2f}.", ""]
+    lines += [f"- Warning: {md(w)}" for w in bc.run.warnings]
+    return "\n".join(lines) + "\n"
+
+
+def render_requirements_markdown(rs: RequirementSet, title: str = "Requirements") -> str:
+    """A requirement set as a compact Markdown table (SpecReader output)."""
+    lines = [
+        f"# {md(title)}: section {md(rs.spec_section)} {md(rs.spec_title or '')}",
+        "",
+        f"Spec document {md(rs.spec_doc.file_name)}; {len(rs.requirements)} requirements from"
+        f" {rs.paragraphs_scanned} paragraphs; {rs.dropped_unverified} model drafts dropped"
+        " because their quote was not found on the page.",
+        "",
+        "| Requirement | Parameter | Op | Target | Severity | Spec quote (page) |",
+        "|---|---|---|---|---|---|",
+    ]
+    for q in rs.requirements:
+        target = qty(q.target) or ", ".join(q.allowed_values)
+        lines.append(
+            f"| {md(q.req_id)} | {md(q.parameter)} | {q.op.value} | {md(target)} |"
+            f" {q.severity.value} | {md(q.source.quote)} (p.{q.source.page or '-'}) |"
+        )
+    lines += ["", *[f"- Warning: {md(w)}" for w in rs.run.warnings], ""]
     return "\n".join(lines)
