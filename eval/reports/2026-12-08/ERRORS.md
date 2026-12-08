@@ -1,4 +1,4 @@
-# Error analysis (dev only): 51 wrong of 252 items
+# Error analysis (dev only): 64 wrong of 330 items
 
 ## dev-262300-01 · `262300/2.2.1#3`: predicted **needs_review**, gold **missing**
 - Requirement: Main bus continuous current rating at least 4000 A. (`main_bus_ampacity`, op `ge`)
@@ -359,3 +359,97 @@
 - Rule: required condition(s) at full load not matched by provided (at 50 percent load)
 - Rationale: required condition(s) at full load not matched by provided (at 50 percent load)
 - Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-04 · `263353/2.4.3#1`: predicted **needs_review**, gold **complies**
+- Requirement: Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load. (`battery_runtime`, op `ge`)
+- Spec quote (p. 24): “Discharge time to end voltage: [10][15][30][_____] minutes,”
+- Evidence (p. 3): “Battery runtime (at 25 degrees C) 11 min”
+- Rule: required condition(s) at 25 degrees C not matched by provided (at 25 degrees C)
+- Rationale: required condition(s) at 25 degrees C not matched by provided (at 25 degrees C)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-04 · `263353/2.4.7#1`: predicted **needs_review**, gold **missing**
+- Requirement: AC output voltage 480 V line-to-line, 277 V line-to-neutral. (`output_voltage`, op `eq`)
+- Spec quote (p. 26): “Voltage [208][220][240][480][_____] volts line-to-line[,”
+- Rationale: Related text appears on page(s) 4, but no value could be verified (1 draft(s) failed verification). A person should check.
+- Confidence 0.50 (no factors); flags: evidence_unverified; decided by none
+
+## dev-263353-04 · `263353/2.4.7#3`: predicted **needs_review**, gold **complies**
+- Requirement: Output voltage THD at most 4 percent with linear load. (`output_voltage_thd`, op `le`)
+- Spec quote (p. 27): “Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2”
+- Evidence (p. 4): “Output voltage thd 3.6 % linear load”
+- Rule: required condition(s) linear load not matched by provided (no condition)
+- Rationale: required condition(s) linear load not matched by provided (no condition)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-04 · `263353/2.4.9#1`: predicted **needs_review**, gold **complies**
+- Requirement: Single-module efficiency at least 94 percent at full load. (`efficiency`, op `ge`)
+- Spec quote (p. 29): “Minimum Single-Module Efficiency: [94][_____] percent at full load kW”
+- Evidence (p. 4): “Efficiency 97 % at full load”
+- Rule: required condition(s) at full load not matched by provided (at 50 percent load)
+- Rationale: required condition(s) at full load not matched by provided (at 50 percent load)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-05 · `263353/2.4.2#2`: predicted **needs_review**, gold **complies**
+- Requirement: Single UPS module rated at least 675 kW. (`rated_kw`, op `ge`)
+- Spec quote (p. 24): “[_____] kW.”
+- Rationale: Related text appears on page(s) 3, but no value could be verified (1 draft(s) failed verification). A person should check.
+- Confidence 0.50 (no factors); flags: evidence_unverified; decided by none
+
+## dev-263353-05 · `263353/2.4.3#1`: predicted **needs_review**, gold **complies**
+- Requirement: Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load. (`battery_runtime`, op `ge`)
+- Spec quote (p. 24): “Discharge time to end voltage: [10][15][30][_____] minutes,”
+- Evidence (p. 3): “Battery runtime (at 25 degrees C) 11 min”
+- Rule: required condition(s) at 25 degrees C not matched by provided (at 25 degrees C)
+- Rationale: required condition(s) at 25 degrees C not matched by provided (at 25 degrees C)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-05 · `263353/2.4.6#3`: predicted **needs_review**, gold **complies**
+- Requirement: Input frequency 60 Hz. (`frequency`, op `eq`)
+- Spec quote (p. 25): “Frequency: [60][50] Hz, plus or minus 5 percent.”
+- Rationale: Related text appears on page(s) 3, but no value could be verified (1 draft(s) failed verification). A person should check.
+- Confidence 0.50 (no factors); flags: evidence_unverified; decided by none
+
+## dev-263353-05 · `263353/2.4.7#3`: predicted **needs_review**, gold **complies**
+- Requirement: Output voltage THD at most 4 percent with linear load. (`output_voltage_thd`, op `le`)
+- Spec quote (p. 27): “Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2”
+- Evidence (p. 4): “Output voltage thd 3.6 % linear load”
+- Rule: required condition(s) linear load not matched by provided (no condition)
+- Rationale: required condition(s) linear load not matched by provided (no condition)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-06 · `263353/2.4.3#1`: predicted **needs_review**, gold **complies**
+- Requirement: Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load. (`battery_runtime`, op `ge`)
+- Spec quote (p. 24): “Discharge time to end voltage: [10][15][30][_____] minutes,”
+- Evidence (p. 3): “Battery runtime (at 25 degrees C) 11 min”
+- Rule: required condition(s) at 25 degrees C not matched by provided (at 25 degrees C)
+- Rationale: required condition(s) at 25 degrees C not matched by provided (at 25 degrees C)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-06 · `263353/2.4.6#3`: predicted **needs_review**, gold **complies**
+- Requirement: Input frequency 60 Hz. (`frequency`, op `eq`)
+- Spec quote (p. 25): “Frequency: [60][50] Hz, plus or minus 5 percent.”
+- Rationale: Related text appears on page(s) 3, but no value could be verified (1 draft(s) failed verification). A person should check.
+- Confidence 0.50 (no factors); flags: evidence_unverified; decided by none
+
+## dev-263353-06 · `263353/2.4.7#3`: predicted **needs_review**, gold **complies**
+- Requirement: Output voltage THD at most 4 percent with linear load. (`output_voltage_thd`, op `le`)
+- Spec quote (p. 27): “Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2”
+- Evidence (p. 4): “Output voltage thd 3.6 % linear load”
+- Rule: required condition(s) linear load not matched by provided (no condition)
+- Rationale: required condition(s) linear load not matched by provided (no condition)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-06 · `263353/2.4.9#1`: predicted **needs_review**, gold **complies**
+- Requirement: Single-module efficiency at least 94 percent at full load. (`efficiency`, op `ge`)
+- Spec quote (p. 29): “Minimum Single-Module Efficiency: [94][_____] percent at full load kW”
+- Evidence (p. 4): “Efficiency 97 % at full load”
+- Rule: required condition(s) at full load not matched by provided (at 50 percent load)
+- Rationale: required condition(s) at full load not matched by provided (at 50 percent load)
+- Confidence 0.99 (quote=1.00, unit=1.00, condition=1.00, variant=1.00); flags: condition_mismatch; decided by none
+
+## dev-263353-06 · `263353/2.4.10#1`: predicted **needs_review**, gold **deviates**
+- Requirement: UPS provides an energy saving mode with automatic return to double conversion. (`energy_saving_mode`, op `exists`)
+- Spec quote (p. 30): “Provide the UPS with an energy saving mode”
+- Rationale: Related text appears on page(s) 5, but no value could be verified (0 draft(s) failed verification). A person should check.
+- Confidence 0.50 (no factors); flags: evidence_unverified; decided by none

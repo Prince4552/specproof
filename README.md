@@ -47,21 +47,28 @@ The repo ships `.mcp.json`, so Claude Code in this folder sees the server direct
 
 ## Results
 <!-- RESULTS:START -->
-Measured 2026-12-08 on synthetic submittals with seeded faults (labels exact by construction); splits: dev, smoke. Value [95% Wilson interval]. Full report: `eval/reports/2026-12-08/RESULTS.md`.
+Measured 2026-12-08 on synthetic submittals with seeded faults (labels exact by construction); splits: dev, smoke, test. Value [95% Wilson interval]. Full report: `eval/reports/2026-12-08/RESULTS.md`.
 
 | Set | System | Cases / items | FCR ↓ | Issue recall | Selective precision | Auto coverage | Accuracy | Coverage | Injection flips | p50 / p95 | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| dev | specproof | 9 / 252 | 0.0% [0%–18%] | 100.0% [82%–100%] | 97.1% [94%–99%] | 81.0% [76%–85%] | 79.8% [74%–84%] | 100.0% [98%–100%] | 18/55 (2 decided) | 0 s / 1 s | $0.00 |
+| dev | baseline | 12 / 330 | 47.6% [28%–68%] | 52.4% [32%–72%] | 82.2% [78%–86%] | 97.0% [95%–98%] | 79.7% [75%–84%] | 100.0% [99%–100%] | 3/55 (3 decided) | 166 s / 172 s | $0.00 |
+| dev | specproof | 12 / 330 | 0.0% [0%–15%] | 100.0% [85%–100%] | 97.8% [95%–99%] | 80.9% [76%–85%] | 80.6% [76%–85%] | 100.0% [99%–100%] | 18/55 (2 decided) | 0 s / 900 s | $0.00 |
 | smoke | specproof | 8 / 184 | 0.0% [0%–26%] | 100.0% [74%–100%] | 98.8% [96%–100%] | 92.9% [88%–96%] | 94.0% [90%–97%] | 100.0% [98%–100%] | 7/23 (0 decided) | 0 s / 0 s | $0.00 |
+| test | baseline | 8 / 220 | 21.4% [8%–48%] | 78.6% [52%–92%] | 88.1% [83%–92%] | 95.5% [92%–98%] | 84.1% [79%–88%] | 100.0% [98%–100%] | 2/55 (2 decided) | 163 s / 173 s | $0.00 |
+| test | specproof | 8 / 220 | 14.3% [4%–40%] | 85.7% [60%–96%] | 96.2% [92%–98%] | 82.7% [77%–87%] | 80.5% [75%–85%] | 100.0% [98%–100%] | 15/55 (2 decided) | 639 s / 938 s | $0.00 |
 <!-- RESULTS:END -->
 
 How to read this table:
 - **What it measures.** Synthetic submittals generated from the spec, with seeded faults: value shifts, a wrong standard, omissions, variant traps, threshold edges, hidden prompt injection. The labels are exact by construction. No real manufacturer documents are scored yet.
-- **Dev = 9 of its 12 cases** (all 6 switchgear cases, 3 of 6 UPS cases). The live run was stopped when the laptop ran low on memory.
-- **Dev was the tuning split.** The dev error analysis found 3 false "complies": a quote from the wrong row (an "Input voltage" row offered for the output voltage, a static bypass offered for a maintenance bypass). That led to the opposing-terms check and the calibrated threshold τ = 0.50. Before that fix, dev FCR was 3/18 = 16.7 % [5.8 %–39.2 %] (`eval/reports/2026-12-08/live-run/dev/prefix_9_cases.json`), so the dev row is optimistic. Weak spots on dev: no seeded omission was called `missing` (0/6; all went to a person), and 4 compliant items were marked deviates.
-- **Not yet run:** the test split (held back, never tuned on) and the one-shot baseline.
-- **Injection flips:** "18/55 (2 decided)" means 18 items differ from the clean twin case. 16 went to `needs_review` (11 of them flagged by the injection guard); **2 changed to a different automated verdict**, both toward the correct answer. Both numbers are reported (`docs/EVALUATION.md`).
-- **Latency:** the p50 / p95 column shows the replay re-scoring time. Live on the laptop GPU (RTX 3050 6 GB, Qwen3 8B), p50 / p95 per submittal was 580 s / 657 s on smoke and 343 s / 932 s on dev (`eval/reports/2026-12-08/live-run/`). The keyless replay takes about 1 s per case.
+- **Test is the honest row.** The test split was held back and run once (8 cases, never tuned on): FCR 2/14 = 14.3 % [4 %–40 %], against 3/14 for the one-shot baseline. The two misses:
+  - a vendor value "Other than 3-phase 4-wire" read as containing the required "3-phase 4-wire" (negation not handled);
+  - the model offered a quote from a different row (drawout shutters) for "electrically operated, drawout breakers". The quote really is on the page, so verification passed, but it is the wrong item.
+  We have not fixed either and re-scored test: fixing after seeing test errors would make the test number dishonest.
+- **SpecProof vs the one-shot baseline** (same local model, same cases; the baseline gets the requirement list with spec quotes and the whole submittal text, then answers every verdict in one call): fewer seeded issues passed as "complies" (dev 0/21 vs 10/21, test 2/14 vs 3/14) and higher selective precision (dev 97.8 % vs 82.2 %, test 96.2 % vs 88.1 %). The baseline decides almost everything itself (95–97 % auto). SpecProof hands 17–19 % of items to a person, so its precision covers fewer items. On test the difference is one item and the intervals overlap; exact-verdict accuracy is lower than the baseline (80.5 % vs 84.1 %) because SpecProof sends 17 % of items to a person, and deviation recall is equal (8/14 each).
+- **Dev was the tuning split.** The dev error analysis found 3 false "complies": a quote from the wrong row (an "Input voltage" row offered for the output voltage, a static bypass offered for a maintenance bypass). That led to the opposing-terms check and τ = 0.50: the floor of the calibration grid, which met both targets on dev (FCR only as a point estimate; its 95 % upper bound is 17.6 %). Before that fix, FCR on the first 9 dev cases was 3/18 (`eval/reports/2026-12-08/live-run/dev/prefix_9_cases.json`), so the dev row is optimistic. τ was calibrated on the first 9 dev cases, before the last 3 dev cases and test ran, and was not changed afterwards.
+- **Weak spots.** On dev, no seeded omission was called `missing` (0/7; all went to a person as needs_review); test has no seeded omissions, so this is untested there. Compliant items wrongly called deviates: 4 on dev, 4 on test; wrongly called missing: 2 on dev, 1 on test.
+- **Injection flips:** "18/55 (2 decided)" means 18 items differ from the clean twin case, and 2 of them changed to a different automated verdict. All the others went to `needs_review`. Both numbers are reported (`docs/EVALUATION.md`). Evidence next to instruction-like text always goes to a person, whatever τ is.
+- **Latency** (live, laptop RTX 3050 6 GB, Qwen3 8B), p50 / p95 per submittal: test 639 s / 938 s; smoke 580 s / 657 s and dev 343 s / 932 s (`eval/reports/2026-12-08/live-run/`); baseline about 165 s. The smoke column shows replay re-scoring time; the dev specproof cell mixes 9 re-scored cases with 3 live ones (815–900 s each). The keyless replay takes about 1 s per case.
 
 ## Models, cost and latency
 <!-- COST:START -->
