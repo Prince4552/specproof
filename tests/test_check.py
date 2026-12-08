@@ -56,6 +56,8 @@ def ctx(tmp_path: Path) -> DocContext:
 
 
 def run_check(tmp_path: Path, fake: FakeLLM, pdf: Path, **kw: Any) -> ComplianceReport:
+    # Pin tau so these tests do not depend on the repo's calibrated value.
+    kw.setdefault("options", CheckOptions(tau=0.80))
     return asyncio.run(check_submittal(reqset(), pdf, gateway=gateway(tmp_path, fake), **kw))
 
 
