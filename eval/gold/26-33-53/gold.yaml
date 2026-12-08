@@ -1,0 +1,198 @@
+# Gold requirements for UFGS 26 33 53 Static UPS, curated by the build agent by reading the spec
+# text (not from SpecReader output). Targets fill bracketed options with Project Alpha's choices
+# (projects/alpha/spec_overrides.yaml, status draft-autopilot). human_spot_check: pending.
+section: "26 33 53"
+title: "STATIC UNINTERRUPTIBLE POWER SUPPLY (UPS)"
+equipment_class: static_ups
+url: "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf"
+requirements:
+  - paragraph: "2.4.2"
+    quote: "Provide one UPS sized for [_____] kVA and"
+    text: "Single UPS module rated at least 750 kVA."
+    parameter: rated_kva
+    op: ge
+    target: {text: "750 kVA", value: 750, unit: "kVA", kind: apparent_power, norm_value: 750000, norm_unit: "VA"}
+  - paragraph: "2.4.2"
+    quote: "[_____] kW."
+    text: "Single UPS module rated at least 675 kW."
+    parameter: rated_kw
+    op: ge
+    target: {text: "675 kW", value: 675, unit: "kW", kind: real_power, norm_value: 675000, norm_unit: "W"}
+  - paragraph: "2.4.3"
+    quote: "Discharge time to end voltage: [10][15][30][_____] minutes"
+    text: "Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load."
+    parameter: battery_runtime
+    op: ge
+    target: {text: "10 minutes", value: 10, unit: "min", kind: time, norm_value: 600, norm_unit: "s"}
+    conditions:
+      - {key: ambient_c, op: eq, value: 25, unit: "degC", text: "at 25 degrees C"}
+  - paragraph: "2.4.4"
+    quote: "amperes (continuous duty)"
+    text: "Static switch rated at least 1200 A continuous duty."
+    parameter: static_switch_rating
+    op: ge
+    target: {text: "1200 A", value: 1200, unit: "A", kind: current}
+    severity: critical
+  - paragraph: "2.4.5"
+    quote: "Braced for at least [_____] amperes symmetrical interrupting capacity."
+    text: "Short-circuit withstand at least 65,000 A symmetrical."
+    parameter: short_circuit_rating
+    op: ge
+    target: {text: "65,000 A", value: 65000, unit: "A", kind: current}
+  - paragraph: "2.4.6"
+    quote: "Voltage [208][240][480][_____] volts line-to-line."
+    text: "AC input voltage 480 V line-to-line."
+    parameter: input_voltage
+    op: eq
+    target: {text: "480 V", value: 480, unit: "V", kind: voltage}
+    severity: critical
+  - paragraph: "2.4.6"
+    quote: "Voltage Range: Plus 10 percent, minus 15 percent nominal"
+    text: "Input voltage range +10 % / -15 % without battery discharge."
+    category: performance
+    parameter: input_voltage_range
+    op: qualitative
+  - paragraph: "2.4.6"
+    quote: "Frequency: [60][50] Hz, plus or minus 5 percent."
+    text: "Input frequency 60 Hz."
+    parameter: frequency
+    op: eq
+    target: {text: "60 Hz", value: 60, unit: "Hz", kind: frequency}
+  - paragraph: "2.4.6"
+    quote: "line: [5][10] percent maximum at full load."
+    text: "Input current THD at most 5 percent at full load."
+    category: performance
+    parameter: input_current_thd
+    op: le
+    target: {text: "5 percent", value: 5, unit: "percent", kind: ratio}
+    conditions:
+      - {key: load_pct, op: eq, value: 100, unit: "percent", text: "at full load"}
+  - paragraph: "2.4.6"
+    quote: "Input surge protection: per IEEE C62.41.1 and IEEE C62.41.2"
+    text: "Input surge protection per IEEE C62.41.1 and IEEE C62.41.2."
+    category: safety_listing
+    parameter: surge_protection_standard
+    op: contains_all
+    allowed_values: ["IEEE C62.41.1", "IEEE C62.41.2"]
+    severity: major
+  - paragraph: "2.4.7"
+    quote: "Voltage [208][220][240][480][_____] volts line-to-line"
+    text: "AC output voltage 480 V line-to-line, 277 V line-to-neutral."
+    parameter: output_voltage
+    op: eq
+    target: {text: "480 V", value: 480, unit: "V", kind: voltage}
+    severity: critical
+  - paragraph: "2.4.7"
+    quote: "Balanced load: Plus or minus 1.0 percent."
+    text: "Output voltage regulation within +/-1.0 percent for balanced load."
+    category: performance
+    parameter: output_voltage_regulation
+    op: le
+    target: {text: "1.0 percent", value: 1.0, unit: "percent", kind: ratio}
+  - paragraph: "2.4.7"
+    quote: "Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels:  maximum of 4 percent RMS total"
+    text: "Output voltage THD at most 4 percent with linear load."
+    category: performance
+    parameter: output_voltage_thd
+    op: le
+    target: {text: "4 percent", value: 4, unit: "percent", kind: ratio}
+    conditions:
+      - {key: load_type, op: eq, text: "linear load"}
+  - paragraph: "2.4.7"
+    quote: "0.9 lagging][0.95 leading to 0.9 lagging]"
+    text: "Load power factor range 0.9 leading to 0.9 lagging without derating."
+    category: performance
+    parameter: load_power_factor_range
+    op: qualitative
+  - paragraph: "2.4.7"
+    quote: "125 percent load for [10 minutes]"
+    text: "Inverter overload capability 125 percent load for at least 10 minutes."
+    category: performance
+    parameter: overload_capacity
+    op: ge
+    target: {text: "10 minutes", value: 10, unit: "min", kind: time, norm_value: 600, norm_unit: "s"}
+    conditions:
+      - {key: load_pct, op: eq, value: 125, unit: "percent", text: "125 percent load"}
+  - paragraph: "2.4.7"
+    quote: "150 percent load for [60 seconds][40 ms]."
+    text: "Inverter overload capability 150 percent load for at least 60 seconds."
+    category: performance
+    parameter: overload_capacity_150
+    op: ge
+    target: {text: "60 seconds", value: 60, unit: "s", kind: time}
+    conditions:
+      - {key: load_pct, op: eq, value: 150, unit: "percent", text: "150 percent load"}
+  - paragraph: "2.4.8.1"
+    quote: "100 percent load step: Plus or minus 5 percent."
+    text: "Output voltage transient at most +/-5 percent for a 100 percent load step."
+    category: performance
+    parameter: voltage_transient_load_step
+    op: le
+    target: {text: "5 percent", value: 5, unit: "percent", kind: ratio}
+  - paragraph: "2.4.9"
+    quote: "Minimum Single-Module Efficiency:  [94][_____] percent at full load kW"
+    text: "Single-module efficiency at least 94 percent at full load."
+    category: performance
+    parameter: efficiency
+    op: ge
+    target: {text: "94 percent", value: 94, unit: "percent", kind: ratio}
+    conditions:
+      - {key: load_pct, op: eq, value: 100, unit: "percent", text: "at full load"}
+  - paragraph: "2.4.9"
+    quote: "percent at 50 percent load."
+    text: "Single-module efficiency at least 92 percent at 50 percent load."
+    category: performance
+    parameter: efficiency_50
+    op: ge
+    target: {text: "92 percent", value: 92, unit: "percent", kind: ratio}
+    conditions:
+      - {key: load_pct, op: eq, value: 50, unit: "percent", text: "at 50 percent load"}
+  - paragraph: "2.4.10"
+    quote: "Provide the UPS with an energy saving mode"
+    text: "UPS provides an energy saving mode with automatic return to double conversion."
+    category: performance
+    parameter: energy_saving_mode
+    op: exists
+    severity: major
+  - paragraph: "2.3.9.2"
+    quote: "Provide a remote emergency power off switch that is separate from the"
+    text: "Remote emergency power off (REPO) provision."
+    category: controls_monitoring
+    parameter: repo_switch
+    op: exists
+    severity: major
+  - paragraph: "2.6.2"
+    quote: "automatically causes the bypass ac power"
+    text: "Automatic uninterrupted transfer of the load to static bypass."
+    category: performance
+    parameter: static_bypass_transfer
+    op: qualitative
+    severity: major
+  - paragraph: "2.7.1"
+    quote: "Provide a maintenance bypass switch or arrangement of switch devices"
+    text: "External maintenance bypass circuit."
+    category: construction
+    parameter: maintenance_bypass
+    op: exists
+    severity: major
+  - paragraph: "2.12"
+    quote: "This port allows the system parameters, status, alarm indication and control panel functions specified to be remotely monitored and controlled."
+    text: "Communications interface for remote monitoring and data acquisition."
+    category: controls_monitoring
+    parameter: communications
+    op: qualitative
+    severity: major
+  - paragraph: "2.17.2"
+    quote: "Perform testing for efficiency at zero output up to 100 percent of stated"
+    text: "Factory efficiency tests (witnessed at the factory; not from product data)."
+    category: testing
+    parameter: efficiency_tests
+    op: exists
+    checkable: false
+  - paragraph: "2.17.1"
+    quote: "Conduct transient tests using high-speed oscillograph type recorders"
+    text: "Factory transient response tests (not from product data)."
+    category: testing
+    parameter: transient_tests
+    op: exists
+    checkable: false

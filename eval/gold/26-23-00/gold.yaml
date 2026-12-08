@@ -1,0 +1,197 @@
+# Gold requirements for UFGS 26 23 00 Low-Voltage Switchgear, curated by the build agent by reading
+# the spec text (not from SpecReader output). Targets fill bracketed options with Project Alpha's
+# choices (projects/alpha/spec_overrides.yaml, status draft-autopilot). human_spot_check: pending.
+section: "26 23 00"
+title: "LOW-VOLTAGE SWITCHGEAR"
+equipment_class: lv_switchgear
+url: "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf"
+requirements:
+  - paragraph: "2.2"
+    quote: "IEEE C37.20.1 and UL 1558."
+    text: "Switchgear complies with IEEE C37.20.1 and UL 1558."
+    category: safety_listing
+    parameter: listings
+    op: contains_all
+    allowed_values: ["IEEE C37.20.1", "UL 1558"]
+  - paragraph: "2.2.1"
+    quote: "Voltage rating:  [480Y/277][208Y/120][_____] volts AC"
+    text: "Voltage rating 480Y/277 V AC."
+    parameter: system_voltage
+    op: one_of
+    allowed_values: ["480Y/277V"]
+    target: {text: "480Y/277 V", value: 480, unit: "V", kind: voltage}
+  - paragraph: "2.2.1"
+    quote: "[three-phase, [3][4]-wire][as indicated]"
+    text: "Three-phase, 4-wire system."
+    parameter: phases_wires
+    op: one_of
+    allowed_values: ["3-phase 4-wire"]
+  - paragraph: "2.2.1"
+    quote: "Continuous current rating of the main bus"
+    text: "Main bus continuous current rating at least 4000 A."
+    parameter: main_bus_ampacity
+    op: ge
+    target: {text: "4000 A", value: 4000, unit: "A", kind: current}
+  - paragraph: "2.2.1"
+    quote: "Short-circuit current rating:  [_____ rms symmetrical amperes]"
+    text: "Short-circuit current rating at least 65,000 A rms symmetrical."
+    parameter: short_circuit_rating
+    op: ge
+    target: {text: "65,000 A rms symmetrical", value: 65000, unit: "A", kind: current}
+  - paragraph: "2.2.1"
+    quote: "minimum ANSI short-circuit withstand rating"
+    text: "Bus system short-circuit withstand rating at least 65,000 A symmetrical, tested to IEEE C37.20.1 and UL 1558."
+    parameter: bus_withstand_rating
+    op: ge
+    target: {text: "65,000 A symmetrical", value: 65000, unit: "A", kind: current}
+  - paragraph: "2.2.1"
+    quote: "UL listed and labeled"
+    text: "Switchgear is UL listed and labeled."
+    category: safety_listing
+    parameter: ul_listed
+    op: is_true
+  - paragraph: "2.2.2"
+    quote: "consisting of vertical sections bolted together to form a rigid assembly"
+    text: "Switchgear consists of vertical sections bolted together into a rigid assembly."
+    category: construction
+    parameter: vertical_sections_bolted
+    op: qualitative
+  - paragraph: "2.2.2"
+    quote: "All circuit breakers:  front accessible with rear load connections."
+    text: "All circuit breakers are front accessible with rear load connections."
+    category: construction
+    parameter: breakers_front_accessible
+    op: is_true
+  - paragraph: "2.2.2"
+    quote: "Compartmentalized switchgear:  vertical insulating barriers between"
+    text: "Vertical insulating barriers between the device section, main bus section and cable compartment."
+    category: construction
+    parameter: compartment_barriers
+    op: qualitative
+  - paragraph: "2.2.2"
+    quote: "GPO-3, 6.35 mm 0.25 inch minimum thickness"
+    text: "Insulating barriers NEMA LI 1 Type GPO-3, at least 6.35 mm thick."
+    category: construction
+    parameter: barrier_thickness
+    op: ge
+    target: {text: "6.35 mm", value: 6.35, unit: "mm", kind: length, norm_value: 0.00635, norm_unit: "m"}
+  - paragraph: "2.2.2.2"
+    quote: "Switchgear must be certified as Type 2B arc-resistant in a NEMA 250 Type 1 enclosure."
+    text: "Switchgear certified as Type 2B arc-resistant per IEEE C37.20.7."
+    category: safety_listing
+    parameter: arc_resistance
+    op: one_of
+    allowed_values: ["Type 2B"]
+  - paragraph: "2.2.2.1"
+    quote: "NEMA ICS 6 Type [3R][1]"
+    text: "Enclosure NEMA ICS 6 Type 1 (indoor)."
+    category: construction
+    parameter: enclosure_type
+    op: one_of
+    allowed_values: ["NEMA 1"]
+  - paragraph: "2.2.2.1"
+    quote: "Paint color:  ASTM D1535 light gray No. 61 or No. 49 over rust"
+    text: "Paint color ASTM D1535 light gray No. 61 or No. 49."
+    category: construction
+    parameter: paint_finish
+    op: qualitative
+  - paragraph: "2.2.2.3"
+    quote: "Bus bars:  [copper"
+    text: "Bus bars are copper."
+    category: construction
+    parameter: bus_material
+    op: one_of
+    allowed_values: ["copper"]
+    severity: major
+  - paragraph: "2.2.2.3"
+    quote: "with silver-plated contact surfaces]"
+    text: "Bus bar contact surfaces are silver-plated."
+    category: construction
+    parameter: bus_contact_plating
+    op: one_of
+    allowed_values: ["silver-plated"]
+    severity: major
+  - paragraph: "2.2.2.3"
+    quote: "Neutral bus:  rated [100][_____] percent of the main bus"
+    text: "Neutral bus rated at least 100 percent of the main bus continuous current."
+    parameter: neutral_bus_rating
+    op: ge
+    target: {text: "100 percent", value: 100, unit: "percent", kind: ratio}
+    severity: major
+  - paragraph: "2.2.2.3"
+    quote: "copper ground bus"
+    text: "Copper ground bus, minimum 6.35 mm by 50.8 mm, along the entire length."
+    category: construction
+    parameter: ground_bus
+    op: exists
+  - paragraph: "2.2.3"
+    quote: "IEEE C37.13."
+    text: "Low-voltage power circuit breakers per IEEE C37.13."
+    category: safety_listing
+    parameter: breaker_standard
+    op: contains_all
+    allowed_values: ["IEEE C37.13"]
+  - paragraph: "2.2.3"
+    quote: "operated drawout"
+    text: "Circuit breakers are electrically operated, drawout type."
+    category: construction
+    parameter: breaker_drawout
+    op: is_true
+  - paragraph: "2.2.3"
+    quote: "short-circuit current rating[ of [_____] rms amperes symmetrical]"
+    text: "Breaker short-circuit current rating at least 65,000 A rms symmetrical at 480 V."
+    parameter: breaker_interrupting_rating
+    op: ge
+    target: {text: "65,000 A at 480 V", value: 65000, unit: "A", kind: current}
+  - paragraph: "2.2.3"
+    quote: "Equip electrically operated breakers with motor-charged, stored-energy closing mechanism"
+    text: "Electrically operated breakers have a motor-charged, stored-energy closing mechanism."
+    category: construction
+    parameter: stored_energy_closing
+    op: exists
+  - paragraph: "2.2.3"
+    quote: "Provide relays capable of communicating with"
+    text: "Protective relays communicate over Modbus TCP and have self-checking diagnostics."
+    category: controls_monitoring
+    parameter: relay_protocol
+    op: contains_all
+    allowed_values: ["Modbus TCP"]
+  - paragraph: "2.2.4"
+    quote: "four-position operation"
+    text: "Drawout breakers have four-position operation (connected, test, disconnected, withdrawn)."
+    category: construction
+    parameter: drawout_positions
+    op: qualitative
+  - paragraph: "2.2.4"
+    quote: "Provide drawout compartment shutters"
+    text: "Drawout compartments have shutters over the breaker stabs."
+    category: construction
+    parameter: compartment_shutters
+    op: exists
+  - paragraph: "2.2.6"
+    quote: "from at least 20 feet away from the front of the"
+    text: "Remote racking from at least 20 feet (6.1 m) away."
+    category: controls_monitoring
+    parameter: remote_racking_distance
+    op: ge
+    target: {text: "20 feet", value: 20, unit: "ft", kind: length, norm_value: 6.096, norm_unit: "m"}
+  - paragraph: "2.2.7"
+    quote: "microprocessor-based trip unit that provides true rms sensing"
+    text: "Microprocessor-based trip units with true rms sensing."
+    category: controls_monitoring
+    parameter: trip_unit_true_rms
+    op: is_true
+  - paragraph: "2.5.2.1"
+    quote: "Design Tests"
+    text: "Design tests per IEEE C37.20.1 (factory test reports; verified at the factory, not from product data)."
+    category: testing
+    parameter: design_tests
+    op: exists
+    checkable: false
+  - paragraph: "2.5.3"
+    quote: "Switchgear Production Tests"
+    text: "Production tests performed on the assembled switchgear (factory test, not from product data)."
+    category: testing
+    parameter: production_tests
+    op: exists
+    checkable: false
