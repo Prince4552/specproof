@@ -172,14 +172,15 @@ def build_requirements(
         op = nz.decide_op(d, d.quote)
         target = nz.quantity_for(d, vocab, parameter)
         flags = nz.ambiguity_flags(d, d.quote)
-        for values in nz.split_values(op, d.allowed_values):
+        allowed = nz.allowed_for(d)
+        for values in nz.split_values(op, allowed):
             key = json.dumps([parameter, op, d.value_text, values, d.value, d.value_max])
             if key in seen:
                 continue
             seen.add(key)
             n += 1
             text = d.text.strip() or d.quote.strip()
-            if len(values) == 1 and len(d.allowed_values) > 1:
+            if len(values) == 1 and len(allowed) > 1:
                 text = f"{text} ({values[0]})"
             out.append(
                 Requirement(

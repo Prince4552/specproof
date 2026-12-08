@@ -21,7 +21,7 @@ from specproof.llm.fake import FakeLLM
 from specproof.llm.gateway import LLMGateway
 from specproof.llm.provider import ChatRequest
 from specproof.spec_reader import overrides as ov_mod
-from specproof.spec_reader.normalize import canonical_parameter, decide_op
+from specproof.spec_reader.normalize import allowed_for, canonical_parameter, decide_op
 from specproof.spec_reader.overrides import OverrideChoice, apply_choices
 from specproof.spec_reader.review import curate, to_markdown, write_gold
 from specproof.spec_reader.units import to_quantity
@@ -336,6 +336,8 @@ def test_decide_op_and_vocab() -> None:
     assert decide_op(d2, d2.quote) == Op.BETWEEN
     d3 = draft("2.1", "UL 1558", allowed_values=["UL 1558"], op=Op.EXISTS)
     assert decide_op(d3, d3.quote) == Op.ONE_OF
+    d4 = draft("2.1", "Arc-resistant Type 2B", value_text="Arc-resistant Type 2B", op=Op.EQ)
+    assert decide_op(d4, d4.quote) == Op.ONE_OF and allowed_for(d4) == ["Arc-resistant Type 2B"]
     vocab = load_vocab()
     assert canonical_parameter("short_circuit_rating_ka", vocab) == "short_circuit_rating"
     assert canonical_parameter("Rated Voltage", vocab) == "system_voltage"

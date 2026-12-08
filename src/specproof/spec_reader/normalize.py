@@ -35,6 +35,7 @@ _GE_CUES = re.compile(r"\b(minimum|at least|not less than|no less than|or more|o
 _LE_CUES = re.compile(
     r"\b(maximum|not exceed(ing)?|not more than|no more than|or less|less than|up to)\b", re.I
 )
+MAX_TEXT_TARGET = 40
 _UNIT_SUFFIX = re.compile(
     r"_(ka|kva|kw|kvar|v|a|amps|hz|pct|percent|db|dba|c|f|mm|in|s|ms|min|minutes|kv)$"
 )
@@ -54,6 +55,21 @@ def canonical_parameter(raw: str, vocab: Vocab) -> str:
     return name
 
 
+def allowed_for(draft: RequirementDraft) -> list[str]:
+    """Allowed values; a short textual target ("Type 2B", "copper") becomes the one value."""
+    if draft.allowed_values:
+        return [a for a in draft.allowed_values if a.strip()]
+    vt = (draft.value_text or "").strip()
+    if (
+        draft.value is None
+        and vt
+        and len(vt) <= MAX_TEXT_TARGET
+        and draft.op in (Op.EQ, Op.ONE_OF, Op.CONTAINS_ALL)
+    ):
+        return [vt]
+    return []
+
+
 def decide_op(draft: RequirementDraft, quote: str) -> Op:
     """Op from the value shape and wording cues; the model's op only when cues are silent."""
     has_value = draft.value is not None
@@ -68,10 +84,11 @@ def decide_op(draft: RequirementDraft, quote: str) -> Op:
         if draft.op in (Op.GE, Op.LE, Op.GT, Op.LT, Op.EQ, Op.SUPPORTS):
             return draft.op
         return Op.EQ
-    if draft.allowed_values:
+    allowed = allowed_for(draft)
+    if allowed:
         if draft.op in (Op.ONE_OF, Op.CONTAINS_ALL):
             return draft.op
-        return Op.ONE_OF if len(draft.allowed_values) == 1 else Op.CONTAINS_ALL
+        return Op.ONE_OF if len(allowed) == 1 else Op.CONTAINS_ALL
     if draft.op in (Op.EXISTS, Op.IS_TRUE, Op.QUALITATIVE):
         return draft.op
     return Op.QUALITATIVE
@@ -135,9 +152,12 @@ def split_values(op: Op, allowed: list[str]) -> list[list[str]]:
 
 
 def checkable(part: int | None, draft: RequirementDraft, category: ReqCategory) -> bool:
-    """PART 3 is never checkable from product data; PART 1/2 follow the draft."""
+    """PART 3 is never checkable from product data; PART 2 always is; PART 1 follows the
+    draft (checkable when it defines submittal content)."""
     if part == 3:
         return False
+    if part == 2:
+        return True
     return bool(draft.checkable_from_product_data)
 
 
