@@ -79,7 +79,9 @@ def stamp_for(
     b_drivers = [f for f in findings if f.verdict in _BAD]
     if b_drivers:
         return Stamp.B, provisional, _min_conf(b_drivers)
-    return Stamp.A, provisional, _min_conf(findings)
+    # A means everything complies or is not applicable: any open item keeps it provisional.
+    open_items = any(f.verdict == Verdict.NEEDS_REVIEW for f in findings)
+    return Stamp.A, provisional or open_items, _min_conf(findings)
 
 
 def _min_conf(fs: list[Finding]) -> float:

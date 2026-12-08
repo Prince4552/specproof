@@ -44,7 +44,7 @@ def test_provisional_on_critical_needs_review() -> None:
     stamp, prov, _ = stamp_for(fs, [])
     assert stamp == Stamp.A and prov
     minor_nr = finding(2, Verdict.NEEDS_REVIEW, severity=Severity.MINOR)
-    assert not stamp_for([minor_nr], [])[1]
+    assert stamp_for([minor_nr], [])[1]  # an open item keeps stamp A provisional
 
 
 def test_comments_cite_paragraph_and_page() -> None:

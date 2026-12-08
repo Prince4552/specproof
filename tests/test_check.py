@@ -116,6 +116,9 @@ def test_verify_variant_column_and_numbers(ctx: DocContext) -> None:
     assert good.attr.variant_label == "SYN-500" and good.attr.value.value == 50
     assert good.attr.source.quote == "Short-circuit rating (kA) 65 50"
     assert good.unit_source == "explicit" and good.attr.source.bbox is not None
+    # a number printed only in the column heading ("SYN-500") is never accepted as the value
+    from_heading = honest.model_copy(update={"value": 500.0})
+    assert isinstance(verify_draft(from_heading, R_SCCR, ctx), Rejected)
     shifted = honest.model_copy(update={"value": 55.0})
     assert isinstance(verify_draft(shifted, R_SCCR, ctx), Rejected)
     invented = honest.model_copy(update={"quote": "Short-circuit rating 100 kA"})

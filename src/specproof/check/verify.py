@@ -230,7 +230,11 @@ def _check(
         hits[0] if hits else None,
     )
     context_text = " ".join([located, hit.header, hit.row_label] if hit else [located])
-    have_nums = set(numbers_in(context_text))
+    # Values must be printed in the located quote or the cell that holds them. Headings and
+    # row labels give only the unit, variant and conditions: a model number like "SYN-500"
+    # or a condition like "at 50% load" must never pass as the value (CLAUDE.md rule 1).
+    value_text = " ".join([located, hit.cell_text] if hit else [located])
+    have_nums = set(numbers_in(value_text))
     for v in (draft.value, draft.value_max):
         if v is not None and num_str(v) not in have_nums:
             return Rejected(draft.req_id, loc.page, f"number {num_str(v)} not in the located text")

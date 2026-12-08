@@ -46,7 +46,8 @@ def _same_variant(label: str | None, variant: str) -> bool:
     if label is None:
         return True
     a, b = normalize_text(label), normalize_text(variant)
-    return a == b or a in b or b in a
+    # word-bounded: "500 kva" must not match "1500 kva", nor "syn-50" match "syn-500"
+    return bool(a and b) and (a == b or f" {a} " in f" {b} " or f" {b} " in f" {a} ")
 
 
 def usable(items: list[Verified], variant: VariantContext) -> list[Verified]:

@@ -230,6 +230,19 @@ async def check_submittal(
         log.info(msg)
         gateway.meter.warn(msg)
     log.info("submittal check %s: %d calls", report_id, gateway.meter.llm_calls)
+    ablations = [
+        name
+        for name in ("no_quote_verification", "llm_decides_numbers", "no_abstention")
+        if getattr(options, name)
+    ]
+    disclaimers = _disclaimers(ctx.info)
+    if ablations:
+        for name in ablations:
+            gateway.meter.warn(f"ablation:{name}")
+        disclaimers.append(
+            "EVALUATION ABLATION RUN (" + ", ".join(ablations) + "): safeguards are switched "
+            "off on purpose; do not use these findings."
+        )
 
     report = ComplianceReport(
         report_id=report_id,
@@ -248,7 +261,7 @@ async def check_submittal(
         reviewer_comments=comments,
         schedule_impact=schedule,
         security_flags=ctx.flags,
-        disclaimers=_disclaimers(ctx.info),
+        disclaimers=disclaimers,
         run=gateway.run_meta(),
     )
     store.save("reports", report.report_id, report)
