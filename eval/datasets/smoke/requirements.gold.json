@@ -1,0 +1,973 @@
+{
+  "schema_version": "1.0",
+  "reqset_id": "rs_3bda2449fcd9554e",
+  "project_id": "alpha",
+  "spec_section": "26 99 01",
+  "spec_title": "MINI STATIC UPS SPECIFICATION (SYNTHETIC, FICTIONAL)",
+  "equipment_class": "static_ups",
+  "spec_doc": {
+    "doc_id": "doc_74f9734bc1f2dbd8",
+    "sha256": "74f9734bc1f2dbd8a8df250a909198bec6a6eabd644a369d8ab82e0633cda9e5",
+    "file_name": "mini_spec.pdf",
+    "role": "spec",
+    "pages": 2,
+    "title": "SECTION 26 99 01 MINI STATIC UPS SPECIFICATION (SYNTHETIC, FICTIONAL)",
+    "manufacturer": null,
+    "product_family": null,
+    "revision": null,
+    "url": null,
+    "retrieved_at": null,
+    "synthetic": true
+  },
+  "overrides_applied": [],
+  "requirements": [
+    {
+      "req_id": "269901/2.1#1",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Rated output: not less than 500 kVA.",
+      "category": "electrical_rating",
+      "parameter": "rated_kva",
+      "op": "ge",
+      "target": {
+        "text": "not less than 500 kVA",
+        "value": 500.0,
+        "value_max": null,
+        "unit": "kVA",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "apparent_power",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "a. Rated output: not less than 500 kVA.",
+        "bbox": [
+          90.0,
+          223.25,
+          264.0,
+          236.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.1#2",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Output voltage: 480Y/277 V, three-phase, 4-wire.",
+      "category": "electrical_rating",
+      "parameter": "system_voltage",
+      "op": "one_of",
+      "target": null,
+      "allowed_values": [
+        "480Y/277 V"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "b. Output voltage: 480Y/277 V, three-phase, 4-wire.",
+        "bbox": [
+          90.0,
+          237.25,
+          318.46,
+          250.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.1#3",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Output frequency: 60 Hz.",
+      "category": "electrical_rating",
+      "parameter": "frequency",
+      "op": "eq",
+      "target": {
+        "text": "60 Hz",
+        "value": 60.0,
+        "value_max": null,
+        "unit": "Hz",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "frequency",
+        "qualifier": "exact"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "c. Output frequency: 60 Hz.",
+        "bbox": [
+          90.0,
+          251.25,
+          211.73,
+          264.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.1#4",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Short-circuit withstand rating: not less than 65 kA.",
+      "category": "electrical_rating",
+      "parameter": "short_circuit_rating",
+      "op": "ge",
+      "target": {
+        "text": "not less than 65 kA",
+        "value": 65.0,
+        "value_max": null,
+        "unit": "kA",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "current",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "d. Short-circuit withstand rating: not less than 65 kA.",
+        "bbox": [
+          90.0,
+          265.25,
+          320.66,
+          278.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.1#5",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Input voltage range: the UPS must operate from 432 V to 528 V.",
+      "category": "electrical_rating",
+      "parameter": "input_voltage_range",
+      "op": "supports",
+      "target": {
+        "text": "the UPS must operate from 432 V to 528 V",
+        "value": 432.0,
+        "value_max": 528.0,
+        "unit": "V",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "voltage",
+        "qualifier": "range"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "e. Input voltage range: the UPS must operate from 432 V to 528 V.",
+        "bbox": [
+          90.0,
+          279.25,
+          385.17,
+          292.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.1#6",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Output current: between 600 A and 700 A.",
+      "category": "electrical_rating",
+      "parameter": "output_current",
+      "op": "between",
+      "target": {
+        "text": "between 600 A and 700 A",
+        "value": 600.0,
+        "value_max": 700.0,
+        "unit": "A",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "current",
+        "qualifier": "range"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "f. Output current: between 600 A and 700 A.",
+        "bbox": [
+          90.0,
+          293.25,
+          285.68,
+          306.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.1#7",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.1",
+      "text": "Rated output real power: not less than 450 kW.",
+      "category": "electrical_rating",
+      "parameter": "rated_kw",
+      "op": "ge",
+      "target": {
+        "text": "not less than 450 kW",
+        "value": 450.0,
+        "value_max": null,
+        "unit": "kW",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "real_power",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "g. Rated output real power: not less than 450 kW.",
+        "bbox": [
+          90.0,
+          307.25,
+          309.56,
+          320.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#1",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Efficiency: not less than 96 % at 50 % load.",
+      "category": "performance",
+      "parameter": "efficiency",
+      "op": "ge",
+      "target": {
+        "text": "not less than 96 % at 50 % load",
+        "value": 96.0,
+        "value_max": null,
+        "unit": "%",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "ratio",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 50.0,
+          "value_max": null,
+          "unit": "%",
+          "text": "at 50 % load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "a. Efficiency: not less than 96 % at 50 % load.",
+        "bbox": [
+          90.0,
+          363.25,
+          292.89,
+          376.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#2",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Output voltage THD: not more than 3 % with linear load.",
+      "category": "performance",
+      "parameter": "output_voltage_thd",
+      "op": "le",
+      "target": {
+        "text": "not more than 3 % with linear load",
+        "value": 3.0,
+        "value_max": null,
+        "unit": "%",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "ratio",
+        "qualifier": "max"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "b. Output voltage THD: not more than 3 % with linear load.",
+        "bbox": [
+          90.0,
+          377.25,
+          349.01,
+          390.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#3",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Audible noise: not more than 75 dBA at 1 m.",
+      "category": "environmental",
+      "parameter": "audible_noise",
+      "op": "le",
+      "target": {
+        "text": "not more than 75 dBA at 1 m",
+        "value": 75.0,
+        "value_max": null,
+        "unit": "dBA",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "sound_level",
+        "qualifier": "max"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "c. Audible noise: not more than 75 dBA at 1 m.",
+        "bbox": [
+          90.0,
+          391.25,
+          296.78,
+          404.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#4",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Maximum operating ambient temperature: not less than 40 degrees C.",
+      "category": "environmental",
+      "parameter": "operating_temperature",
+      "op": "ge",
+      "target": {
+        "text": "not less than 40 degrees C",
+        "value": 40.0,
+        "value_max": null,
+        "unit": "degC",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "temperature",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "d. Maximum operating ambient temperature: not less than 40 degrees C.",
+        "bbox": [
+          90.0,
+          405.25,
+          411.81,
+          418.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#5",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Battery runtime: not less than 5 minutes at full load.",
+      "category": "performance",
+      "parameter": "battery_runtime",
+      "op": "ge",
+      "target": {
+        "text": "not less than 5 minutes at full load",
+        "value": 5.0,
+        "value_max": null,
+        "unit": "min",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "time",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 100.0,
+          "value_max": null,
+          "unit": "%",
+          "text": "at full load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "e. Battery runtime: not less than 5 minutes at full load.",
+        "bbox": [
+          90.0,
+          419.25,
+          328.45,
+          432.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#6",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Input power factor: not less than 0.99 at full load.",
+      "category": "performance",
+      "parameter": "input_power_factor",
+      "op": "ge",
+      "target": {
+        "text": "not less than 0.99 at full load",
+        "value": 0.99,
+        "value_max": null,
+        "unit": null,
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "ratio",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 100.0,
+          "value_max": null,
+          "unit": "%",
+          "text": "at full load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "f. Input power factor: not less than 0.99 at full load.",
+        "bbox": [
+          90.0,
+          433.25,
+          314.02,
+          446.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.2#7",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.2",
+      "text": "Battery stored energy: not less than 40 kWh.",
+      "category": "performance",
+      "parameter": "battery_energy",
+      "op": "ge",
+      "target": {
+        "text": "not less than 40 kWh",
+        "value": 40.0,
+        "value_max": null,
+        "unit": "kWh",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "energy",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "g. Battery stored energy: not less than 40 kWh.",
+        "bbox": [
+          90.0,
+          447.25,
+          298.44,
+          460.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.3#1",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.3",
+      "text": "Listings: UL 1778 and CSA C22.2 No. 107.3.",
+      "category": "safety_listing",
+      "parameter": "listings",
+      "op": "contains_all",
+      "target": null,
+      "allowed_values": [
+        "UL 1778",
+        "CSA C22.2 No. 107.3"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "a. Listings: UL 1778 and CSA C22.2 No. 107.3.",
+        "bbox": [
+          90.0,
+          489.25,
+          299.56,
+          502.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.3#2",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.3",
+      "text": "Provide an internal maintenance bypass switch.",
+      "category": "construction",
+      "parameter": "maintenance_bypass",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "b. Provide an internal maintenance bypass switch.",
+        "bbox": [
+          90.0,
+          503.25,
+          312.32,
+          516.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.3#3",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.3",
+      "text": "Emergency power off (EPO) input must be provided.",
+      "category": "controls_monitoring",
+      "parameter": "epo_input",
+      "op": "is_true",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "c. Emergency power off (EPO) input must be provided.",
+        "bbox": [
+          90.0,
+          517.25,
+          332.32,
+          530.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.3#4",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.3",
+      "text": "Number of power modules: not less than 2.",
+      "category": "construction",
+      "parameter": "power_module_count",
+      "op": "ge",
+      "target": {
+        "text": "not less than 2",
+        "value": 2.0,
+        "value_max": null,
+        "unit": null,
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "count",
+        "qualifier": "min"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "d. Number of power modules: not less than 2.",
+        "bbox": [
+          90.0,
+          531.25,
+          291.76,
+          544.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.3#5",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.3",
+      "text": "The display must show alarms and events in plain language.",
+      "category": "controls_monitoring",
+      "parameter": "display_alarm_messages",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "e. The display must show alarms and events in plain language.",
+        "bbox": [
+          90.0,
+          545.25,
+          368.46,
+          558.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.4#1",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.4",
+      "text": "Overall weight: not more than 3000 kg.",
+      "category": "construction",
+      "parameter": "weight",
+      "op": "le",
+      "target": {
+        "text": "not more than 3000 kg",
+        "value": 3000.0,
+        "value_max": null,
+        "unit": "kg",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "mass",
+        "qualifier": "max"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.4",
+        "quote": "a. Overall weight: not more than 3000 kg.",
+        "bbox": [
+          90.0,
+          587.25,
+          272.87,
+          600.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/2.4#2",
+      "spec_section": "26 99 01",
+      "paragraph_id": "2.4",
+      "text": "Cabinet height: not more than 2000 mm.",
+      "category": "construction",
+      "parameter": "cabinet_height",
+      "op": "le",
+      "target": {
+        "text": "not more than 2000 mm",
+        "value": 2000.0,
+        "value_max": null,
+        "unit": "mm",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "length",
+        "qualifier": "max"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.4",
+        "quote": "b. Cabinet height: not more than 2000 mm.",
+        "bbox": [
+          90.0,
+          601.25,
+          280.1,
+          614.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/3.1#1",
+      "spec_section": "26 99 01",
+      "paragraph_id": "3.1",
+      "text": "Perform a full-load acceptance test on site after installation.",
+      "category": "testing",
+      "parameter": "site_acceptance_test",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": false,
+      "severity": "minor",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "3.1",
+        "quote": "a. Perform a full-load acceptance test on site after installation.",
+        "bbox": [
+          90.0,
+          671.25,
+          363.46,
+          684.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "269901/3.1#2",
+      "spec_section": "26 99 01",
+      "paragraph_id": "3.1",
+      "text": "Provide two days of on-site operator training.",
+      "category": "documentation",
+      "parameter": "operator_training",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": false,
+      "severity": "minor",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "3.1",
+        "quote": "b. Provide two days of on-site operator training.",
+        "bbox": [
+          90.0,
+          685.25,
+          299.54,
+          698.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      }
+    }
+  ],
+  "paragraphs_scanned": 6,
+  "dropped_unverified": 0,
+  "run": {
+    "run_id": "run_gold_269901",
+    "started_at": "2026-12-08T00:00:00Z",
+    "duration_ms": 0,
+    "mode": "replay",
+    "models": [],
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "replay_hits": 0,
+    "cost_usd": 0.0,
+    "prompt_versions": {},
+    "warnings": [
+      "gold set hand-written by the SpecProof team for a fictional mini spec; every quote located in the PDF by code"
+    ]
+  }
+}

@@ -1,0 +1,1103 @@
+{
+  "schema_version": "1.0",
+  "reqset_id": "reqset_3acec6655005659c",
+  "project_id": "alpha",
+  "spec_section": "26 33 53",
+  "spec_title": "STATIC UNINTERRUPTIBLE POWER SUPPLY (UPS)",
+  "equipment_class": "static_ups",
+  "spec_doc": {
+    "doc_id": "doc_80889b29aa4d617c",
+    "sha256": "80889b29aa4d617cc4bda3680837c58790fc99c544dc1f9235d8e1dba3449485",
+    "file_name": "UFGS-26-33-53.pdf",
+    "role": "spec",
+    "pages": 66,
+    "title": "SECTION 26 33 53 STATIC UNINTERRUPTIBLE POWER SUPPLY (UPS)",
+    "manufacturer": null,
+    "product_family": null,
+    "revision": null,
+    "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+    "retrieved_at": null,
+    "synthetic": false
+  },
+  "overrides_applied": [],
+  "requirements": [
+    {
+      "req_id": "263353/2.4.2#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.2",
+      "text": "Single UPS module rated at least 750 kVA.",
+      "category": "electrical_rating",
+      "parameter": "rated_kva",
+      "op": "ge",
+      "target": {
+        "text": "750 kVA",
+        "value": 750.0,
+        "value_max": null,
+        "unit": "kVA",
+        "norm_value": 750000.0,
+        "norm_value_max": null,
+        "norm_unit": "VA",
+        "kind": "apparent_power",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.2",
+        "quote": "Provide one UPS sized for [_____] kVA and",
+        "bbox": [
+          276.0,
+          136.47998046875,
+          522.0,
+          148.96998596191406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.2#2",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.2",
+      "text": "Single UPS module rated at least 675 kW.",
+      "category": "electrical_rating",
+      "parameter": "rated_kw",
+      "op": "ge",
+      "target": {
+        "text": "675 kW",
+        "value": 675.0,
+        "value_max": null,
+        "unit": "kW",
+        "norm_value": 675000.0,
+        "norm_value_max": null,
+        "norm_unit": "W",
+        "kind": "real_power",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.2",
+        "quote": "[_____] kW.",
+        "bbox": [
+          108.0,
+          147.52001953125,
+          174.0,
+          160.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.3#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.3",
+      "text": "Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load.",
+      "category": "electrical_rating",
+      "parameter": "battery_runtime",
+      "op": "ge",
+      "target": {
+        "text": "10 minutes",
+        "value": 10.0,
+        "value_max": null,
+        "unit": "min",
+        "norm_value": 600.0,
+        "norm_value_max": null,
+        "norm_unit": "s",
+        "kind": "time",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "ambient_c",
+          "op": "eq",
+          "value": 25.0,
+          "value_max": null,
+          "unit": "degC",
+          "text": "at 25 degrees C"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.3",
+        "quote": "Discharge time to end voltage: [10][15][30][_____] minutes,",
+        "bbox": [
+          83.04000091552734,
+          576.52001953125,
+          437.0400085449219,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.4#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.4",
+      "text": "Static switch rated at least 1200 A continuous duty.",
+      "category": "electrical_rating",
+      "parameter": "static_switch_rating",
+      "op": "ge",
+      "target": {
+        "text": "1200 A",
+        "value": 1200.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 1200.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.4",
+        "quote": "amperes (continuous duty)",
+        "bbox": [
+          131.04000854492188,
+          136.47998046875,
+          281.0400085449219,
+          148.96998596191406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.5#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.5",
+      "text": "Short-circuit withstand at least 65,000 A symmetrical.",
+      "category": "electrical_rating",
+      "parameter": "short_circuit_rating",
+      "op": "ge",
+      "target": {
+        "text": "65,000 A",
+        "value": 65000.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 65000.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.5",
+        "quote": "Braced for at least [_____] amperes symmetrical interrupting capacity.",
+        "bbox": [
+          83.04000091552734,
+          180.52001953125,
+          503.0400085449219,
+          193.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.6#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.6",
+      "text": "AC input voltage 480 V line-to-line.",
+      "category": "electrical_rating",
+      "parameter": "input_voltage",
+      "op": "eq",
+      "target": {
+        "text": "480 V",
+        "value": 480.0,
+        "value_max": null,
+        "unit": "V",
+        "norm_value": 480.0,
+        "norm_value_max": null,
+        "norm_unit": "V",
+        "kind": "voltage",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.6",
+        "quote": "Voltage [208][240][480][_____] volts line-to-line.",
+        "bbox": [
+          107.04000091552734,
+          290.44000244140625,
+          407.0400085449219,
+          302.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.6#2",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.6",
+      "text": "Input voltage range +10 % / -15 % without battery discharge.",
+      "category": "performance",
+      "parameter": "input_voltage_range",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.6",
+        "quote": "Voltage Range: Plus 10 percent, minus 15 percent nominal",
+        "bbox": [
+          107.04000091552734,
+          433.4800109863281,
+          443.0400085449219,
+          445.97003173828125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.6#3",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.6",
+      "text": "Input frequency 60 Hz.",
+      "category": "electrical_rating",
+      "parameter": "frequency",
+      "op": "eq",
+      "target": {
+        "text": "60 Hz",
+        "value": 60.0,
+        "value_max": null,
+        "unit": "Hz",
+        "norm_value": 60.0,
+        "norm_value_max": null,
+        "norm_unit": "Hz",
+        "kind": "frequency",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.6",
+        "quote": "Frequency: [60][50] Hz, plus or minus 5 percent.",
+        "bbox": [
+          107.04000091552734,
+          521.4400024414062,
+          395.0400085449219,
+          533.9299926757812
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.6#4",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.6",
+      "text": "Input current THD at most 5 percent at full load.",
+      "category": "performance",
+      "parameter": "input_current_thd",
+      "op": "le",
+      "target": {
+        "text": "5 percent",
+        "value": 5.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 5.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 100.0,
+          "value_max": null,
+          "unit": "percent",
+          "text": "at full load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.6",
+        "quote": "line: [5][10] percent maximum at full load.",
+        "bbox": [
+          108.0,
+          103.48004913330078,
+          366.0,
+          115.97004699707031
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.6#5",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.6",
+      "text": "Input surge protection per IEEE C62.41.1 and IEEE C62.41.2.",
+      "category": "safety_listing",
+      "parameter": "surge_protection_standard",
+      "op": "contains_all",
+      "target": null,
+      "allowed_values": [
+        "IEEE C62.41.1",
+        "IEEE C62.41.2"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.6",
+        "quote": "Input surge protection: per IEEE C62.41.1 and IEEE C62.41.2,",
+        "bbox": [
+          107.04000091552734,
+          158.44000244140625,
+          467.0400085449219,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.7#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.7",
+      "text": "AC output voltage 480 V line-to-line, 277 V line-to-neutral.",
+      "category": "electrical_rating",
+      "parameter": "output_voltage",
+      "op": "eq",
+      "target": {
+        "text": "480 V",
+        "value": 480.0,
+        "value_max": null,
+        "unit": "V",
+        "norm_value": 480.0,
+        "norm_value_max": null,
+        "norm_unit": "V",
+        "kind": "voltage",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.7",
+        "quote": "Voltage [208][220][240][480][_____] volts line-to-line[,",
+        "bbox": [
+          107.04000091552734,
+          576.52001953125,
+          443.0400085449219,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.7#2",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.7",
+      "text": "Output voltage regulation within +/-1.0 percent for balanced load.",
+      "category": "performance",
+      "parameter": "output_voltage_regulation",
+      "op": "le",
+      "target": {
+        "text": "1.0 percent",
+        "value": 1.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 1.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.7",
+        "quote": "Balanced load: Plus or minus 1.0 percent.",
+        "bbox": [
+          137.04000854492188,
+          653.4400024414062,
+          383.0400085449219,
+          665.9299926757812
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.7#3",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.7",
+      "text": "Output voltage THD at most 4 percent with linear load.",
+      "category": "performance",
+      "parameter": "output_voltage_thd",
+      "op": "le",
+      "target": {
+        "text": "4 percent",
+        "value": 4.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 4.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_type",
+          "op": "eq",
+          "value": null,
+          "value_max": null,
+          "unit": null,
+          "text": "linear load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2",
+        "bbox": [
+          107.04000091552734,
+          257.44000244140625,
+          486.0,
+          280.9700622558594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.7#4",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.7",
+      "text": "Load power factor range 0.9 leading to 0.9 lagging without derating.",
+      "category": "performance",
+      "parameter": "load_power_factor_range",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "0.9 lagging][0.95 leading to 0.9 lagging][______].",
+        "bbox": [
+          108.0,
+          433.4800109863281,
+          408.0,
+          445.97003173828125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.7#5",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.7",
+      "text": "Inverter overload capability 125 percent load for at least 10 minutes.",
+      "category": "performance",
+      "parameter": "overload_capacity",
+      "op": "ge",
+      "target": {
+        "text": "10 minutes",
+        "value": 10.0,
+        "value_max": null,
+        "unit": "min",
+        "norm_value": 600.0,
+        "norm_value_max": null,
+        "norm_unit": "s",
+        "kind": "time",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 125.0,
+          "value_max": null,
+          "unit": "percent",
+          "text": "125 percent load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "125 percent load for [10 minutes][30",
+        "bbox": [
+          137.04000854492188,
+          675.52001953125,
+          353.0400085449219,
+          688.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.7#6",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.7",
+      "text": "Inverter overload capability 150 percent load for at least 60 seconds.",
+      "category": "performance",
+      "parameter": "overload_capacity_150",
+      "op": "ge",
+      "target": {
+        "text": "60 seconds",
+        "value": 60.0,
+        "value_max": null,
+        "unit": "s",
+        "norm_value": 60.0,
+        "norm_value_max": null,
+        "norm_unit": "s",
+        "kind": "time",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 150.0,
+          "value_max": null,
+          "unit": "percent",
+          "text": "150 percent load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "150 percent load for [60 seconds][40 ms].",
+        "bbox": [
+          137.04000854492188,
+          697.47998046875,
+          383.0400085449219,
+          709.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.8.1#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.8.1",
+      "text": "Output voltage transient at most +/-5 percent for a 100 percent load step.",
+      "category": "performance",
+      "parameter": "voltage_transient_load_step",
+      "op": "le",
+      "target": {
+        "text": "5 percent",
+        "value": 5.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 5.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 28,
+        "paragraph_id": "2.4.8.1",
+        "quote": "100 percent load step: Plus or minus 5 percent.",
+        "bbox": [
+          107.04000091552734,
+          378.5199890136719,
+          389.0400085449219,
+          391.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.9#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.9",
+      "text": "Single-module efficiency at least 94 percent at full load.",
+      "category": "performance",
+      "parameter": "efficiency",
+      "op": "ge",
+      "target": {
+        "text": "94 percent",
+        "value": 94.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 94.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 100.0,
+          "value_max": null,
+          "unit": "percent",
+          "text": "at full load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 29,
+        "paragraph_id": "2.4.9",
+        "quote": "Minimum Single-Module Efficiency: [94][_____] percent at full load kW",
+        "bbox": [
+          107.04000091552734,
+          488.44000244140625,
+          527.0400390625,
+          500.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.9#2",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.9",
+      "text": "Single-module efficiency at least 92 percent at 50 percent load.",
+      "category": "performance",
+      "parameter": "efficiency_50",
+      "op": "ge",
+      "target": {
+        "text": "92 percent",
+        "value": 92.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 92.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [
+        {
+          "key": "load_pct",
+          "op": "eq",
+          "value": 50.0,
+          "value_max": null,
+          "unit": "percent",
+          "text": "at 50 percent load"
+        }
+      ],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 29,
+        "paragraph_id": "2.4.9",
+        "quote": "percent at 50 percent load.",
+        "bbox": [
+          204.0,
+          499.47998046875,
+          366.0,
+          511.9700012207031
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.4.10#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.4.10",
+      "text": "UPS provides an energy saving mode with automatic return to double conversion.",
+      "category": "performance",
+      "parameter": "energy_saving_mode",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 30,
+        "paragraph_id": "2.4.10",
+        "quote": "Provide the UPS with an energy saving mode",
+        "bbox": [
+          83.04000091552734,
+          147.52001953125,
+          335.0400085449219,
+          160.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.3.9.2#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.3.9.2",
+      "text": "Remote emergency power off (REPO) provision.",
+      "category": "controls_monitoring",
+      "parameter": "repo_switch",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 22,
+        "paragraph_id": "2.3.9.2",
+        "quote": "Provide a remote emergency power off switch that is separate from the",
+        "bbox": [
+          83.04000091552734,
+          345.5199890136719,
+          497.0400085449219,
+          358.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.6.2#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.6.2",
+      "text": "Automatic uninterrupted transfer of the load to static bypass.",
+      "category": "performance",
+      "parameter": "static_bypass_transfer",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 39,
+        "paragraph_id": "2.6.2",
+        "quote": "automatically causes the bypass ac power",
+        "bbox": [
+          287.0400085449219,
+          675.52001953125,
+          527.0400390625,
+          688.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.7.1#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.7.1",
+      "text": "External maintenance bypass circuit.",
+      "category": "construction",
+      "parameter": "maintenance_bypass",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 42,
+        "paragraph_id": "2.7.1",
+        "quote": "Provide a maintenance bypass switch or arrangement of switch devices",
+        "bbox": [
+          83.04000091552734,
+          158.44000244140625,
+          491.0400085449219,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.12#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.12",
+      "text": "Communications interface for remote monitoring and data acquisition.",
+      "category": "controls_monitoring",
+      "parameter": "communications",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 49,
+        "paragraph_id": "2.12",
+        "quote": "This port allows the system parameters, status, alarm indication and control panel functions specified to be remotely monitored and controlled.",
+        "bbox": [
+          83.04000091552734,
+          576.52001953125,
+          509.0400085449219,
+          610.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.17.2#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.17.2",
+      "text": "Factory efficiency tests (witnessed at the factory; not from product data).",
+      "category": "testing",
+      "parameter": "efficiency_tests",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": false,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 57,
+        "paragraph_id": "2.17.2",
+        "quote": "Perform testing for efficiency at zero output up to 100 percent of stated",
+        "bbox": [
+          83.04000091552734,
+          422.44000244140625,
+          521.0400390625,
+          434.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "263353/2.17.1#1",
+      "spec_section": "26 33 53",
+      "paragraph_id": "2.17.1",
+      "text": "Factory transient response tests (not from product data).",
+      "category": "testing",
+      "parameter": "transient_tests",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": false,
+      "severity": "minor",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 57,
+        "paragraph_id": "2.17.1",
+        "quote": "Conduct transient tests using high-speed oscillograph type recorders",
+        "bbox": [
+          83.04000091552734,
+          323.44000244140625,
+          491.0400085449219,
+          335.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      }
+    }
+  ],
+  "paragraphs_scanned": 183,
+  "dropped_unverified": 0,
+  "run": {
+    "run_id": "run_2c1c8603e1e4c41a",
+    "started_at": "2026-12-08T00:00:00Z",
+    "duration_ms": 0,
+    "mode": "replay",
+    "models": [],
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "replay_hits": 0,
+    "cost_usd": 0.0,
+    "prompt_versions": {},
+    "warnings": [
+      "gold set curated by the build agent from the spec text; human_spot_check: pending; targets use Project Alpha choices (draft-autopilot)"
+    ]
+  }
+}

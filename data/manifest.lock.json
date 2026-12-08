@@ -1,0 +1,192 @@
+{
+  "note": "Hashes of third-party documents. Files live in $SPECPROOF_DATA_DIR/raw, never in git.",
+  "documents": [
+    {
+      "id": "CAT-C175-16-60HZ",
+      "url": "https://www.cat.com/en_US/products/new/power-systems/electric-power/diesel-generator-sets/1000028916.html",
+      "filename": "CAT-C175-16-60HZ.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "MANUAL_NEEDED",
+      "detail": "save it by hand into raw/manual/",
+      "split": "heldout"
+    },
+    {
+      "id": "EATON-93PM-100-400KW-TS",
+      "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-100-400-kw-technical-specification-en.pdf",
+      "filename": "EATON-93PM-100-400KW-TS.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "FAILED",
+      "detail": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-100-400-kw-technical-specification-en.pdf: HTTP 403 text/html",
+      "split": "dev"
+    },
+    {
+      "id": "EATON-93PM-60-250KVA-TS",
+      "url": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-60-250-kva-technical-specification-en.pdf",
+      "filename": "EATON-93PM-60-250KVA-TS.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "FAILED",
+      "detail": "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-93pm-ups/eaton-93pm-ups-60-250-kva-technical-specification-en.pdf: HTTP 403 text/html",
+      "split": "catalog"
+    },
+    {
+      "id": "EATON-MAGNUM-DS-LVSG-BROCHURE",
+      "url": "https://eatonarabia.com/wp-content/uploads/2022/01/low-voltage-switchgear-pa01901001e.pdf",
+      "filename": "EATON-MAGNUM-DS-LVSG-BROCHURE.pdf",
+      "sha256": "f2d85f917e9276f7a345cac31c7113ba960551caa20627d0812e008187acd5be",
+      "bytes": 291160,
+      "retrieved_at": "2026-12-07T22:52:56Z",
+      "status": "OK",
+      "detail": "",
+      "split": "dev"
+    },
+    {
+      "id": "EATON-MAGNUM-DS-PRODUCT-PAGE",
+      "url": "https://www.eaton.com/ca/en-gb/catalog/low-voltage-power-distribution-controls-systems/front-access-magnum-ds-low-voltage-switchgear.html",
+      "filename": "EATON-MAGNUM-DS-PRODUCT-PAGE.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "MANUAL_NEEDED",
+      "detail": "save it by hand into raw/manual/",
+      "split": "catalog"
+    },
+    {
+      "id": "GEN-B",
+      "url": null,
+      "filename": "GEN-B.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "MANUAL_NEEDED",
+      "detail": "save it by hand into raw/manual/",
+      "split": "heldout"
+    },
+    {
+      "id": "SCHNEIDER-GALAXY-VL-UL-TS",
+      "url": "https://www.productinfo.schneider-electric.com/galaxyvl_ul/990-91399-galaxy-vl-technical-specifications-for-ul/English/990-91399J_EN.pdf",
+      "filename": "SCHNEIDER-GALAXY-VL-UL-TS.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "FAILED",
+      "detail": "https://www.productinfo.schneider-electric.com/galaxyvl_ul/990-91399-galaxy-vl-technical-specifications-for-ul/English/990-91399J_EN.pdf: HTTP 404 text/html;charset=UTF-8",
+      "split": "catalog"
+    },
+    {
+      "id": "SCHNEIDER-GALAXY-VX-480V-TS",
+      "url": "https://www.productinfo.schneider-electric.com/galaxyvx_ul/5968bd3b46e0fb0001f24e08/990-5451E%20Technical%20Specifications%20480%20V/English/990-5451K_EN.pdf",
+      "filename": "SCHNEIDER-GALAXY-VX-480V-TS.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "status": "FAILED",
+      "detail": "https://www.productinfo.schneider-electric.com/galaxyvx_ul/5968bd3b46e0fb0001f24e08/990-5451E%20Technical%20Specifications%20480%20V/English/990-5451K_EN.pdf: HTTP 404 text/html;charset=UTF-8",
+      "split": "dev"
+    },
+    {
+      "id": "SIEMENS-WL-BREAKER-GUIDE",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:daabcb59-5aa6-4583-b014-e53d57665916/ca-si-lv-en-wl-circuit-select-app-guide-en-si-ep-1710.pdf",
+      "filename": "SIEMENS-WL-BREAKER-GUIDE.pdf",
+      "sha256": "98592cdd325763e32ab65603411316de09f7e8211bbcc0ab829c23adedebeb48",
+      "bytes": 8576080,
+      "retrieved_at": "2026-12-07T22:52:54Z",
+      "status": "OK",
+      "detail": "",
+      "split": "catalog"
+    },
+    {
+      "id": "SIEMENS-WL-LVSG-CATALOG",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:bd47425b-6eb3-4f6f-a8f1-e3b2c96f9dd1/s12-switchgear.pdf",
+      "filename": "SIEMENS-WL-LVSG-CATALOG.pdf",
+      "sha256": "e6b0abbf8ab56563a678d1456852c47cc1f8c3dbc9baa74010fe2e689a11b5e8",
+      "bytes": 3610616,
+      "retrieved_at": "2026-12-07T22:52:53Z",
+      "status": "OK",
+      "detail": "",
+      "split": "dev"
+    },
+    {
+      "id": "UFGS-26-23-00",
+      "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+      "filename": "UFGS-26-23-00.pdf",
+      "sha256": "07e60178ac34d022e118f823cf0ffc08b7af35f4c8b2ae6a0405e8153db2333b",
+      "bytes": 123152,
+      "retrieved_at": "2026-12-07T22:52:40Z",
+      "status": "OK",
+      "detail": "already present",
+      "split": "dev"
+    },
+    {
+      "id": "UFGS-26-24-13",
+      "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2024%2013.pdf",
+      "filename": "UFGS-26-24-13.pdf",
+      "sha256": "92ba52524adba448549a22664f5a0c18e257a1a4f331406d5a1e675ce664fb5c",
+      "bytes": 106660,
+      "retrieved_at": "2026-12-07T22:52:47Z",
+      "status": "OK",
+      "detail": "",
+      "split": "demo_only"
+    },
+    {
+      "id": "UFGS-26-32-15",
+      "url": "https://wbdg.org/FFC/DOD/UFGS/UFGS%2026%2032%2015.pdf",
+      "filename": "UFGS-26-32-15.pdf",
+      "sha256": "e89109f2aafb2bbf8dc638a3a60252ce265322bd9fa05d528011d6b53f9a6f59",
+      "bytes": 390932,
+      "retrieved_at": "2026-12-07T22:52:45Z",
+      "status": "OK",
+      "detail": "",
+      "split": "heldout"
+    },
+    {
+      "id": "UFGS-26-33-53",
+      "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+      "filename": "UFGS-26-33-53.pdf",
+      "sha256": "80889b29aa4d617cc4bda3680837c58790fc99c544dc1f9235d8e1dba3449485",
+      "bytes": 190515,
+      "retrieved_at": "2026-12-07T22:52:40Z",
+      "status": "OK",
+      "detail": "already present",
+      "split": "dev"
+    },
+    {
+      "id": "VA-26-23-00",
+      "url": "https://www.wbdg.org/FFC/VA/VAASC/VA%2026%2023%2000.pdf",
+      "filename": "VA-26-23-00.pdf",
+      "sha256": "448b4f6e8862e7691d0941bc695b4948a104e820fc80610c709cbd5dc2c4ed49",
+      "bytes": 127482,
+      "retrieved_at": "2026-12-07T22:52:48Z",
+      "status": "OK",
+      "detail": "",
+      "split": "spare"
+    },
+    {
+      "id": "VA-26-33-53",
+      "url": "https://www.wbdg.org/FFC/VA/VAASC/VA%2026%2033%2053.pdf",
+      "filename": "VA-26-33-53.pdf",
+      "sha256": "af89bc186ba36ef55c11b50c781d473bc968375f6482b1e814ebd120420aaeab",
+      "bytes": 127962,
+      "retrieved_at": "2026-12-07T22:52:48Z",
+      "status": "OK",
+      "detail": "",
+      "split": "spare"
+    },
+    {
+      "id": "VERTIV-EXL-S1-625-1200KVA",
+      "url": "https://www.vertiv.com/globalassets/products/critical-power/uninterruptible-power-supplies-ups/liebert-exls1_01.pdf",
+      "filename": "VERTIV-EXL-S1-625-1200KVA.pdf",
+      "sha256": "706e705295eea38c5762b41bbf4ca8258ef429ee68a0db38b2f0fb0d1a8ff355",
+      "bytes": 767570,
+      "retrieved_at": "2026-12-07T22:52:49Z",
+      "status": "OK",
+      "detail": "",
+      "split": "dev"
+    }
+  ]
+}

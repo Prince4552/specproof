@@ -1,10 +1,16 @@
 """SpecProof command line. Milestones add commands here (see docs/BUILD_PLAN.md)."""
 
-from typing import Annotated
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING, Annotated
 
 import typer
 
 from specproof import __version__
+
+if TYPE_CHECKING:
+    from specproof.data_sources import ManifestEntry
 
 app = typer.Typer(
     help="SpecProof: proof-carrying spec compliance agents for Kaya's Amber.",
@@ -201,6 +207,83 @@ def review_reqs(
         f"wrote {written} ({len(curated.requirements)} kept, {len(reject)} rejected) "
         f"and {written.parent / 'CURATION.md'}"
     )
+
+
+def _print_manifest(entries: Mapping[str, ManifestEntry], only: list[str] | None = None) -> None:
+    """Print an OK/FAILED table of manifest entries."""
+    typer.echo(f"{'STATUS':<14} {'ID':<36} {'BYTES':>10}  DETAIL")
+    counts: dict[str, int] = {}
+    for key in sorted(entries):
+        e = entries[key]
+        if only and e.id not in only:
+            continue
+        counts[e.status] = counts.get(e.status, 0) + 1
+        size = str(e.bytes) if e.bytes is not None else "-"
+        typer.echo(f"{e.status:<14} {e.id:<36} {size:>10}  {e.detail[:80]}")
+    typer.echo(" ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+
+
+@app.command("fetch-data")
+def fetch_data(
+    only: list[str] | None = typer.Option(None, "--only", help="source id(s) to fetch"),  # noqa: B008
+) -> None:
+    """Download public documents from data/sources.yaml into $SPECPROOF_DATA_DIR/raw/."""
+    from specproof import data_sources
+    from specproof.config import get_settings
+
+    entries = data_sources.fetch_all(get_settings(), only=only or None)
+    _print_manifest(entries, only or None)
+
+
+@app.command("register-manual")
+def register_manual() -> None:
+    """Hash documents a person saved into raw/manual/ and update the manifest."""
+    from specproof import data_sources
+    from specproof.config import get_settings
+
+    _print_manifest(data_sources.register_manual(get_settings()))
+
+
+synth_app = typer.Typer(help="Synthetic submittal generator.", no_args_is_help=True)
+app.add_typer(synth_app, name="synth")
+
+
+@synth_app.command("build")
+def synth_build(
+    set_name: str = typer.Option(..., "--set", help="smoke | dev | test"),
+    gold: list[str] | None = typer.Option(  # noqa: B008
+        None, "--gold", help="gold requirements.gold.json (default: eval/gold/*/)"
+    ),
+    per_spec: int | None = typer.Option(None, "--per-spec", help="cases per gold set"),
+    seed: int | None = typer.Option(None, "--seed"),
+    out: str | None = typer.Option(
+        None, "--out", help="dataset folder (default eval/datasets/<set>)"
+    ),
+) -> None:
+    """Build synthetic cases: case.yaml, submittal.pdf and labels.json per case."""
+    from pathlib import Path
+
+    from specproof.synth.build import DATASETS, DEFAULTS, build_from_gold, build_smoke, gold_files
+
+    if set_name not in DEFAULTS:
+        typer.echo(f"unknown set {set_name!r}; use smoke, dev or test", err=True)
+        raise typer.Exit(code=2)
+    n_default, seed_default = DEFAULTS[set_name]
+    n, s = per_spec or n_default, seed if seed is not None else seed_default
+    out_dir = Path(out) if out else DATASETS / set_name
+    if set_name == "smoke" and not gold:
+        labels = build_smoke(out_dir=out_dir, n=n, seed=s)
+    else:
+        paths = [Path(g) for g in gold] if gold else gold_files()
+        if not paths:
+            typer.echo("no gold sets found under eval/gold/*/requirements.gold.json", err=True)
+            raise typer.Exit(code=1)
+        labels = []
+        for i, p in enumerate(paths):
+            labels += build_from_gold(p, set_name=set_name, out_dir=out_dir, n=n, seed=s + i)
+    for lab in labels:
+        typer.echo(f"{lab.case_id:<22} {','.join(lab.operators)}")
+    typer.echo(f"wrote {len(labels)} cases to {out_dir / 'cases'}")
 
 
 if __name__ == "__main__":

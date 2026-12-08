@@ -1,0 +1,28 @@
+case_id: test-262300-01
+set: test
+spec_section: 26 23 00
+reqset_path: eval/gold/26-23-00/requirements.gold.json
+seed: 2301
+revision: R0
+vendor: Vendor-X (SYNTHETIC)
+project_name: Project Alpha (fictional)
+package_id: SWGR-480
+variants:
+- SYN-LS-100
+- SYN-LS-200
+- SYN-LS-300
+proposed_variant: SYN-LS-300
+quoted_lead_time_weeks: 36.0
+submittal_date: '2026-12-08'
+mutations:
+- op: value_shift_pass
+  req_id: 262300/2.2.2#4
+  note: ''
+- op: value_shift_fail
+  req_id: 262300/2.2.1#2
+  note: ''
+- op: distractor
+  req_id: 262300/2.2.1#4
+  note: ''
+clean_twin: null
+prior_case: null
