@@ -11,9 +11,9 @@
 # "<keep>" keeps the text inside a one-option group (an optional sentence or paragraph is kept),
 # "<omit>" removes the group. Fill-in values ("_____") are project choices for this FICTIONAL
 # project, not values from any document.
-status: draft-autopilot
-approved_by: null
-approved_on: null
+status: approved
+approved_by: Priyanshu Singh
+approved_on: 2026-12-08
 context: "Fictional hyperscale data hall, 480Y/277 V distribution, indoor electrical rooms, continuous critical load."
 
 sections:
