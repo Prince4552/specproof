@@ -380,3 +380,15 @@ def test_truncated_extraction_retries_with_more_room(tmp_path: Path) -> None:
     report = run_check(tmp_path, FakeLLM(resp), build_submittal(tmp_path / "s.pdf"))
     assert len(budgets) >= 2 and budgets[1] == min(4096, 2 * budgets[0])
     assert "extraction_failed" not in by_req(report)[R_NOISE.req_id].flags
+
+
+def test_opposing_terms_reject_the_wrong_row() -> None:
+    from specproof.vocab import load_vocab
+
+    v = load_vocab()
+    assert v.opposing_conflict("output voltage 480 V", "Input voltage 480 V") is not None
+    assert (
+        v.opposing_conflict("External maintenance bypass", "Static bypass transfer Yes") is not None
+    )
+    assert v.opposing_conflict("output voltage 480 V", "Output voltage 480 V") is None
+    assert v.opposing_conflict("input and output voltage", "Input voltage 480 V") is None

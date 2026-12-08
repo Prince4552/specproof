@@ -37,6 +37,20 @@ class VocabEntry(BaseModel):
 
 class Vocab(BaseModel):
     parameters: list[VocabEntry]
+    opposing_terms: list[tuple[str, str]] = Field(
+        default_factory=list,
+        description="pairs naming different things (input/output): a quote that names only "
+        "the other side of a pair the requirement names is about something else",
+    )
+
+    def opposing_conflict(self, requirement_text: str, quote: str) -> str | None:
+        """The term the quote names instead of the requirement's, or None if no conflict."""
+        req, q = _words(requirement_text), _words(quote)
+        for a, b in self.opposing_terms:
+            for mine, other in ((a, b), (b, a)):
+                if mine in req and other not in req and other in q and mine not in q:
+                    return f"quote names '{other}', the requirement is about '{mine}'"
+        return None
 
     def get(self, name: str) -> VocabEntry | None:
         """Entry for a canonical name, or None."""
@@ -91,6 +105,10 @@ def _norm(text: str) -> str:
 
 
 @lru_cache(maxsize=4)
+def _words(text: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", text.casefold()))
+
+
 def load_vocab(path: Path = VOCAB_PATH) -> Vocab:
     """Load the parameter vocabulary."""
     return Vocab.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))

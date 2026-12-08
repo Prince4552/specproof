@@ -276,6 +276,11 @@ def _check(
             return Rejected(draft.req_id, loc.page, f"number {num_str(v)} not in the located text")
     norm_located = normalize_text(located)
     norm_context = normalize_text(context_text)
+    conflict = ctx.vocab.opposing_conflict(
+        f"{req.parameter.replace('_', ' ')} {req.text}", context_text
+    )
+    if conflict is not None:  # e.g. an "Input voltage" row offered for the output voltage
+        return Rejected(draft.req_id, loc.page, conflict)
     if label is not None and not _has(ctx.norm_page_text(loc.page), label):
         return Rejected(draft.req_id, loc.page, f"variant label {label!r} not on the page")
     multi_variant_table = (
