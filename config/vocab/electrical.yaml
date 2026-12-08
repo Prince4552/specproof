@@ -1,0 +1,27 @@
+# Generic electrical parameter vocabulary (no manufacturer or product names).
+# salience: how often datasheets state it (high/medium/low); feeds missing-evidence confidence.
+parameters:
+  - {name: system_voltage, kind: voltage, salience: high, synonyms: [rated voltage, nominal voltage, voltage rating, system voltage, input voltage, output voltage]}
+  - {name: frequency, kind: frequency, salience: high, synonyms: [rated frequency, input frequency, output frequency]}
+  - {name: phases_wires, kind: text, salience: high, synonyms: [phase, wire, phases, configuration]}
+  - {name: rated_kva, kind: apparent_power, salience: high, synonyms: [kva rating, rated power, apparent power, power rating, capacity]}
+  - {name: rated_kw, kind: real_power, salience: high, synonyms: [kw rating, real power, active power]}
+  - {name: short_circuit_rating, kind: current, salience: high, synonyms: [short circuit current rating, sccr, withstand rating, interrupting rating, short-time rating, bracing]}
+  - {name: main_bus_ampacity, kind: current, salience: high, synonyms: [bus rating, main bus, continuous current, ampacity]}
+  - {name: bus_material, kind: text, salience: medium, synonyms: [bus bar material, conductor material, copper, aluminum]}
+  - {name: efficiency, kind: ratio, salience: high, condition_sensitive: true, synonyms: [ac-ac efficiency, double conversion efficiency, online efficiency]}
+  - {name: input_power_factor, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [input pf]}
+  - {name: output_power_factor, kind: ratio, salience: high, synonyms: [output pf, rated power factor]}
+  - {name: input_current_thd, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [input thd, current distortion, input harmonic distortion, ithd]}
+  - {name: output_voltage_thd, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [output thd, voltage distortion, vthd]}
+  - {name: battery_runtime, kind: time, salience: medium, condition_sensitive: true, synonyms: [runtime, backup time, autonomy, battery time]}
+  - {name: overload_capacity, kind: ratio, salience: medium, synonyms: [overload, overload rating]}
+  - {name: audible_noise, kind: sound_level, salience: medium, synonyms: [sound level, noise level, acoustic noise, dba]}
+  - {name: operating_temperature, kind: temperature, salience: medium, synonyms: [ambient temperature, operating ambient, ambient]}
+  - {name: altitude, kind: length, salience: low, synonyms: [operating altitude, elevation]}
+  - {name: heat_rejection, kind: real_power, salience: low, condition_sensitive: true, synonyms: [heat dissipation, heat loss, btu/h]}
+  - {name: enclosure_type, kind: text, salience: medium, synonyms: [enclosure, nema type, nema rating, ip rating]}
+  - {name: listings, kind: text, salience: high, synonyms: [listing, listed, ul, certification, standards, complies with]}
+  - {name: arc_resistance, kind: text, salience: medium, synonyms: [arc resistant, arc-resistant, ieee c37.20.7]}
+  - {name: weight, kind: mass, salience: low, synonyms: [mass, shipping weight]}
+  - {name: dimensions, kind: length, salience: low, synonyms: [height, width, depth, footprint]}
