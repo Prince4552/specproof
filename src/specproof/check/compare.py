@@ -31,6 +31,7 @@ from specproof.contracts import (
     ProductAttribute,
     Qualifier,
     Quantity,
+    QuantityKind,
     Requirement,
     Verdict,
 )
@@ -119,8 +120,15 @@ def _condition_factor(
 # ---------------------------------------------------------------------------
 
 
-def _unit_factor(q: Quantity, quote: str) -> tuple[float, list[str]]:
+_UNITLESS_KINDS = {QuantityKind.COUNT, QuantityKind.RATIO}
+
+
+def _unit_factor(q: Quantity, quote: str, target: Quantity) -> tuple[float, list[str]]:
     if not q.unit:
+        # A count or a per-unit ratio (power factor) is legitimately unitless when the
+        # requirement itself states no unit; only then is a missing unit not a doubt.
+        if not target.unit and target.kind in _UNITLESS_KINDS:
+            return 1.0, []
         return 0.60, ["no_unit"]
     if q.unit in q.text or q.unit in quote:
         return 1.0, []
@@ -140,7 +148,7 @@ def _numeric(req: Requirement, attr: ProductAttribute, k: float) -> Comparison:
     prov = normalize(attr.value)
     if prov.value is None:
         return _nr(f"{req.op.value}: no numeric value provided", "no_value")
-    u, uflags = _unit_factor(prov, attr.source.quote)
+    u, uflags = _unit_factor(prov, attr.source.quote, target)
     factors = {"unit": u, "condition": k}
     allow_heat = "heat" in req.parameter
     if target.unit and prov.unit and not same_kind(target, prov, allow_heat=allow_heat):

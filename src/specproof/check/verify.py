@@ -35,6 +35,7 @@ TABLE_ROW_SCORE = 92.0  # quote rebuilt from a table row: lowest accepted locato
 _TYPICAL = re.compile(r"\btyp(?:ical|ically|\.)?(?=\W|$)")
 _NOMINAL = re.compile(r"\bnom(?:inal|\.)?(?=\W|$)")
 _UP_TO = re.compile(r"\bup to\b")
+_RANGE = re.compile(r"\d\s*(?:-|–|to)\s*\d")
 
 
 @dataclass
@@ -259,6 +260,17 @@ def _check(
     # or a condition like "at 50% load" must never pass as the value (CLAUDE.md rule 1).
     value_text = " ".join([located, hit.cell_text] if hit else [located])
     have_nums = set(numbers_in(value_text))
+    if (
+        draft.value is not None
+        and draft.value_max is not None
+        and num_str(draft.value) in have_nums
+        and num_str(draft.value_max) not in have_nums
+        and not _RANGE.search(value_text)
+    ):
+        # The page prints one value and no range; an unprinted range end (often the spec's
+        # own limit copied by the model) is dropped, never trusted.
+        log.info("range end %s for %s not printed; dropped", draft.value_max, draft.req_id)
+        draft = draft.model_copy(update={"value_max": None})
     for v in (draft.value, draft.value_max):
         if v is not None and num_str(v) not in have_nums:
             return Rejected(draft.req_id, loc.page, f"number {num_str(v)} not in the located text")

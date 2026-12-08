@@ -125,6 +125,10 @@ def test_verify_variant_column_and_numbers(ctx: DocContext) -> None:
     assert isinstance(verify_draft(invented, R_SCCR, ctx), Rejected)
     kept = verify_draft(invented, R_SCCR, ctx, no_quote_verification=True)
     assert isinstance(kept, Verified) and kept.attr.source.match_score == 0
+    # a range end the page never prints (e.g. the spec limit copied in) is dropped, not trusted
+    copied_limit = honest.model_copy(update={"value_max": 65.5})
+    single = verify_draft(copied_limit, R_SCCR, ctx)
+    assert isinstance(single, Verified) and single.attr.value.value_max is None
 
 
 def test_verify_table_row_fallback(ctx: DocContext) -> None:

@@ -295,3 +295,20 @@ def test_load_tau(tmp_path) -> None:  # type: ignore[no-untyped-def]
     p.write_text("tau: 0.72\n", encoding="utf-8")
     assert load_tau(p) == pytest.approx(0.72)
     assert load_tau(tmp_path / "missing.yaml") == pytest.approx(0.80)
+
+
+def test_unitless_count_and_ratio_need_no_unit() -> None:
+    def typed(r, kind):  # type: ignore[no-untyped-def]
+        assert r.target is not None
+        return r.model_copy(update={"target": r.target.model_copy(update={"kind": kind})})
+
+    count = compare(
+        typed(req("modules", Op.GE, "not less than 2"), QuantityKind.COUNT), attr("modules", "3")
+    )
+    assert count.verdict == Verdict.COMPLIES and count.factors["unit"] == 1.0
+    pf = compare(
+        typed(req("pf", Op.GE, "not less than 0.99"), QuantityKind.RATIO), attr("pf", "0.995")
+    )
+    assert pf.verdict == Verdict.COMPLIES and "no_unit" not in pf.flags
+    # an untyped bare number still carries the no_unit doubt
+    assert "no_unit" in compare(req("p", Op.GE, "2"), attr("p", "3")).flags
