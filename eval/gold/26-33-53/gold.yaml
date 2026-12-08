@@ -90,7 +90,7 @@ requirements:
     op: le
     target: {text: "1.0 percent", value: 1.0, unit: "percent", kind: ratio}
   - paragraph: "2.4.7"
-    quote: "maximum of 4 percent RMS total"
+    quote: "Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels:  maximum of 4 percent RMS total"
     text: "Output voltage THD at most 4 percent with linear load."
     category: performance
     parameter: output_voltage_thd
@@ -114,7 +114,7 @@ requirements:
     conditions:
       - {key: load_pct, op: eq, value: 125, unit: "percent", text: "125 percent load"}
   - paragraph: "2.4.7"
-    quote: "150 percent load for [60 seconds]"
+    quote: "150 percent load for [60 seconds][40 ms]."
     text: "Inverter overload capability 150 percent load for at least 60 seconds."
     category: performance
     parameter: overload_capacity_150
@@ -176,7 +176,7 @@ requirements:
     op: exists
     severity: major
   - paragraph: "2.12"
-    quote: "This port allows the system parameters, status,"
+    quote: "This port allows the system parameters, status, alarm indication and control panel functions specified to be remotely monitored and controlled."
     text: "Communications interface for remote monitoring and data acquisition."
     category: controls_monitoring
     parameter: communications

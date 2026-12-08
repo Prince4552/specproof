@@ -21,7 +21,7 @@ requirements:
     allowed_values: ["480Y/277V"]
     target: {text: "480Y/277 V", value: 480, unit: "V", kind: voltage}
   - paragraph: "2.2.1"
-    quote: "[three-phase, [3][4]-wire]"
+    quote: "[three-phase, [3][4]-wire][as indicated]"
     text: "Three-phase, 4-wire system."
     parameter: phases_wires
     op: one_of
@@ -96,12 +96,20 @@ requirements:
     parameter: paint_finish
     op: qualitative
   - paragraph: "2.2.2.3"
-    quote: "Bus bars:  [copper with silver-plated contact surfaces]"
-    text: "Bus bars copper with silver-plated contact surfaces."
+    quote: "Bus bars:  [copper"
+    text: "Bus bars are copper."
     category: construction
     parameter: bus_material
     op: one_of
     allowed_values: ["copper"]
+    severity: major
+  - paragraph: "2.2.2.3"
+    quote: "with silver-plated contact surfaces]"
+    text: "Bus bar contact surfaces are silver-plated."
+    category: construction
+    parameter: bus_contact_plating
+    op: one_of
+    allowed_values: ["silver-plated"]
     severity: major
   - paragraph: "2.2.2.3"
     quote: "Neutral bus:  rated [100][_____] percent of the main bus"
@@ -136,7 +144,7 @@ requirements:
     op: ge
     target: {text: "65,000 A at 480 V", value: 65000, unit: "A", kind: current}
   - paragraph: "2.2.3"
-    quote: "against fault currents within the short time rating of the breaker"
+    quote: "Equip electrically operated breakers with motor-charged, stored-energy closing mechanism"
     text: "Electrically operated breakers have a motor-charged, stored-energy closing mechanism."
     category: construction
     parameter: stored_energy_closing

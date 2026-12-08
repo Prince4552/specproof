@@ -111,6 +111,11 @@
       "operator": null,
       "note": ""
     },
+    "262300/2.2.2.3#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
     "262300/2.2.3#1": {
       "verdict": "complies",
       "operator": null,
@@ -142,14 +147,14 @@
       "note": ""
     },
     "262300/2.2.4#2": {
+      "verdict": "deviates",
+      "operator": "value_shift_fail",
+      "note": "states Not included; requires Drawout compartments have shutters over the breaker stabs."
+    },
+    "262300/2.2.6#1": {
       "verdict": "complies",
       "operator": null,
       "note": ""
-    },
-    "262300/2.2.6#1": {
-      "verdict": "deviates",
-      "operator": "value_shift_fail",
-      "note": "states 18 ft; requires 20 feet"
     },
     "262300/2.2.7#1": {
       "verdict": "complies",

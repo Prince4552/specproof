@@ -112,6 +112,11 @@
       "operator": null,
       "note": ""
     },
+    "262300/2.2.2.3#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
     "262300/2.2.3#1": {
       "verdict": "deviates",
       "operator": "wrong_standard",

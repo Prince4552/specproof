@@ -22,7 +22,7 @@ mutations:
   req_id: 262300/2.2.1#5
   note: ''
 - op: value_shift_fail
-  req_id: 262300/2.2.6#1
+  req_id: 262300/2.2.4#2
   note: ''
 clean_twin: null
 prior_case: null

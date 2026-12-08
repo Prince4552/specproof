@@ -19,7 +19,7 @@ mutations:
   req_id: null
   note: ''
 - op: value_shift_fail
-  req_id: 262300/2.2.3#3
+  req_id: 262300/2.2.3#2
   note: ''
 - op: variant_trap
   req_id: 262300/2.2.1#3

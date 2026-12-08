@@ -110,6 +110,11 @@
       "operator": null,
       "note": ""
     },
+    "262300/2.2.2.3#4": {
+      "verdict": "deviates",
+      "operator": "value_shift_fail",
+      "note": "regression in R1; states Not included; requires Copper ground bus, minimum 6.35 mm by 50.8 mm, along the entire length."
+    },
     "262300/2.2.3#1": {
       "verdict": "complies",
       "operator": "resubmittal_pair",
@@ -118,12 +123,12 @@
     "262300/2.2.3#2": {
       "verdict": "deviates",
       "operator": "value_shift_fail",
-      "note": "regression in R1; states No; requires Circuit breakers are electrically operated, drawout type."
+      "note": "unresolved from R0; states No; requires Circuit breakers are electrically operated, drawout type."
     },
     "262300/2.2.3#3": {
-      "verdict": "deviates",
-      "operator": "value_shift_fail",
-      "note": "unresolved from R0; states 58500 A; requires 65,000 A at 480 V"
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
     },
     "262300/2.2.3#4": {
       "verdict": "complies",

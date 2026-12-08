@@ -1,13 +1,13 @@
 # Dataset card: SpecProof evaluation data (draft, M6-T9)
 
-Status: **draft**. Smoke (8 cases), dev (12 cases) and test (8 cases) synthetic sets are built and committed. Dev/test use the gold sets `eval/gold/26-23-00` (28 requirements, 26 checkable) and `eval/gold/26-33-53` (26, 24 checkable). Labels: smoke 153 complies / 8 deviates / 3 missing / 4 needs_review / 16 not_applicable; dev 274 / 14 / 7 / 5 / 24; test 184 / 14 / 0 / 2 / 16.
+Status: **draft**. Smoke (8 cases), dev (12 cases) and test (8 cases) synthetic sets are built and committed. Dev/test use the gold sets `eval/gold/26-23-00` (29 requirements, 27 checkable) and `eval/gold/26-33-53` (26, 24 checkable). Labels: smoke 153 complies / 8 deviates / 3 missing / 4 needs_review / 16 not_applicable; dev 280 / 14 / 7 / 5 / 24; test 188 / 14 / 0 / 2 / 16.
 
 ## 1. What is in it
 
 | Split | Source of requirements | Documents | Cases | Labels by |
 |---|---|---|---|---|
 | `smoke` | fictional mini spec "26 99 01" (`eval/datasets/smoke/mini_spec.yaml`, 23 requirements, 21 checkable) | 8 synthetic submittals | 8 | generator (exact by construction) |
-| `dev` | gold sets for UFGS 26 23 00 (28) and 26 33 53 (26) | synthetic submittals | 6 per spec = 12 (autopilot size) | generator |
+| `dev` | gold sets for UFGS 26 23 00 (29) and 26 33 53 (26) | synthetic submittals | 6 per spec = 12 (autopilot size) | generator |
 | `test` | same gold sets, other seeds and operator mixes | synthetic submittals | 4 per spec = 8 (autopilot size) | generator |
 | `real` | gold sets | public manufacturer documents (not committed) | target 2 (autopilot) | model pre-label + human verification (pending) |
 | `heldout` | UFGS 26 32 15 | generator documents | run once, by a person | pending |
@@ -56,5 +56,5 @@ A person saves FAILED/MANUAL documents into `$SPECPROOF_DATA_DIR/raw/manual/` an
 - **Small n** (autopilot sizes): every metric needs a confidence interval.
 - **Distractor rows are UPS-flavoured** (e.g. bypass input current) and also appear in switchgear cases.
 - **Mini spec** is a UPS-flavoured toy written by the team; its values are illustrative.
-- **Gold requirement sets for dev/test are curated by the build agent** (autopilot) by reading the spec text paragraph by paragraph (not from SpecReader output), marked `curated_by: build-agent`; **a human spot check is pending**. Until it happens, gold errors flow into every synthetic label built from those sets.
+- **Gold requirement sets for dev/test are curated by the build agent** (autopilot) by reading the spec text paragraph by paragraph (not from SpecReader output), marked `curated_by: build-agent`; a human spot-checked 15 random items on 2026-12-08 (13 accepted, 2 fixed, 4 quotes widened). Unchecked items can still carry gold errors into synthetic labels.
 - Real-document labels are pre-labelled by the model and need two-person verification (pending).

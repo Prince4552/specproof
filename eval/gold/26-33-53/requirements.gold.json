@@ -565,10 +565,10 @@
         "file_name": "UFGS-26-33-53.pdf",
         "page": 27,
         "paragraph_id": "2.4.7",
-        "quote": "maximum of 4 percent RMS total,2",
+        "quote": "Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2",
         "bbox": [
-          294.0,
-          268.48004150390625,
+          107.04000091552734,
+          257.44000244140625,
           486.0,
           280.9700622558594
         ],
@@ -699,11 +699,11 @@
         "file_name": "UFGS-26-33-53.pdf",
         "page": 27,
         "paragraph_id": "2.4.7",
-        "quote": "150 percent load for [60 seconds][40",
+        "quote": "150 percent load for [60 seconds][40 ms].",
         "bbox": [
           137.04000854492188,
           697.47998046875,
-          353.0400085449219,
+          383.0400085449219,
           709.969970703125
         ],
         "match_score": 100.0,
@@ -1003,12 +1003,12 @@
         "file_name": "UFGS-26-33-53.pdf",
         "page": 49,
         "paragraph_id": "2.12",
-        "quote": "This port allows the system parameters, status,",
+        "quote": "This port allows the system parameters, status, alarm indication and control panel functions specified to be remotely monitored and controlled.",
         "bbox": [
-          227.04000854492188,
+          83.04000091552734,
           576.52001953125,
           509.0400085449219,
-          589.010009765625
+          610.969970703125
         ],
         "match_score": 100.0,
         "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",

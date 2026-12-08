@@ -122,11 +122,11 @@
         "file_name": "UFGS-26-23-00.pdf",
         "page": 14,
         "paragraph_id": "2.2.1",
-        "quote": "[three-phase, [3][4]-wire][as",
+        "quote": "[three-phase, [3][4]-wire][as indicated].",
         "bbox": [
           108.0,
           92.44001007080078,
-          282.0,
+          354.0,
           104.93000793457031
         ],
         "match_score": 100.0,
@@ -534,7 +534,7 @@
       "req_id": "262300/2.2.2.3#1",
       "spec_section": "26 23 00",
       "paragraph_id": "2.2.2.3",
-      "text": "Bus bars copper with silver-plated contact surfaces.",
+      "text": "Bus bars are copper.",
       "category": "construction",
       "parameter": "bus_material",
       "op": "one_of",
@@ -552,9 +552,43 @@
         "file_name": "UFGS-26-23-00.pdf",
         "page": 17,
         "paragraph_id": "2.2.2.3",
-        "quote": "Bus bars: [copper with silver-plated contact surfaces][",
+        "quote": "Bus bars: [copper",
         "bbox": [
           107.04000091552734,
+          697.47998046875,
+          215.04000854492188,
+          709.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.3#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.3",
+      "text": "Bus bar contact surfaces are silver-plated.",
+      "category": "construction",
+      "parameter": "bus_contact_plating",
+      "op": "one_of",
+      "target": null,
+      "allowed_values": [
+        "silver-plated"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 17,
+        "paragraph_id": "2.2.2.3",
+        "quote": "with silver-plated contact surfaces][",
+        "bbox": [
+          221.04000854492188,
           697.47998046875,
           443.0400085449219,
           709.969970703125
@@ -565,7 +599,7 @@
       }
     },
     {
-      "req_id": "262300/2.2.2.3#2",
+      "req_id": "262300/2.2.2.3#3",
       "spec_section": "26 23 00",
       "paragraph_id": "2.2.2.3",
       "text": "Neutral bus rated at least 100 percent of the main bus continuous current.",
@@ -607,7 +641,7 @@
       }
     },
     {
-      "req_id": "262300/2.2.2.3#3",
+      "req_id": "262300/2.2.2.3#4",
       "spec_section": "26 23 00",
       "paragraph_id": "2.2.2.3",
       "text": "Copper ground bus, minimum 6.35 mm by 50.8 mm, along the entire length.",
@@ -766,12 +800,12 @@
         "file_name": "UFGS-26-23-00.pdf",
         "page": 20,
         "paragraph_id": "2.2.3",
-        "quote": "against fault currents within the short time rating of the breaker,",
+        "quote": "Equip electrically operated breakers with motor-charged, stored-energy closing mechanism",
         "bbox": [
-          108.0,
-          125.44001007080078,
-          510.0,
-          137.9300079345703
+          107.04000091552734,
+          103.48004913330078,
+          527.0400390625,
+          127.00996398925781
         ],
         "match_score": 100.0,
         "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
