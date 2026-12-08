@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "specproof": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["--directory", ".", "run", "specproof", "serve-mcp"],
+      "env": {}
+    }
+  }
+}
