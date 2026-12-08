@@ -6,7 +6,7 @@ parameters:
   - {name: phases_wires, kind: text, salience: high, synonyms: [phase, wire, phases, configuration]}
   - {name: rated_kva, kind: apparent_power, salience: high, synonyms: [kva rating, rated power, apparent power, power rating, capacity]}
   - {name: rated_kw, kind: real_power, salience: high, synonyms: [kw rating, real power, active power]}
-  - {name: short_circuit_rating, kind: current, salience: high, synonyms: [short circuit current rating, sccr, withstand rating, interrupting rating, short-time rating, bracing]}
+  - {name: short_circuit_rating, kind: current, salience: high, synonyms: [short circuit current rating, sccr, withstand rating, short-time rating, bracing]}
   - {name: main_bus_ampacity, kind: current, salience: high, synonyms: [bus rating, main bus, continuous current, ampacity]}
   - {name: bus_material, kind: text, salience: medium, synonyms: [bus bar material, conductor material, copper, aluminum]}
   - {name: efficiency, kind: ratio, salience: high, condition_sensitive: true, synonyms: [ac-ac efficiency, double conversion efficiency, online efficiency]}
