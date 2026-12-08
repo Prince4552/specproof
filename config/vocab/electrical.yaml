@@ -40,3 +40,12 @@ parameters:
   - {name: seismic_qualification, kind: text, salience: medium, synonyms: [seismic, seismic certification, seismic rating]}
   - {name: paint_finish, kind: text, salience: low, synonyms: [paint, finish, paint color, coating]}
   - {name: nameplate, kind: text, salience: low, synonyms: [nameplates, manufacturer nameplate]}
+
+# Pairs of generic words that name different things on a datasheet (an "Input voltage" row is not
+# the output voltage; a static bypass is not a maintenance bypass). Verification rejects a quote
+# that names only the other side of a pair the requirement names. Single words only.
+opposing_terms:
+  - [input, output]
+  - [static, maintenance]
+  - [primary, secondary]
+  - [upstream, downstream]

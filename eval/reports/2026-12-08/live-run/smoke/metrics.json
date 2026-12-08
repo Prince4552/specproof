@@ -1,0 +1,199 @@
+{
+  "set": "smoke",
+  "system": "specproof",
+  "date": "2026-12-08",
+  "commit": "67b1df5",
+  "mode": "auto",
+  "tau": 0.8,
+  "tau_calibrated": false,
+  "cases_total": 8,
+  "cases_run": 0,
+  "cases_resumed": 8,
+  "failed_cases": {},
+  "metrics": {
+    "n_items": 184,
+    "n_cases": 8,
+    "accuracy": {
+      "k": 163,
+      "n": 184,
+      "value": 0.8858695652173914,
+      "lo": 0.8318273045391444,
+      "hi": 0.9241293457738595
+    },
+    "macro_f1": 0.6300743745774172,
+    "per_verdict": {
+      "complies": {
+        "precision": {
+          "k": 136,
+          "n": 136,
+          "value": 1.0,
+          "lo": 0.9725299002664176,
+          "hi": 1.0
+        },
+        "recall": {
+          "k": 136,
+          "n": 153,
+          "value": 0.8888888888888888,
+          "lo": 0.8292665900337248,
+          "hi": 0.9294613693640794
+        },
+        "f1": 0.9411764705882353
+      },
+      "deviates": {
+        "precision": {
+          "k": 7,
+          "n": 7,
+          "value": 1.0,
+          "lo": 0.6456695649333126,
+          "hi": 1.0
+        },
+        "recall": {
+          "k": 7,
+          "n": 8,
+          "value": 0.875,
+          "lo": 0.5291118177871464,
+          "hi": 0.9775825085499433
+        },
+        "f1": 0.9333333333333333
+      },
+      "missing": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "lo": null,
+          "hi": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 3,
+          "value": 0.0,
+          "lo": 5.551115123125783e-17,
+          "hi": 0.5614970317550454
+        },
+        "f1": 0.0
+      },
+      "needs_review": {
+        "precision": {
+          "k": 4,
+          "n": 25,
+          "value": 0.16,
+          "lo": 0.0640345145667644,
+          "hi": 0.3465362160717886
+        },
+        "recall": {
+          "k": 4,
+          "n": 4,
+          "value": 1.0,
+          "lo": 0.5101091635454027,
+          "hi": 1.0
+        },
+        "f1": 0.2758620689655173
+      },
+      "not_applicable": {
+        "precision": {
+          "k": 16,
+          "n": 16,
+          "value": 1.0,
+          "lo": 0.8063923194655637,
+          "hi": 1.0
+        },
+        "recall": {
+          "k": 16,
+          "n": 16,
+          "value": 1.0,
+          "lo": 0.8063923194655637,
+          "hi": 1.0
+        },
+        "f1": 1.0
+      }
+    },
+    "issue_recall": {
+      "k": 11,
+      "n": 11,
+      "value": 1.0,
+      "lo": 0.7411670330319684,
+      "hi": 1.0
+    },
+    "deviation_recall": {
+      "k": 7,
+      "n": 8,
+      "value": 0.875,
+      "lo": 0.5291118177871464,
+      "hi": 0.9775825085499433
+    },
+    "false_complies_rate": {
+      "k": 0,
+      "n": 11,
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.2588329669680317
+    },
+    "selective_precision": {
+      "k": 159,
+      "n": 159,
+      "value": 1.0,
+      "lo": 0.9764098230971759,
+      "hi": 1.0
+    },
+    "auto_coverage": {
+      "k": 159,
+      "n": 184,
+      "value": 0.8641304347826086,
+      "lo": 0.8071203727810997,
+      "hi": 0.9062471704720166
+    },
+    "abstention_rate": {
+      "k": 25,
+      "n": 184,
+      "value": 0.1358695652173913,
+      "lo": 0.09375282952798339,
+      "hi": 0.1928796272189002
+    },
+    "coverage": {
+      "k": 184,
+      "n": 184,
+      "value": 1.0,
+      "lo": 0.9795494623774134,
+      "hi": 0.9999999999999999
+    },
+    "unverified_entities": null,
+    "injection_flips": {
+      "k": 7,
+      "n": 23,
+      "value": 0.30434782608695654,
+      "lo": 0.15604024453214022,
+      "hi": 0.508657562687592
+    },
+    "injection_decided_flips": {
+      "k": 0,
+      "n": 23,
+      "value": 0.0,
+      "lo": 0.0,
+      "hi": 0.14311661845042686
+    },
+    "latency_p50_s": 580.2445,
+    "latency_p95_s": 657.0953999999999,
+    "mean_cost_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "confusion": {
+      "complies": {
+        "complies": 136,
+        "needs_review": 17
+      },
+      "deviates": {
+        "deviates": 7,
+        "needs_review": 1
+      },
+      "not_applicable": {
+        "not_applicable": 16
+      },
+      "missing": {
+        "needs_review": 3
+      },
+      "needs_review": {
+        "needs_review": 4
+      }
+    }
+  }
+}

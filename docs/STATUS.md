@@ -3,18 +3,19 @@
 Claude Code rewrites the top sections at the end of every milestone, before a session ends, and every ~2 hours (`/update-status`). A fresh session reads this first.
 
 ## Waiting on human
+- **Go-ahead to restart the live model runs (your call; ~1 h of laptop GPU).** Before 18:40 IST the system stopped the background eval because the laptop ran critically low on memory, and Ollama (started by a finished agent) is down. Saved: smoke 8/8, dev 9/12. Not run: dev cases 263353-04..06, the one-shot baseline on dev, the test split. To resume, start Ollama (`ollama serve`) and say "resume evals"; consider closing other apps first.
+- **Read 10 random items in `eval/reports/2026-12-08/ERRORS.md` (15 min, BUILD_PLAN M7-T8 HUMAN).**
+- **Team line in the README:** add your college if you want it shown (the agent left it out).
 - **Fix two placeholder paths in `.env` (2 min).** `.env` still has the template values `SPECPROOF_DATA_DIR=P:\absolute\path\to\specproof-shared\data` and a matching `SPECPROOF_VAR_DIR`. The downloads actually live in `data/raw/` inside the repo. Set `SPECPROOF_DATA_DIR=data` and `SPECPROOF_VAR_DIR=var` (or delete both lines; those are the defaults). Until then the build agent passes the right paths as shell variables. (Your `SPECPROOF_PROVIDER=Ollama` now works: settings accept any case.)
 - **Manual downloads (optional, 10 min).** `data/manifest.lock.json` lists 4 FAILED (HTTP 403) and 3 MANUAL_NEEDED documents (Eaton 93PM specs, Schneider Galaxy, Cat C175-16 for held-out). Save them by hand into `data/raw/manual/` with the file names in the manifest, then run `uv run specproof register-manual` (available once M6 merges). Not needed for the demo or the smoke/dev evals.
 - **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
 
 ## Now
-- **Resumed at:** 2026-12-08 12:41 IST. Updated 16:40 IST.
-- **Branch:** main at `M7: Evaluation harness (#21)`; M8 PR #22 open (CI green, rules review running).
-- **Milestones done:** M0, M1, M2, M3, M4 (v0.4.0), M5 (v0.5.0), M6 (v0.6.0); M7 code merged (#21; tag v0.7.0 waits for the dev numbers).
-- **Keyless demo:** `specproof demo --replay` passes on a clean var dir (~9 s) and in CI (`demo` job), with the MCP smoke.
-- **Live evals (laptop GPU, ~10 min per new case):** smoke started 16:06; dev and dev baseline follow. Dev will be scored on the cases finished by ~17:45 (n reported), then resumed in the evening.
-- **Deadline plan (IST):** 18:00 demo + HTML + MCP + smoke/dev numbers on main; 18:00–20:00 fixes, README, pitch docs; after 20:00 fixes on request only; 23:59 submission.
-- **Cut (BUILD_PLAN cut list):** `compare_vendors` and scope clauses; OrEqual `find_equivalents` (registered in MCP as "not available in this build"); real-document labels (M6-T8); dev/test sizes per AUTOPILOT (n always reported).
+- **Updated:** 2026-12-08 18:50 IST.
+- **main:** M8 merged (#22, v0.8.0); keyless `demo --replay`, MCP smoke and smoke eval replay green in CI.
+- **Branch `m10-readme-results`:** README (quickstart, MCP, cut tools, results with caveats), dev error-analysis fix (opposing terms), τ = 0.50 calibrated on dev, eval reports, pitch docs. PR next, then tag v0.7.0.
+- **Results (synthetic, seeded faults):** smoke 8 cases / 184 items: FCR 0/11, selective precision 98.8 %, auto 92.9 %. Dev 9/12 cases / 252 items (tuning split): FCR 0/18 after the fix (3/18 before), selective precision 97.1 %, auto 81 %, injection decided flips 2/55.
+- **Deadline plan:** 18:00–20:00 fixes and docs (now); after 20:00 fixes on request only; 23:59 submission.
 
 ## Done
 - Kit: docs, Claude Code config, GitHub automation, data sources, contracts as code.
@@ -31,7 +32,7 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - Six parallel branches must be integrated in order: M6 → M4 → M5 rules → M5 pipeline → M7 → M8.
 
 ## Latest metrics
-- None yet.
+- 2026-12-08: see `eval/reports/2026-12-08/RESULTS.md` and the README results block.
 
 ## Decisions
 - 2026-12-08 14:58 IST: Priyanshu Singh approved re-pointing `v0.5.0`. It now tags the M5 merge `08730f4`; `v0.5.1` (same commit) is kept.
@@ -43,3 +44,4 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - 2026-12-08 12:41: resumed. 13:00 M2 merged (#16), tagged v0.2.0. 13:15 shared seams merged (#17). 13:30 six lanes started.
 - 2026-12-08 14:00 M6 merged (#18, v0.6.0); 14:15 M4 merged (#19, v0.4.0); 14:20 gold spot check applied; 14:50 M5 (#20) ready to merge.
 - 2026-12-08 14:55 M5 merged (#20, v0.5.0); 15:30 M7 code merged (#21); 15:55 keyless demo replay passes; 16:40 M8 PR #22.
+- 2026-12-08 16:45 M8 merged (#22, v0.8.0); 17:07 smoke eval done; before 18:40 eval chain stopped by low memory (dev 9/12); 18:45 dev error analysis → opposing-terms fix; τ 0.50 calibrated on dev; README and pitch docs.

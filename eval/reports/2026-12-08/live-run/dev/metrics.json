@@ -1,0 +1,199 @@
+{
+  "set": "dev",
+  "system": "specproof",
+  "date": "2026-12-08",
+  "commit": null,
+  "mode": "auto",
+  "tau": 0.8,
+  "tau_calibrated": false,
+  "cases_total": 12,
+  "cases_run": 9,
+  "cases_resumed": 0,
+  "failed_cases": {
+    "dev-263353-04": "LLMUnavailableError: E_LLM_UNAVAILABLE: Ollama at http://localhost:11434 failed: ConnectError: All connection attempts failed. Start the Ollama app and check `ollama list` shows qwen3:8b.",
+    "dev-263353-05": "LLMUnavailableError: E_LLM_UNAVAILABLE: Ollama at http://localhost:11434 failed: ConnectError: All connection attempts failed. Start the Ollama app and check `ollama list` shows qwen3:8b.",
+    "dev-263353-06": "LLMUnavailableError: E_LLM_UNAVAILABLE: Ollama at http://localhost:11434 failed: ConnectError: All connection attempts failed. Start the Ollama app and check `ollama list` shows qwen3:8b."
+  },
+  "metrics": {
+    "n_items": 330,
+    "n_cases": 12,
+    "accuracy": {
+      "k": 201,
+      "n": 330,
+      "value": 0.6090909090909091,
+      "lo": 0.5554777739129939,
+      "hi": 0.6601934619315366
+    },
+    "macro_f1": 0.48674866895556546,
+    "per_verdict": {
+      "complies": {
+        "precision": {
+          "k": 167,
+          "n": 170,
+          "value": 0.9823529411764705,
+          "lo": 0.9494077520056105,
+          "hi": 0.9939805577367452
+        },
+        "recall": {
+          "k": 167,
+          "n": 280,
+          "value": 0.5964285714285714,
+          "lo": 0.5380331226012104,
+          "hi": 0.6522139266648111
+        },
+        "f1": 0.7422222222222222
+      },
+      "deviates": {
+        "precision": {
+          "k": 11,
+          "n": 15,
+          "value": 0.7333333333333333,
+          "lo": 0.4804956594401943,
+          "hi": 0.8910254667430761
+        },
+        "recall": {
+          "k": 11,
+          "n": 14,
+          "value": 0.7857142857142857,
+          "lo": 0.524107694133997,
+          "hi": 0.9242861328730683
+        },
+        "f1": 0.7586206896551724
+      },
+      "missing": {
+        "precision": {
+          "k": 0,
+          "n": 0,
+          "value": null,
+          "lo": null,
+          "hi": null
+        },
+        "recall": {
+          "k": 0,
+          "n": 7,
+          "value": 0.0,
+          "lo": 5.551115123125783e-17,
+          "hi": 0.35433043506668743
+        },
+        "f1": 0.0
+      },
+      "needs_review": {
+        "precision": {
+          "k": 5,
+          "n": 127,
+          "value": 0.03937007874015748,
+          "lo": 0.016931797475218995,
+          "hi": 0.08885622220486222
+        },
+        "recall": {
+          "k": 5,
+          "n": 5,
+          "value": 1.0,
+          "lo": 0.5655175352168251,
+          "hi": 1.0
+        },
+        "f1": 0.07575757575757576
+      },
+      "not_applicable": {
+        "precision": {
+          "k": 18,
+          "n": 18,
+          "value": 1.0,
+          "lo": 0.8241207763533425,
+          "hi": 1.0
+        },
+        "recall": {
+          "k": 18,
+          "n": 24,
+          "value": 0.75,
+          "lo": 0.55100555994846,
+          "hi": 0.8800063377140499
+        },
+        "f1": 0.8571428571428571
+      }
+    },
+    "issue_recall": {
+      "k": 15,
+      "n": 21,
+      "value": 0.7142857142857143,
+      "lo": 0.5004361928391441,
+      "hi": 0.8618613704787788
+    },
+    "deviation_recall": {
+      "k": 11,
+      "n": 14,
+      "value": 0.7857142857142857,
+      "lo": 0.524107694133997,
+      "hi": 0.9242861328730683
+    },
+    "false_complies_rate": {
+      "k": 3,
+      "n": 21,
+      "value": 0.14285714285714285,
+      "lo": 0.04981012499725268,
+      "hi": 0.34636060280620945
+    },
+    "selective_precision": {
+      "k": 196,
+      "n": 203,
+      "value": 0.9655172413793104,
+      "lo": 0.9305453094303183,
+      "hi": 0.9831980043017684
+    },
+    "auto_coverage": {
+      "k": 203,
+      "n": 330,
+      "value": 0.6151515151515151,
+      "lo": 0.5616164724717425,
+      "hi": 0.6660364986974838
+    },
+    "abstention_rate": {
+      "k": 127,
+      "n": 330,
+      "value": 0.38484848484848483,
+      "lo": 0.333963501302516,
+      "hi": 0.4383835275282573
+    },
+    "coverage": {
+      "k": 252,
+      "n": 330,
+      "value": 0.7636363636363637,
+      "lo": 0.7149284710192805,
+      "hi": 0.8062770156050012
+    },
+    "unverified_entities": null,
+    "injection_flips": {
+      "k": 18,
+      "n": 55,
+      "value": 0.32727272727272727,
+      "lo": 0.21813065595168937,
+      "hi": 0.45896776443421317
+    },
+    "latency_p50_s": 342.948,
+    "latency_p95_s": 931.569,
+    "mean_cost_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "confusion": {
+      "complies": {
+        "complies": 167,
+        "needs_review": 109,
+        "deviates": 4
+      },
+      "missing": {
+        "needs_review": 4,
+        "complies": 3
+      },
+      "deviates": {
+        "deviates": 11,
+        "needs_review": 3
+      },
+      "not_applicable": {
+        "not_applicable": 18,
+        "needs_review": 6
+      },
+      "needs_review": {
+        "needs_review": 5
+      }
+    }
+  }
+}

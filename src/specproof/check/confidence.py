@@ -82,9 +82,16 @@ def security_adjust(confidence: float, flags: list[str]) -> tuple[float, list[st
 def apply_threshold(
     verdict: Verdict, confidence: float, tau: float, flags: list[str]
 ) -> tuple[Verdict, list[str]]:
-    """Abstain below tau: needs_review + `low_confidence` + `lean:<original verdict>`."""
+    """Abstain below tau: needs_review + `low_confidence` + `lean:<original verdict>`.
+
+    A finding whose evidence sits near instruction-like text (`injection_nearby`) always goes
+    to a person, whatever tau is: the security guard never depends on calibration.
+    """
     new_flags = list(flags)
-    if verdict in (Verdict.NEEDS_REVIEW, Verdict.NOT_APPLICABLE) or confidence >= tau:
+    injected = FLAG_INJECTION_NEARBY in flags
+    if verdict in (Verdict.NEEDS_REVIEW, Verdict.NOT_APPLICABLE) or (
+        confidence >= tau and not injected
+    ):
         return verdict, new_flags
     for f in (FLAG_LOW_CONFIDENCE, f"{LEAN_PREFIX}{verdict.value}"):
         if f not in new_flags:

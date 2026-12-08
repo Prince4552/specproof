@@ -1,8 +1,15 @@
-# Abstention threshold tau: findings with confidence below tau become needs_review.
-# Default until M7 calibrates it on the dev split (docs/EVALUATION.md §7). Never tune on test/real/heldout.
-tau: 0.80
-calibrated: false
-target_selective_precision: 0.95
-max_false_complies_rate: 0.01
-calibrated_on: null
-n_items: null
+# Written by `specproof eval calibrate --set dev`. Do not tune on test/real/heldout.
+tau: 0.5
+calibrated: true
+date: '2026-12-08'
+split: dev
+n_items: 252
+met_targets: true
+selective_precision: 0.9705882352941176
+auto_coverage: 0.8095238095238095
+false_complies_rate: 0.0
+note: "lowest \u03C4 with selective precision \u2265 0.95 and FCR \u2264 1% on dev"
+# n_issues: seeded issue items behind false_complies_rate; with 0/18 the Wilson 95 % upper bound is
+# 17.6 %, so the FCR <= 1 % target is met only as a point estimate at this n.
+n_issues: 18
+false_complies_rate_upper95: 0.176

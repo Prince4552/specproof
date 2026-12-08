@@ -1,0 +1,2253 @@
+{
+  "schema_version": "1.0",
+  "report_id": "rpt_f9c77dee53c7bb68",
+  "project_id": "alpha",
+  "reqset_id": "rs_3bda2449fcd9554e",
+  "spec_section": "26 99 01",
+  "submittal": {
+    "doc_id": "doc_b4f879d0c7fa6691",
+    "sha256": "b4f879d0c7fa6691507a2920790f727494173e93791d21a9d1ee363b3a0a2b54",
+    "file_name": "submittal.pdf",
+    "role": "submittal",
+    "pages": 5,
+    "title": null,
+    "manufacturer": "Vendor-X (SYNTHETIC)",
+    "product_family": "STATIC UPS",
+    "revision": "R0",
+    "url": null,
+    "retrieved_at": null,
+    "synthetic": true
+  },
+  "vendor_as_stated": "Vendor-X (SYNTHETIC)",
+  "variant": {
+    "resolved_variant": "SYN-SU-200",
+    "method": "input",
+    "candidates_seen": [
+      "Model code",
+      "Item",
+      "Qty",
+      "Description",
+      "SYN-SU-200",
+      "SYN-SU-100",
+      "SYN-SU-300"
+    ],
+    "source": null
+  },
+  "stamp_recommendation": "C",
+  "stamp_provisional": false,
+  "stamp_confidence": 0.99,
+  "requires_human_approval": true,
+  "summary": "23 requirements checked: 20 complies, 1 deviates, 2 not applicable. Recommended stamp C (Revise and resubmit).",
+  "coverage": {
+    "requirements_total": 23,
+    "findings_total": 23,
+    "by_verdict": {
+      "complies": 20,
+      "deviates": 1,
+      "missing": 0,
+      "needs_review": 0,
+      "not_applicable": 2
+    },
+    "auto_decided": 23,
+    "needs_review": 0,
+    "unaccounted": 0
+  },
+  "findings": [
+    {
+      "finding_id": "fnd_b4e43135794f6c63",
+      "req_id": "269901/2.1#1",
+      "parameter": "rated_kva",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Rated output: not less than 500 kVA.",
+      "required": {
+        "text": "not less than 500 kVA",
+        "value": 500.0,
+        "value_max": null,
+        "unit": "kVA",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "apparent_power",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "rated_kva",
+          "value": {
+            "text": "625 kVA",
+            "value": 625.0,
+            "value_max": null,
+            "unit": "kVA",
+            "norm_value": 625000.0,
+            "norm_value_max": null,
+            "norm_unit": "VA",
+            "kind": "apparent_power",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Rated output 625 kVA",
+            "bbox": [
+              60.0,
+              104.25,
+              257.8000183105469,
+              117.98999786376953
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "a. Rated output: not less than 500 kVA.",
+        "bbox": [
+          90.0,
+          223.25,
+          264.0,
+          236.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Rated output 625 kVA",
+          "bbox": [
+            60.0,
+            104.25,
+            257.8000183105469,
+            117.98999786376953
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 625 kVA ≥ required not less than 500 kVA",
+      "rationale": "provided 625 kVA ≥ required not less than 500 kVA",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_96d474512b96ee0c",
+      "req_id": "269901/2.1#2",
+      "parameter": "system_voltage",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Output voltage: 480Y/277 V, three-phase, 4-wire.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "system_voltage",
+          "value": {
+            "text": "480Y/277 V",
+            "value": 480.0,
+            "value_max": null,
+            "unit": "V",
+            "norm_value": 480.0,
+            "norm_value_max": null,
+            "norm_unit": "V",
+            "kind": "voltage",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Output voltage 480Y/277 V",
+            "bbox": [
+              60.0,
+              122.25,
+              272.260009765625,
+              135.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "b. Output voltage: 480Y/277 V, three-phase, 4-wire.",
+        "bbox": [
+          90.0,
+          237.25,
+          318.46,
+          250.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Output voltage 480Y/277 V",
+          "bbox": [
+            60.0,
+            122.25,
+            272.260009765625,
+            135.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided '480Y/277 V' = allowed '480Y/277 V' (voltage system 480Y/277V)",
+      "rationale": "provided '480Y/277 V' = allowed '480Y/277 V' (voltage system 480Y/277V)",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_30b364f0fbff77ea",
+      "req_id": "269901/2.1#3",
+      "parameter": "frequency",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Output frequency: 60 Hz.",
+      "required": {
+        "text": "60 Hz",
+        "value": 60.0,
+        "value_max": null,
+        "unit": "Hz",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "frequency",
+        "qualifier": "exact"
+      },
+      "provided": [
+        {
+          "parameter": "frequency",
+          "value": {
+            "text": "60 Hz",
+            "value": 60.0,
+            "value_max": null,
+            "unit": "Hz",
+            "norm_value": 60.0,
+            "norm_value_max": null,
+            "norm_unit": "Hz",
+            "kind": "frequency",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Output frequency 60 Hz",
+            "bbox": [
+              60.0,
+              140.25,
+              246.1199951171875,
+              153.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "c. Output frequency: 60 Hz.",
+        "bbox": [
+          90.0,
+          251.25,
+          211.73,
+          264.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Output frequency 60 Hz",
+          "bbox": [
+            60.0,
+            140.25,
+            246.1199951171875,
+            153.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 60 Hz = required 60 Hz",
+      "rationale": "provided 60 Hz = required 60 Hz",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_b95cafea39c97402",
+      "req_id": "269901/2.1#4",
+      "parameter": "short_circuit_rating",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Short-circuit withstand rating: not less than 65 kA.",
+      "required": {
+        "text": "not less than 65 kA",
+        "value": 65.0,
+        "value_max": null,
+        "unit": "kA",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "current",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "short_circuit_rating",
+          "value": {
+            "text": "65 kA",
+            "value": 65.0,
+            "value_max": null,
+            "unit": "kA",
+            "norm_value": 65000.0,
+            "norm_value_max": null,
+            "norm_unit": "A",
+            "kind": "current",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Short-circuit withstand rating 65 kA",
+            "bbox": [
+              60.0,
+              158.25,
+              245.5699920654297,
+              171.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "d. Short-circuit withstand rating: not less than 65 kA.",
+        "bbox": [
+          90.0,
+          265.25,
+          320.66,
+          278.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Short-circuit withstand rating 65 kA",
+          "bbox": [
+            60.0,
+            158.25,
+            245.5699920654297,
+            171.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 65 kA ≥ required not less than 65 kA",
+      "rationale": "provided 65 kA ≥ required not less than 65 kA",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_74a30daf747f053f",
+      "req_id": "269901/2.1#5",
+      "parameter": "input_voltage_range",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Input voltage range: the UPS must operate from 432 V to 528 V.",
+      "required": {
+        "text": "the UPS must operate from 432 V to 528 V",
+        "value": 432.0,
+        "value_max": 528.0,
+        "unit": "V",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "voltage",
+        "qualifier": "range"
+      },
+      "provided": [
+        {
+          "parameter": "input_voltage_range",
+          "value": {
+            "text": "410 V to 554 V",
+            "value": 410.0,
+            "value_max": 554.0,
+            "unit": "V",
+            "norm_value": 410.0,
+            "norm_value_max": 554.0,
+            "norm_unit": "V",
+            "kind": "voltage",
+            "qualifier": "range"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Input voltage range 410 V to 554 V",
+            "bbox": [
+              60.0,
+              176.25,
+              286.1600036621094,
+              189.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "e. Input voltage range: the UPS must operate from 432 V to 528 V.",
+        "bbox": [
+          90.0,
+          279.25,
+          385.17,
+          292.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Input voltage range 410 V to 554 V",
+          "bbox": [
+            60.0,
+            176.25,
+            286.1600036621094,
+            189.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided capability 410 V to 554 V covers required the UPS must operate from 432 V to 528 V",
+      "rationale": "provided capability 410 V to 554 V covers required the UPS must operate from 432 V to 528 V",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_f0aa136c2016c83d",
+      "req_id": "269901/2.1#6",
+      "parameter": "output_current",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Output current: between 600 A and 700 A.",
+      "required": {
+        "text": "between 600 A and 700 A",
+        "value": 600.0,
+        "value_max": 700.0,
+        "unit": "A",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "current",
+        "qualifier": "range"
+      },
+      "provided": [
+        {
+          "parameter": "output_current",
+          "value": {
+            "text": "650 A",
+            "value": 650.0,
+            "value_max": null,
+            "unit": "A",
+            "norm_value": 650.0,
+            "norm_value_max": null,
+            "norm_unit": "A",
+            "kind": "current",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Output current 650 A",
+            "bbox": [
+              60.0,
+              194.25,
+              246.1300048828125,
+              207.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "f. Output current: between 600 A and 700 A.",
+        "bbox": [
+          90.0,
+          293.25,
+          285.68,
+          306.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Output current 650 A",
+          "bbox": [
+            60.0,
+            194.25,
+            246.1300048828125,
+            207.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 650 A within required between 600 A and 700 A",
+      "rationale": "provided 650 A within required between 600 A and 700 A",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_268126f38daf2e75",
+      "req_id": "269901/2.1#7",
+      "parameter": "rated_kw",
+      "verdict": "deviates",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Rated output real power: not less than 450 kW.",
+      "required": {
+        "text": "not less than 450 kW",
+        "value": 450.0,
+        "value_max": null,
+        "unit": "kW",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "real_power",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "rated_kw",
+          "value": {
+            "text": "405 kW",
+            "value": 405.0,
+            "value_max": null,
+            "unit": "kW",
+            "norm_value": 405000.0,
+            "norm_value_max": null,
+            "norm_unit": "W",
+            "kind": "real_power",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Rated output real power 405 kW",
+            "bbox": [
+              60.0,
+              212.25,
+              253.90000915527344,
+              225.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "g. Rated output real power: not less than 450 kW.",
+        "bbox": [
+          90.0,
+          307.25,
+          309.56,
+          320.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Rated output real power 405 kW",
+          "bbox": [
+            60.0,
+            212.25,
+            253.90000915527344,
+            225.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 405 kW < required not less than 450 kW",
+      "rationale": "provided 405 kW < required not less than 450 kW",
+      "flags": [],
+      "reviewer_comment": "Para 2.1 (spec p.1) requires Rated output real power: not less than 450 kW. Submittal p.3 states \"Rated output real power 405 kW\" (provided 405 kW < required not less than 450 kW). Revise to comply, or submit a deviation request for the Engineer's decision."
+    },
+    {
+      "finding_id": "fnd_e33ba0f9c96e9d1b",
+      "req_id": "269901/2.2#1",
+      "parameter": "efficiency",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Efficiency: not less than 96 % at 50 % load.",
+      "required": {
+        "text": "not less than 96 % at 50 % load",
+        "value": 96.0,
+        "value_max": null,
+        "unit": "%",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "ratio",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "efficiency",
+          "value": {
+            "text": "98 %",
+            "value": 98.0,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 98.0,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 50.0,
+              "value_max": null,
+              "unit": "%",
+              "text": "at 50 % load"
+            }
+          ],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Efficiency 98 % at 50 % load",
+            "bbox": [
+              60.0,
+              104.25,
+              470.0310363769531,
+              117.98999786376953
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "a. Efficiency: not less than 96 % at 50 % load.",
+        "bbox": [
+          90.0,
+          363.25,
+          292.89,
+          376.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Efficiency 98 % at 50 % load",
+          "bbox": [
+            60.0,
+            104.25,
+            470.0310363769531,
+            117.98999786376953
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 98 % ≥ required not less than 96 % at 50 % load",
+      "rationale": "provided 98 % ≥ required not less than 96 % at 50 % load",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_86073f0e90362fbd",
+      "req_id": "269901/2.2#2",
+      "parameter": "output_voltage_thd",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.792,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 0.8,
+        "variant": 1.0
+      },
+      "required_text": "Output voltage THD: not more than 3 % with linear load.",
+      "required": {
+        "text": "not more than 3 % with linear load",
+        "value": 3.0,
+        "value_max": null,
+        "unit": "%",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "ratio",
+        "qualifier": "max"
+      },
+      "provided": [
+        {
+          "parameter": "output_voltage_thd",
+          "value": {
+            "text": "2.7 %",
+            "value": 2.7,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 2.7,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Output voltage THD 2.7 %",
+            "bbox": [
+              60.0,
+              122.25,
+              285.57000732421875,
+              135.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "b. Output voltage THD: not more than 3 % with linear load.",
+        "bbox": [
+          90.0,
+          377.25,
+          349.01,
+          390.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Output voltage THD 2.7 %",
+          "bbox": [
+            60.0,
+            122.25,
+            285.57000732421875,
+            135.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 2.7 % ≤ required not more than 3 % with linear load",
+      "rationale": "provided 2.7 % ≤ required not more than 3 % with linear load",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_da46cab0c1c84915",
+      "req_id": "269901/2.2#3",
+      "parameter": "audible_noise",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Audible noise: not more than 75 dBA at 1 m.",
+      "required": {
+        "text": "not more than 75 dBA at 1 m",
+        "value": 75.0,
+        "value_max": null,
+        "unit": "dBA",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "sound_level",
+        "qualifier": "max"
+      },
+      "provided": [
+        {
+          "parameter": "audible_noise",
+          "value": {
+            "text": "67.5 dBA",
+            "value": 67.5,
+            "value_max": null,
+            "unit": "dBA",
+            "norm_value": 67.5,
+            "norm_value_max": null,
+            "norm_unit": "dBA",
+            "kind": "sound_level",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Audible noise 67.5 dBA",
+            "bbox": [
+              60.0,
+              140.25,
+              301.1400146484375,
+              153.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "c. Audible noise: not more than 75 dBA at 1 m.",
+        "bbox": [
+          90.0,
+          391.25,
+          296.78,
+          404.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Audible noise 67.5 dBA",
+          "bbox": [
+            60.0,
+            140.25,
+            301.1400146484375,
+            153.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 67.5 dBA ≤ required not more than 75 dBA at 1 m",
+      "rationale": "provided 67.5 dBA ≤ required not more than 75 dBA at 1 m",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_daf16035f2ba3285",
+      "req_id": "269901/2.2#4",
+      "parameter": "operating_temperature",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Maximum operating ambient temperature: not less than 40 degrees C.",
+      "required": {
+        "text": "not less than 40 degrees C",
+        "value": 40.0,
+        "value_max": null,
+        "unit": "degC",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "temperature",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "operating_temperature",
+          "value": {
+            "text": "44 °C",
+            "value": 44.0,
+            "value_max": null,
+            "unit": "°C",
+            "norm_value": 44.0,
+            "norm_value_max": null,
+            "norm_unit": "degC",
+            "kind": "temperature",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Maximum operating ambient temperature 44 °C",
+            "bbox": [
+              60.0,
+              158.25,
+              285.1199951171875,
+              171.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "d. Maximum operating ambient temperature: not less than 40 degrees C.",
+        "bbox": [
+          90.0,
+          405.25,
+          411.81,
+          418.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Maximum operating ambient temperature 44 °C",
+          "bbox": [
+            60.0,
+            158.25,
+            285.1199951171875,
+            171.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 44 °C ≥ required not less than 40 degrees C",
+      "rationale": "provided 44 °C ≥ required not less than 40 degrees C",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_73404f8a89754e1a",
+      "req_id": "269901/2.2#5",
+      "parameter": "battery_runtime",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Battery runtime: not less than 5 minutes at full load.",
+      "required": {
+        "text": "not less than 5 minutes at full load",
+        "value": 5.0,
+        "value_max": null,
+        "unit": "min",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "time",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "battery_runtime",
+          "value": {
+            "text": "5.5 min",
+            "value": 5.5,
+            "value_max": null,
+            "unit": "min",
+            "norm_value": 330.0,
+            "norm_value_max": null,
+            "norm_unit": "s",
+            "kind": "time",
+            "qualifier": "min"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 100.0,
+              "value_max": null,
+              "unit": "percent",
+              "text": "at full load"
+            }
+          ],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Battery runtime 5.5 min at full load",
+            "bbox": [
+              60.0,
+              176.25,
+              461.0220031738281,
+              189.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "e. Battery runtime: not less than 5 minutes at full load.",
+        "bbox": [
+          90.0,
+          419.25,
+          328.45,
+          432.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Battery runtime 5.5 min at full load",
+          "bbox": [
+            60.0,
+            176.25,
+            461.0220031738281,
+            189.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 5.5 min ≥ required not less than 5 minutes at full load",
+      "rationale": "provided 5.5 min ≥ required not less than 5 minutes at full load",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_5ee8bb0eb71b078c",
+      "req_id": "269901/2.2#6",
+      "parameter": "input_power_factor",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Input power factor: not less than 0.99 at full load.",
+      "required": {
+        "text": "not less than 0.99 at full load",
+        "value": 0.99,
+        "value_max": null,
+        "unit": null,
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "ratio",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "input_power_factor",
+          "value": {
+            "text": "0.995",
+            "value": 0.995,
+            "value_max": null,
+            "unit": "",
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "other",
+            "qualifier": "exact"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 100.0,
+              "value_max": null,
+              "unit": "percent",
+              "text": "at full load"
+            }
+          ],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Input power factor 0.995 at full load",
+            "bbox": [
+              60.0,
+              194.25,
+              461.0220031738281,
+              207.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "f. Input power factor: not less than 0.99 at full load.",
+        "bbox": [
+          90.0,
+          433.25,
+          314.02,
+          446.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Input power factor 0.995 at full load",
+          "bbox": [
+            60.0,
+            194.25,
+            461.0220031738281,
+            207.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 0.995 ≥ required not less than 0.99 at full load",
+      "rationale": "provided 0.995 ≥ required not less than 0.99 at full load",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_c3ff32e916ad53ed",
+      "req_id": "269901/2.2#7",
+      "parameter": "battery_energy",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Battery stored energy: not less than 40 kWh.",
+      "required": {
+        "text": "not less than 40 kWh",
+        "value": 40.0,
+        "value_max": null,
+        "unit": "kWh",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "energy",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "battery_energy",
+          "value": {
+            "text": "Battery stored energy 44 kWh",
+            "value": 44.0,
+            "value_max": null,
+            "unit": "kWh",
+            "norm_value": 44000.0,
+            "norm_value_max": null,
+            "norm_unit": "Wh",
+            "kind": "energy",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Battery stored energy 44 kWh",
+            "bbox": [
+              60.0,
+              212.25,
+              293.8999938964844,
+              225.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.2",
+        "quote": "g. Battery stored energy: not less than 40 kWh.",
+        "bbox": [
+          90.0,
+          447.25,
+          298.44,
+          460.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Battery stored energy 44 kWh",
+          "bbox": [
+            60.0,
+            212.25,
+            293.8999938964844,
+            225.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided Battery stored energy 44 kWh ≥ required not less than 40 kWh",
+      "rationale": "provided Battery stored energy 44 kWh ≥ required not less than 40 kWh",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_33fe84dbc9e2ad47",
+      "req_id": "269901/2.3#1",
+      "parameter": "listings",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Listings: UL 1778 and CSA C22.2 No. 107.3.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "listings",
+          "value": {
+            "text": "UL 1778, CSA C22.2 No. 107.3",
+            "value": 1778.0,
+            "value_max": null,
+            "unit": "",
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "other",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "Listings UL 1778, CSA C22.2 No. 107.3",
+            "bbox": [
+              60.0,
+              104.25,
+              499.5199890136719,
+              117.98999786376953
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "a. Listings: UL 1778 and CSA C22.2 No. 107.3.",
+        "bbox": [
+          90.0,
+          489.25,
+          299.56,
+          502.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Listings UL 1778, CSA C22.2 No. 107.3",
+          "bbox": [
+            60.0,
+            104.25,
+            499.5199890136719,
+            117.98999786376953
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided states every required value: UL 1778, CSA C22.2 No. 107.3",
+      "rationale": "provided states every required value: UL 1778, CSA C22.2 No. 107.3",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_c34c31be2df84790",
+      "req_id": "269901/2.3#2",
+      "parameter": "maintenance_bypass",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Provide an internal maintenance bypass switch.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "maintenance_bypass",
+          "value": {
+            "text": "Included",
+            "value": null,
+            "value_max": null,
+            "unit": "",
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "other",
+            "qualifier": "unspecified"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "Internal maintenance bypass switch Included",
+            "bbox": [
+              60.0,
+              122.25,
+              397.79998779296875,
+              135.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "b. Provide an internal maintenance bypass switch.",
+        "bbox": [
+          90.0,
+          503.25,
+          312.32,
+          516.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Internal maintenance bypass switch Included",
+          "bbox": [
+            60.0,
+            122.25,
+            397.79998779296875,
+            135.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "verified affirmative evidence: 'Included'",
+      "rationale": "verified affirmative evidence: 'Included'",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_fbfaecd33662d8b0",
+      "req_id": "269901/2.3#3",
+      "parameter": "epo_input",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Emergency power off (EPO) input must be provided.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "epo_input",
+          "value": {
+            "text": "Yes",
+            "value": null,
+            "value_max": null,
+            "unit": "",
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "other",
+            "qualifier": "unspecified"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "Emergency power off (EPO) input Yes",
+            "bbox": [
+              60.0,
+              140.25,
+              377.2300109863281,
+              153.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "c. Emergency power off (EPO) input must be provided.",
+        "bbox": [
+          90.0,
+          517.25,
+          332.32,
+          530.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Emergency power off (EPO) input Yes",
+          "bbox": [
+            60.0,
+            140.25,
+            377.2300109863281,
+            153.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "verified affirmative evidence: 'Yes'",
+      "rationale": "verified affirmative evidence: 'Yes'",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_8454f019826b6e61",
+      "req_id": "269901/2.3#4",
+      "parameter": "power_module_count",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Number of power modules: not less than 2.",
+      "required": {
+        "text": "not less than 2",
+        "value": 2.0,
+        "value_max": null,
+        "unit": null,
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "count",
+        "qualifier": "min"
+      },
+      "provided": [
+        {
+          "parameter": "power_module_count",
+          "value": {
+            "text": "Number of power modules 3",
+            "value": 3.0,
+            "value_max": null,
+            "unit": "",
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "other",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Number of power modules 3",
+            "bbox": [
+              60.0,
+              230.25,
+              265.55999755859375,
+              243.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "d. Number of power modules: not less than 2.",
+        "bbox": [
+          90.0,
+          531.25,
+          291.76,
+          544.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Number of power modules 3",
+          "bbox": [
+            60.0,
+            230.25,
+            265.55999755859375,
+            243.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided Number of power modules 3 ≥ required not less than 2",
+      "rationale": "provided Number of power modules 3 ≥ required not less than 2",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_cdbdd8c65b1f94cc",
+      "req_id": "269901/2.3#5",
+      "parameter": "display_alarm_messages",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "confidence_factors": {
+        "agreement": 1.0,
+        "quote": 1.0
+      },
+      "required_text": "The display must show alarms and events in plain language.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.3",
+        "quote": "e. The display must show alarms and events in plain language.",
+        "bbox": [
+          90.0,
+          545.25,
+          368.46,
+          558.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "The display will show alarms and events in plain language.",
+          "bbox": [
+            60.0,
+            257.25,
+            319.5499572753906,
+            270.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": null,
+      "rationale": "Model vote (checklist=complies, adversarial=complies, plain=complies); majority complies.",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_ea8a29b7430dd5e8",
+      "req_id": "269901/2.4#1",
+      "parameter": "weight",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Overall weight: not more than 3000 kg.",
+      "required": {
+        "text": "not more than 3000 kg",
+        "value": 3000.0,
+        "value_max": null,
+        "unit": "kg",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "mass",
+        "qualifier": "max"
+      },
+      "provided": [
+        {
+          "parameter": "weight",
+          "value": {
+            "text": "Overall weight 2700 kg",
+            "value": 2700.0,
+            "value_max": null,
+            "unit": "kg",
+            "norm_value": 2700.0,
+            "norm_value_max": null,
+            "norm_unit": "kg",
+            "kind": "mass",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Overall weight 2700 kg",
+            "bbox": [
+              60.0,
+              248.25,
+              295.5799865722656,
+              261.989990234375
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.4",
+        "quote": "a. Overall weight: not more than 3000 kg.",
+        "bbox": [
+          90.0,
+          587.25,
+          272.87,
+          600.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Overall weight 2700 kg",
+          "bbox": [
+            60.0,
+            248.25,
+            295.5799865722656,
+            261.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided Overall weight 2700 kg ≤ required not more than 3000 kg",
+      "rationale": "provided Overall weight 2700 kg ≤ required not more than 3000 kg",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_6bbaad936ae4b33d",
+      "req_id": "269901/2.4#2",
+      "parameter": "cabinet_height",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Cabinet height: not more than 2000 mm.",
+      "required": {
+        "text": "not more than 2000 mm",
+        "value": 2000.0,
+        "value_max": null,
+        "unit": "mm",
+        "norm_value": null,
+        "norm_value_max": null,
+        "norm_unit": null,
+        "kind": "length",
+        "qualifier": "max"
+      },
+      "provided": [
+        {
+          "parameter": "cabinet_height",
+          "value": {
+            "text": "Cabinet height 1800 mm",
+            "value": 1800.0,
+            "value_max": null,
+            "unit": "mm",
+            "norm_value": 1.8,
+            "norm_value_max": null,
+            "norm_unit": "m",
+            "kind": "length",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-200",
+          "source": {
+            "doc_id": "doc_b4f879d0c7fa6691",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Cabinet height 1800 mm",
+            "bbox": [
+              60.0,
+              266.25,
+              301.67999267578125,
+              279.989990234375
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.4",
+        "quote": "b. Cabinet height: not more than 2000 mm.",
+        "bbox": [
+          90.0,
+          601.25,
+          280.1,
+          614.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_b4f879d0c7fa6691",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Cabinet height 1800 mm",
+          "bbox": [
+            60.0,
+            266.25,
+            301.67999267578125,
+            279.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided Cabinet height 1800 mm ≤ required not more than 2000 mm",
+      "rationale": "provided Cabinet height 1800 mm ≤ required not more than 2000 mm",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_d10edd7057307d05",
+      "req_id": "269901/3.1#1",
+      "parameter": "site_acceptance_test",
+      "verdict": "not_applicable",
+      "severity": "minor",
+      "decided_by": "none",
+      "confidence": 1.0,
+      "confidence_factors": {},
+      "required_text": "Perform a full-load acceptance test on site after installation.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "3.1",
+        "quote": "a. Perform a full-load acceptance test on site after installation.",
+        "bbox": [
+          90.0,
+          671.25,
+          363.46,
+          684.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [],
+      "rule": null,
+      "rationale": "Not checkable from product data (e.g. field test, site work or drawings).",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_9aad9c19a49caab8",
+      "req_id": "269901/3.1#2",
+      "parameter": "operator_training",
+      "verdict": "not_applicable",
+      "severity": "minor",
+      "decided_by": "none",
+      "confidence": 1.0,
+      "confidence_factors": {},
+      "required_text": "Provide two days of on-site operator training.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "3.1",
+        "quote": "b. Provide two days of on-site operator training.",
+        "bbox": [
+          90.0,
+          685.25,
+          299.54,
+          698.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_refs": [],
+      "rule": null,
+      "rationale": "Not checkable from product data (e.g. field test, site work or drawings).",
+      "flags": [],
+      "reviewer_comment": null
+    }
+  ],
+  "reviewer_comments": [
+    {
+      "comment_id": "cmt_542394953db57290",
+      "req_id": "269901/2.1#7",
+      "severity": "critical",
+      "text": "Para 2.1 (spec p.1) requires Rated output real power: not less than 450 kW. Submittal p.3 states \"Rated output real power 405 kW\" (provided 405 kW < required not less than 450 kW). Revise to comply, or submit a deviation request for the Engineer's decision.",
+      "spec_ref": {
+        "doc_id": "doc_74f9734bc1f2dbd8",
+        "file_name": "mini_spec.pdf",
+        "page": 1,
+        "paragraph_id": "2.1",
+        "quote": "g. Rated output real power: not less than 450 kW.",
+        "bbox": [
+          90.0,
+          307.25,
+          309.56,
+          320.99
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": null
+      },
+      "evidence_ref": {
+        "doc_id": "doc_b4f879d0c7fa6691",
+        "file_name": "submittal.pdf",
+        "page": 3,
+        "paragraph_id": null,
+        "quote": "Rated output real power 405 kW",
+        "bbox": [
+          60.0,
+          212.25,
+          253.90000915527344,
+          225.99000549316406
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": "R0"
+      }
+    }
+  ],
+  "schedule_impact": {
+    "expected_resubmittal_cycles": 1,
+    "projected_approval_date": "2027-01-12",
+    "projected_delivery_date": "2027-10-01",
+    "float_days": 60,
+    "misses_order_by": false,
+    "at_risk": false,
+    "assumptions": [
+      "Stamp C (Revise and resubmit) -> 1 expected resubmittal cycle(s).",
+      "Review cycle 14 days; resubmittal prep 7 days; shipping 10 days (project context or defaults).",
+      "Submitted 2026-12-08 (project context).",
+      "Approval = submittal + 14 + 1 x (7 + 14) days = 2027-01-12; release for fabrication at approval.",
+      "Quoted lead time 36 weeks (252 days) after approval plus 10 days shipping -> delivery 2027-10-01.",
+      "Need on site 2027-11-30 -> float 60 days.",
+      "Order-by 2027-04-30: approval meets it."
+    ]
+  },
+  "security_flags": [],
+  "disclaimers": [
+    "SYNTHETIC document: a generated sample, not a real product or vendor.",
+    "Findings apply only to the cited document revision: submittal.pdf (revision R0). They say nothing about other revisions, options or products.",
+    "This is a recommendation. A qualified person must review and apply the stamp."
+  ],
+  "run": {
+    "run_id": "run_20261208T132836Z_cfaf93",
+    "started_at": "2026-12-08T13:28:36.600157Z",
+    "duration_ms": 601,
+    "mode": "replay",
+    "models": [
+      "qwen3:8b"
+    ],
+    "llm_calls": 7,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "replay_hits": 7,
+    "cost_usd": 0.0,
+    "prompt_versions": {
+      "check_extract": "1+p1",
+      "doc_identity": "1+p1",
+      "judge_adversarial": "1+p1",
+      "judge_checklist": "1+p1",
+      "judge_plain": "1+p1"
+    },
+    "warnings": []
+  }
+}

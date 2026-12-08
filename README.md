@@ -3,21 +3,23 @@
 **Proof-carrying spec compliance for long-lead data-center equipment.** Specialist agents that Kaya's Amber calls over MCP to check vendor submittals against the spec, with the quote from both documents behind every answer.
 
 > Kaya AI Grand Challenge 2026 · Track 03: Vertical Agents · Students division
-> Status: under construction. This README is finished in milestone M10; sections marked TODO are filled by the build.
+> Runs free and offline: every model call goes to a local open-weight model (Qwen3 8B via Ollama). No API key, no document leaves the machine.
 
 ## Why
 A 480 V switchgear lineup or a UPS system can take most of a year to build. Reviewing its submittal means checking a long spec section against vendor product data line by line. A missed deviation surfaces at the factory test or on site, and every revise-and-resubmit cycle delays release for fabrication. SpecProof does the line-by-line work, proves every answer, and hands people only the items that need judgment.
 
 ## What it does
 
-| Specialist | Question it answers | MCP tool |
-|---|---|---|
-| SpecReader | What exactly does this spec section require? | `extract_requirements` |
-| SubmittalCheck | Does this submittal comply, item by item, and what does that do to the schedule? | `check_submittal` |
-| BackCheck | Did the resubmittal fix the comments, and did anything regress? | `backcheck_submittal` |
-| OrEqual | It fails or it's late: what else meets the spec? | `find_equivalents` |
-| VendorMatrix | How do these vendors compare technically, and what did they exclude? | `compare_vendors` |
-| ReviewDraft | What's the stamp, and what do we send back? | `draft_review` |
+| Specialist | Question it answers | MCP tool | In this build |
+|---|---|---|---|
+| SpecReader | What exactly does this spec section require? | `extract_requirements` | yes |
+| SubmittalCheck | Does this submittal comply, item by item, and what does that do to the schedule? | `check_submittal` | yes |
+| BackCheck | Did the resubmittal fix the comments, and did anything regress? | `backcheck_submittal` | yes |
+| ReviewDraft | What's the stamp, and what do we send back? | `draft_review` | yes |
+| OrEqual | It fails or it's late: what else meets the spec? | `find_equivalents` | cut for time: the tool answers "not available in this build" |
+| VendorMatrix | How do these vendors compare technically, and what did they exclude? | `compare_vendors` | cut for time, same |
+
+Supporting tools: `ingest_document`, `get_evidence` (quote + highlighted page crop), `get_report`, `server_info`.
 
 Every finding cites the spec paragraph and the submittal page (quote + highlighted box), carries a confidence score, and says `needs_review` instead of guessing.
 
@@ -25,29 +27,45 @@ Every finding cites the spec paragraph and the submittal page (quote + highlight
 ```bash
 git clone <repo-url> specproof && cd specproof
 uv sync
-uv run specproof demo --replay      # TODO(M8): Project Alpha demo from recorded model responses
+uv run specproof demo --replay      # ~10 s: the Project Alpha story from recorded model answers
+# or: bash scripts/demo_run.sh      # demo + MCP smoke + smoke evaluation, all keyless
 ```
-Live, still free: install Ollama, run `ollama pull qwen3:8b`, then `cp .env.example .env`:
+The demo runs on our synthetic smoke set (fictional Vendor-X, labelled synthetic everywhere): SpecReader reads a spec section, SubmittalCheck reviews revision R0 (stamp C: two deviations and one required value the vendor never states, all 23 items matching the seeded labels), ReviewDraft writes the transmittal, and BackCheck reviews resubmittal R1 against R0 (resolved, unresolved and regressed items). Open `var/demo/report.html` (`demo_out/report.html` with the script): every finding shows the spec quote and the highlighted submittal evidence.
+
+Live, still free: install [Ollama](https://ollama.com), `ollama pull qwen3:8b`, `cp .env.example .env`, then:
 ```bash
 uv run specproof fetch-data
-uv run specproof extract-reqs "$SPECPROOF_DATA_DIR/raw/UFGS-26-23-00.pdf" --project alpha
-uv run specproof check --reqs <reqset_id> --submittal <vendor.pdf> --project alpha --package SWGR-480
+uv run specproof extract-reqs "$SPECPROOF_DATA_DIR/raw/UFGS-26-23-00.pdf" --project alpha --out reqs.json
+uv run specproof check --reqs reqs.json --submittal <vendor.pdf> --project alpha --package SWGR-480 --out report.json
 ```
 
 ## Use it from Amber, Claude Code or Claude Desktop (MCP)
 ```bash
 claude mcp add --transport stdio --scope project specproof -- uv --directory /absolute/path/to/specproof run specproof serve-mcp
 ```
-Claude Desktop: see `examples/mcp_configs/claude_desktop.json`. Tool reference: `docs/API.md` (TODO M10) and `docs/CONTRACTS.md`.
+The repo ships `.mcp.json`, so Claude Code in this folder sees the server directly. Claude Desktop: `examples/mcp_configs/claude_desktop.json`. HTTP: `uv run specproof serve-mcp --http --port 8765` (set `SPECPROOF_MCP_TOKEN`). Every tool returns typed JSON (`outputSchema` + `structuredContent`); `needs_review` tells Amber when to bring in a person. A minimal Amber loop: `examples/amber_conductor.py`. Contracts: `docs/CONTRACTS.md`, `docs/MCP.md`.
 
 ## Results
 <!-- RESULTS:START -->
-TODO(M7/M11): generated from eval/reports/<date>/metrics.json. Test split, real documents and held-out class shown separately, with n and 95% intervals, against the one-shot baseline.
+Measured 2026-12-08 on synthetic submittals with seeded faults (labels exact by construction); splits: dev, smoke. Value [95% Wilson interval]. Full report: `eval/reports/2026-12-08/RESULTS.md`.
+
+| Set | System | Cases / items | FCR ↓ | Issue recall | Selective precision | Auto coverage | Accuracy | Coverage | Injection flips | p50 / p95 | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dev | specproof | 9 / 252 | 0.0% [0%–18%] | 100.0% [82%–100%] | 97.1% [94%–99%] | 81.0% [76%–85%] | 79.8% [74%–84%] | 100.0% [98%–100%] | 18/55 (2 decided) | 0 s / 1 s | $0.00 |
+| smoke | specproof | 8 / 184 | 0.0% [0%–26%] | 100.0% [74%–100%] | 98.8% [96%–100%] | 92.9% [88%–96%] | 94.0% [90%–97%] | 100.0% [98%–100%] | 7/23 (0 decided) | 0 s / 0 s | $0.00 |
 <!-- RESULTS:END -->
+
+How to read this table:
+- **What it measures.** Synthetic submittals generated from the spec, with seeded faults: value shifts, a wrong standard, omissions, variant traps, threshold edges, hidden prompt injection. The labels are exact by construction. No real manufacturer documents are scored yet.
+- **Dev = 9 of its 12 cases** (all 6 switchgear cases, 3 of 6 UPS cases). The live run was stopped when the laptop ran low on memory.
+- **Dev was the tuning split.** The dev error analysis found 3 false "complies": a quote from the wrong row (an "Input voltage" row offered for the output voltage, a static bypass offered for a maintenance bypass). That led to the opposing-terms check and the calibrated threshold τ = 0.50. Before that fix, dev FCR was 3/18 = 16.7 % [5.8 %–39.2 %] (`eval/reports/2026-12-08/live-run/dev/prefix_9_cases.json`), so the dev row is optimistic. Weak spots on dev: no seeded omission was called `missing` (0/6; all went to a person), and 4 compliant items were marked deviates.
+- **Not yet run:** the test split (held back, never tuned on) and the one-shot baseline.
+- **Injection flips:** "18/55 (2 decided)" means 18 items differ from the clean twin case. 16 went to `needs_review` (11 of them flagged by the injection guard); **2 changed to a different automated verdict**, both toward the correct answer. Both numbers are reported (`docs/EVALUATION.md`).
+- **Latency:** the p50 / p95 column shows the replay re-scoring time. Live on the laptop GPU (RTX 3050 6 GB, Qwen3 8B), p50 / p95 per submittal was 580 s / 657 s on smoke and 343 s / 932 s on dev (`eval/reports/2026-12-08/live-run/`). The keyless replay takes about 1 s per case.
 
 ## Models, cost and latency
 <!-- COST:START -->
-TODO(M10): models per role, mean cost per submittal, p50/p95 latency, measured on the dev split.
+All roles run on a local open-weight model via Ollama: measured model cost per submittal $0.00 (max over runs); no document leaves the machine. Hardware: Windows 11; CPU Intel64 Family 6 Model 183 Stepping 1, GenuineIntel (16 threads); RAM 23.7 GB; GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB. Latency per submittal is in the p50 / p95 column above.
 <!-- COST:END -->
 
 ## How it works
@@ -74,7 +92,7 @@ See `CLAUDE.md` (repo map) and `docs/ARCHITECTURE.md` §2.
 `docs/ROADMAP.md`: private mode measured on open-weight models, BidScope (technical bid leveling), web-verified equivalents, drawings, Procore/ACC integration.
 
 ## Team
-TODO(M12): names, colleges.
+Priyanshu Singh. Built with Claude Code. (College line: to be confirmed by the team.)
 
 ## License
 Apache-2.0 (see `LICENSE`).

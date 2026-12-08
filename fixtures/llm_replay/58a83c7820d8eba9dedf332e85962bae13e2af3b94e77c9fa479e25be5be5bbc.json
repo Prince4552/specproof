@@ -1,0 +1,13 @@
+{
+ "key": "58a83c7820d8eba9dedf332e85962bae13e2af3b94e77c9fa479e25be5be5bbc",
+ "prompt": "doc_identity",
+ "prompt_version": "1+p1",
+ "provider": "ollama",
+ "model": "qwen3:8b",
+ "output_json": "{\"identity\":{\"manufacturer\":\"Vendor-X (SYNTHETIC)\",\"product_family\":\"STATIC UPS\",\"vendor\":\"Vendor-X (SYNTHETIC)\",\"revision\":\"R0\",\"equipment_class\":\"MINI STATIC UPS\",\"page\":1,\"quote\":\"Vendor-X (SYNTHETIC) | Submittal for Section 26 99 01 | R0\"},\"variant\":{\"variant_labels_seen\":[\"Model code\",\"Item\",\"Qty\",\"Description\"],\"proposed_variant\":\"SYN-SU-200\",\"page\":2,\"quote\":\"Main unit: static ups (synthetic product)\",\"reason\":\"Main unit: static ups (synthetic product)\"}}",
+ "error": null,
+ "input_tokens": 716,
+ "output_tokens": 185,
+ "latency_ms": 14983,
+ "created_at": "2026-12-08T10:46:37.169755Z"
+}

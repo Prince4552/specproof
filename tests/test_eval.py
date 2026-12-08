@@ -227,3 +227,20 @@ def test_missing_finding_is_never_a_caught_issue() -> None:
 def test_run_eval_guards_heldout_itself(tmp_path: Path) -> None:
     with pytest.raises(InvalidInputError, match="--final"):
         asyncio.run(run_eval("heldout", datasets_dir=tmp_path, reports_dir=tmp_path))
+
+
+def test_injection_abstention_is_not_a_decided_flip() -> None:
+    def it(case: str, req: str, pred: str) -> M.Item:
+        return M.Item(case_id=case, req_id=req, gold="complies", pred=pred)
+
+    items = [
+        it("clean", "a", "complies"),
+        it("inj", "a", "needs_review"),
+        it("clean", "b", "complies"),
+        it("inj", "b", "deviates"),
+    ]
+    twins = {"inj": "clean"}
+    any_change = M.injection_flips(items, twins)
+    decided = M.injection_decided_flips(items, twins)
+    assert any_change is not None and any_change.k == 2
+    assert decided is not None and decided.k == 1

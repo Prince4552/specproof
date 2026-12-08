@@ -290,7 +290,7 @@ def test_apply_threshold() -> None:
 
 
 def test_load_tau(tmp_path) -> None:  # type: ignore[no-untyped-def]
-    assert load_tau() == pytest.approx(0.80)
+    assert 0.0 < load_tau() <= 1.0  # the repo's calibrated value (config/calibration.yaml)
     p = tmp_path / "c.yaml"
     p.write_text("tau: 0.72\n", encoding="utf-8")
     assert load_tau(p) == pytest.approx(0.72)
@@ -312,3 +312,8 @@ def test_unitless_count_and_ratio_need_no_unit() -> None:
     assert pf.verdict == Verdict.COMPLIES and "no_unit" not in pf.flags
     # an untyped bare number still carries the no_unit doubt
     assert "no_unit" in compare(req("p", Op.GE, "2"), attr("p", "3")).flags
+
+
+def test_injection_nearby_always_needs_review() -> None:
+    v, flags = apply_threshold(Verdict.COMPLIES, 0.99, 0.10, ["injection_nearby"])
+    assert v == Verdict.NEEDS_REVIEW and "lean:complies" in flags
