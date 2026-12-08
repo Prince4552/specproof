@@ -83,6 +83,13 @@ def test_bm25_ranks_pages_and_batches(ctx: DocContext) -> None:
 # -- identity and variant ---------------------------------------------------------------------
 
 
+def test_identity_output_shape_is_structured_output_safe() -> None:
+    from specproof.check.identity import IdentityAndVariant
+    from specproof.contracts.schema_tools import structured_output_issues
+
+    assert structured_output_issues(IdentityAndVariant) == ([], [])
+
+
 def test_variant_precedence(ctx: DocContext) -> None:
     draft = identity_answer().variant
     assert resolve_variant(ctx, draft, "SYN-400").method == "input"
