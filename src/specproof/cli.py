@@ -34,6 +34,10 @@ def export_schemas(out_dir: str = "schemas") -> None:
 replay_app = typer.Typer(help="Record/replay cache tools.", no_args_is_help=True)
 app.add_typer(replay_app, name="replay")
 
+from specproof.eval.cli import eval_app  # noqa: E402
+
+app.add_typer(eval_app, name="eval")
+
 
 @app.command("llm-smoke")
 def llm_smoke() -> None:

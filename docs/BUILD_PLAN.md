@@ -194,7 +194,7 @@ Lane: C · Branch: `m7-eval` · Depends on: M5, M6 · Time box: 3 h · Tag: `v0.
 
 Goal: numbers a judge can trust, against a baseline, with error analysis.
 
-- [ ] M7-T1 `specproof eval run --set smoke|dev|test|real|heldout [--system specproof|baseline|ablate:<name>] [--replay]` → per-case predictions, metrics JSON, Markdown.
+- [x] M7-T1 `specproof eval run --set smoke|dev|test|real|heldout [--system specproof|baseline|ablate:<name>] [--replay]` → per-case predictions, metrics JSON, Markdown.
 - [ ] M7-T2 Metrics from `docs/EVALUATION.md` §4, with Wilson 95% intervals; SpecReader precision/recall against gold (quote-overlap matching).
 - [ ] M7-T3 Baseline: one call per case with the whole PART 2 text, the whole submittal text and the gold requirement list → `BaselineBatch` (same model as `judge`), scored identically.
 - [ ] M7-T4 Ablations: `no_quote_verification`, `llm_decides_numbers`, `no_abstention`.
