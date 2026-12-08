@@ -91,10 +91,15 @@ def run_results_md(summary: object) -> str:
     return "\n".join(lines)
 
 
+_SPLITS = {"smoke", "dev", "test", "real", "heldout"}
+
+
 def load_summaries(date_dir: Path) -> list[dict[str, object]]:
     """Every metrics.json under eval/reports/<date>/<set>/<system>/."""
     out = []
     for p in sorted(date_dir.glob("*/*/metrics.json")):
+        if p.parent.parent.name not in _SPLITS:  # e.g. live-run/ records, linked separately
+            continue
         out.append(json.loads(p.read_text(encoding="utf-8")))
     return out
 
