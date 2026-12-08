@@ -1,7 +1,17 @@
 # Project Alpha choices for bracketed options in the guide specs (e.g. "[480Y/277] [208Y/120] volts").
-# Claude Code drafts the choices in M6-T2 with status: draft. A person reviews them, then sets
-# status: approved and approved_by. SpecReader ignores this file until it is approved.
-status: draft
+#
+# status: draft-autopilot means the build agent drafted these choices (AUTOPILOT, M6-T2) and no
+# person has approved them yet. SpecReader applies them, but every RequirementSet built from them
+# carries the RunMeta warning "overrides not human-approved". A person reviews them, then sets
+# status: approved and approved_by.
+#
+# Matching (specproof.spec_reader.overrides): each choice consumes the first not-yet-used bracket
+# group in that paragraph whose text equals `original_text` (whitespace-insensitive). An
+# `original_text` ending in "..." matches by prefix. `chosen_text` replaces the whole group;
+# "<keep>" keeps the text inside a one-option group (an optional sentence or paragraph is kept),
+# "<omit>" removes the group. Fill-in values ("_____") are project choices for this FICTIONAL
+# project, not values from any document.
+status: draft-autopilot
 approved_by: null
 approved_on: null
 context: "Fictional hyperscale data hall, 480Y/277 V distribution, indoor electrical rooms, continuous critical load."
@@ -9,12 +19,79 @@ context: "Fictional hyperscale data hall, 480Y/277 V distribution, indoor electr
 sections:
   "26 23 00":
     source_id: UFGS-26-23-00
-    choices: []
-    # - paragraph_id: "2.x.x"
-    #   original_text: "[option A] [option B]"
-    #   chosen_text: "option A"
-    #   rationale: "One line: why this fits a 480 V data hall."
+    choices:
+      - {paragraph_id: "2.2.1", original_text: "[480Y/277][208Y/120][_____]", chosen_text: "480Y/277", rationale: "Data hall distribution is 480Y/277 V."}
+      - {paragraph_id: "2.2.1", original_text: "[3][4]", chosen_text: "4", rationale: "Grounded wye with neutral: 4-wire."}
+      - {paragraph_id: "2.2.1", original_text: "[three-phase, [3][4]-wire][as indicated]", chosen_text: "three-phase, 4-wire", rationale: "State the system explicitly instead of deferring to drawings."}
+      - {paragraph_id: "2.2.1", original_text: "[_____ amperes][as indicated]", chosen_text: "4000 amperes", rationale: "Typical main bus for a 2.5-3 MVA transformer-fed data hall lineup."}
+      - {paragraph_id: "2.2.1", original_text: "[_____ rms symmetrical amperes][as indicated]", chosen_text: "65,000 rms symmetrical amperes", rationale: "65 kA class rating for transformer-fed 480 V data hall lineups."}
+      - {paragraph_id: "2.2.1", original_text: "[_____]", chosen_text: "65,000", rationale: "Available fault current matches the 65 kA short-circuit rating."}
+      - {paragraph_id: "2.2.1", original_text: "[ as shown on the drawings]", chosen_text: "<omit>", rationale: "Value stated in the spec, not deferred to drawings."}
+      - {paragraph_id: "2.2.1", original_text: "[_____]", chosen_text: "65,000", rationale: "Bus withstand equal to the assembly short-circuit rating."}
+      - {paragraph_id: "2.2.1", original_text: "[ for its intended use][ as service entrance equipment]", chosen_text: "for its intended use", rationale: "Lineups are fed from substation transformers, not service entrance."}
+      - {paragraph_id: "2.2.2", original_text: "[rear][front and rear]", chosen_text: "front and rear", rationale: "Front and rear aligned lineups ease maintenance in long electrical rooms."}
+      - {paragraph_id: "2.2.2", original_text: "[ as indicated]", chosen_text: "<omit>", rationale: "No drawing deferral."}
+      - {paragraph_id: "2.2.2", original_text: "[ with full front to rear vertical insulating barriers between adjacent sections]", chosen_text: "<keep>", rationale: "Section barriers limit fault propagation for critical loads."}
+      - {paragraph_id: "2.2.2", original_text: "[ f. Moisture resistant coating...", chosen_text: "g.  Switchgear:  Arc-resistant Type 2B, tested in accordance with IEEE C37.20.7.", rationale: "Arc-resistant Type 2B protects operators at the front, back and sides."}
+      - {paragraph_id: "2.2.2.1", original_text: "[ outdoor]", chosen_text: "<omit>", rationale: "Indoor electrical rooms."}
+      - {paragraph_id: "2.2.2.1", original_text: "[3R][1][_____][as indicated][fabricated entirely of 12 gauge ASTM A240/A240M type 304 or 304L stainless steel]", chosen_text: "1", rationale: "Indoor, conditioned rooms: NEMA Type 1."}
+      - {paragraph_id: "2.2.2.1", original_text: "[ hinged]", chosen_text: "<keep>", rationale: "Hinged rear covers for cable access."}
+      - {paragraph_id: "2.2.2.1", original_text: "[, and sloping roof downward toward rear]", chosen_text: "<omit>", rationale: "Indoor equipment does not need a sloping roof."}
+      - {paragraph_id: "2.2.2.3", original_text: "[copper with silver-plated contact surfaces][ or ][aluminum with tin-plated contact surfaces]", chosen_text: "copper with silver-plated contact surfaces", rationale: "Copper bus is the norm for mission-critical lineups."}
+      - {paragraph_id: "2.2.2.3", original_text: "[uninsulated][insulated with an epoxy finish coating powder or insulating sleeve providing a minimum breakdown voltage of 16,000 volts per ASTM D149]", chosen_text: "uninsulated", rationale: "Arc-resistant enclosure selected; standard uninsulated phase bus."}
+      - {paragraph_id: "2.2.2.3", original_text: "[100][_____]", chosen_text: "100", rationale: "Full neutral for nonlinear IT loads."}
+      - {paragraph_id: "2.2.2.3", original_text: "[ as indicated]", chosen_text: "<omit>", rationale: "No drawing deferral."}
+      - {paragraph_id: "2.2.2.8", original_text: "[ Equipment must be Seismic Qualified...", chosen_text: "<keep>", rationale: "Seismic qualification is checkable from certificates."}
+      - {paragraph_id: "2.2.3", original_text: "[ main and]", chosen_text: "<keep>", rationale: "Main and feeder breakers both drawout power breakers."}
+      - {paragraph_id: "2.2.3", original_text: "[120 Vac][ electrically][ manually]", chosen_text: "electrically", rationale: "Electrically operated breakers for remote operation."}
+      - {paragraph_id: "2.2.3", original_text: "[unfused][fused]", chosen_text: "unfused", rationale: "Breakers rated for the available fault current without fuses."}
+      - {paragraph_id: "2.2.3", original_text: "[ of [_____] rms amperes symmetrical][ as indicated]", chosen_text: " of 65,000 rms amperes symmetrical", rationale: "Breaker rating matches the 65 kA lineup rating."}
+      - {paragraph_id: "2.2.3", original_text: "[_____]", chosen_text: "480", rationale: "System voltage."}
+      - {paragraph_id: "2.2.3", original_text: "[Modbus RTU][Modbus TCP][RS485][_____]", chosen_text: "Modbus TCP", rationale: "Ethernet integration with the facility power monitoring system."}
+      - {paragraph_id: "2.2.4", original_text: "[ Equip drawout breakers...", chosen_text: "<keep>", rationale: "Drawout breakers are required for maintainability."}
+      - {paragraph_id: "2.2.6", original_text: "[ Provide a remote racking mechanism...", chosen_text: "<keep>", rationale: "Remote racking keeps operators outside the arc-flash boundary."}
+      - {paragraph_id: "2.2.7", original_text: "[ main and][ distribution]", chosen_text: "main and distribution", rationale: "All power breakers carry electronic trip units."}
+      - {paragraph_id: "2.2.10", original_text: "[ Provide 120-volt heaters...", chosen_text: "<omit>", rationale: "Conditioned indoor electrical rooms."}
+      - {paragraph_id: "2.2.12", original_text: "[120 VAC][24 VDC][125VDC]", chosen_text: "125VDC", rationale: "Station battery control power for critical switchgear."}
+      - {paragraph_id: "2.4", original_text: "[black][_____]", chosen_text: "black", rationale: "Standard nameplate lettering."}
+      - {paragraph_id: "2.5.2", original_text: "[IEEE C37.20.1 and UL 1558][IEEE C37.20.1, IEEE C37.20.7, and UL 1558]", chosen_text: "IEEE C37.20.1, IEEE C37.20.7, and UL 1558", rationale: "Arc-resistant construction selected in 2.2.2, so design tests include IEEE C37.20.7."}
+      - {paragraph_id: "2.9", original_text: "[ Provide a mimic bus...", chosen_text: "<keep>", rationale: "Mimic bus helps operators in large lineups."}
 
   "26 33 53":
     source_id: UFGS-26-33-53
-    choices: []
+    choices:
+      - {paragraph_id: "2.1", original_text: "[ Provide continuous duty, three-phase...", chosen_text: "<keep>", rationale: "On-line double conversion UPS for critical IT load."}
+      - {paragraph_id: "2.2.1", original_text: "[rectifier][charger]", chosen_text: "rectifier", rationale: "Rectifier feeds the inverter in double conversion."}
+      - {paragraph_id: "2.2.7", original_text: "[ Provide the system with an external make-before-break...", chosen_text: "<keep>", rationale: "External maintenance bypass for concurrent maintainability."}
+      - {paragraph_id: "2.3.8", original_text: "[black][_____]", chosen_text: "black", rationale: "Standard nameplate lettering."}
+      - {paragraph_id: "2.4.2", original_text: "[_____]", chosen_text: "750", rationale: "Single non-redundant module sized for one data hall block."}
+      - {paragraph_id: "2.4.2", original_text: "[_____]", chosen_text: "675", rationale: "0.9 power factor rating: 675 kW at 750 kVA."}
+      - {paragraph_id: "2.4.3", original_text: "[10][15][30][_____]", chosen_text: "10", rationale: "10 minutes covers generator start, transfer and one retry."}
+      - {paragraph_id: "2.4.3", original_text: "[125][_____]", chosen_text: "125", rationale: "Guide-spec default margin for battery aging."}
+      - {paragraph_id: "2.4.4", original_text: "[_____]", chosen_text: "1200", rationale: "Static switch sized above the 750 kVA module output current at 480 V."}
+      - {paragraph_id: "2.4.5", original_text: "[_____]", chosen_text: "65,000", rationale: "65 kA bracing on the 480 V UPS input bus."}
+      - {paragraph_id: "2.4.6", original_text: "[208][240][480][_____]", chosen_text: "480", rationale: "480 V input."}
+      - {paragraph_id: "2.4.6", original_text: "[ + neutral]", chosen_text: "<omit>", rationale: "3-wire plus ground rectifier input."}
+      - {paragraph_id: "2.4.6", original_text: "[60][50]", chosen_text: "60", rationale: "60 Hz utility."}
+      - {paragraph_id: "2.4.6", original_text: "[5][10]", chosen_text: "5", rationale: "Low input THD protects generators and transformers."}
+      - {paragraph_id: "2.4.6", original_text: "[2 to 3][_____]", chosen_text: "2 to 3", rationale: "Guide-spec default for transformerless modules."}
+      - {paragraph_id: "2.4.6", original_text: "[ j. Transformer sub-cycle magnetizing inrush...", chosen_text: "<omit>", rationale: "Transformerless modules; no input isolation transformer."}
+      - {paragraph_id: "2.4.7", original_text: "[208][220][240][480][_____]", chosen_text: "480", rationale: "480 V output to the distribution."}
+      - {paragraph_id: "2.4.7", original_text: "[, [120][127][277][_____] volts line-to-neutral]", chosen_text: ", 277 volts line-to-neutral", rationale: "480Y/277 V output."}
+      - {paragraph_id: "2.4.7", original_text: "[ + neutral]", chosen_text: "<keep>", rationale: "Output feeds 4-wire distribution."}
+      - {paragraph_id: "2.4.7", original_text: "[60][50]", chosen_text: "60", rationale: "60 Hz."}
+      - {paragraph_id: "2.4.7", original_text: "[0.9 leading to 0.9 lagging][0.95 leading to 0.9 lagging][______]", chosen_text: "0.9 leading to 0.9 lagging", rationale: "Modern IT loads can be slightly leading."}
+      - {paragraph_id: "2.4.7", original_text: "[0.5][1]", chosen_text: "1", rationale: "Guide-spec option suitable for balanced IT loads."}
+      - {paragraph_id: "2.4.7", original_text: "[10 minutes][30 seconds][60 seconds][______]", chosen_text: "10 minutes", rationale: "Longer overload ride-through for load steps."}
+      - {paragraph_id: "2.4.7", original_text: "[60 seconds][40 ms]", chosen_text: "60 seconds", rationale: "Common 150 percent overload rating."}
+      - {paragraph_id: "2.4.8.1", original_text: "[1][5]", chosen_text: "1", rationale: "Tight transient on loss/return of input for sensitive IT load."}
+      - {paragraph_id: "2.4.8.1", original_text: "[20][50][16]", chosen_text: "20", rationale: "20 ms recovery suits IT power supplies."}
+      - {paragraph_id: "2.4.8.2", original_text: "[provide 0.4 to 1.0 Hz per second][0.25 to 0.8 Hz per second]", chosen_text: "provide 0.4 to 1.0 Hz per second", rationale: "Guide-spec default slew rate."}
+      - {paragraph_id: "2.4.9", original_text: "[ a. Minimum Single-Module Efficiency...", chosen_text: "a.  Minimum Single-Module Efficiency:  94 percent at full load kW and 92 percent at 50 percent load.", rationale: "Single-module system: module efficiency at full and half load."}
+      - {paragraph_id: "2.4.10", original_text: "[ Provide the UPS with an energy saving mode...", chosen_text: "Provide the UPS with an energy saving mode that operates by having the inverter charged and batteries on at all times, while the main power to the output is through the static bypass switch.  When a power problem is sensed, the system is to operate in double-conversion mode and revert to energy saving mode after a pre-set period of time.  Maximum transition time is 2 milliseconds.", rationale: "Energy saving mode lowers losses; 2 ms transition keeps IT loads up."}
+      - {paragraph_id: "2.6.1", original_text: "[circuit breaker][circuit breaker and fuses]", chosen_text: "circuit breaker", rationale: "Breaker isolation of the static switch."}
+      - {paragraph_id: "2.12", original_text: "[RS 232][Internet Protocol (IP)][RS 485]", chosen_text: "Internet Protocol (IP)", rationale: "Network monitoring by the building management system."}
+      - {paragraph_id: "2.13.1", original_text: "[top][rear]", chosen_text: "top", rationale: "Top exhaust suits hot-aisle containment rooms."}
+      - {paragraph_id: "2.14.5", original_text: "[circuit breaker][ or ][fused disconnect switch]", chosen_text: "circuit breaker", rationale: "Breaker battery disconnect with shunt trip."}
+      - {paragraph_id: "2.14.5", original_text: "[500][_____]", chosen_text: "500", rationale: "Guide-spec default."}
+      - {paragraph_id: "2.17", original_text: "[1][_____]", chosen_text: "1", rationale: "Guide-spec default."}

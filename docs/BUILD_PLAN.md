@@ -141,7 +141,7 @@ Goal: any CSI-style spec section becomes atomic, verified, categorized requireme
 
 - [ ] M4-T1 `spec_reader/pipeline.py`: ingest → paragraphs → filter → batch → extract → verify → normalize → `RequirementSet`; persisted in the store.
 - [ ] M4-T2 Tagging: PART 2 → checkable; PART 1 product-data and quality paragraphs → `documentation`/`testing`, checkable when they define submittal content; PART 3 → `checkable_from_product_data=False` (listed, so reports show `not_applicable`).
-- [ ] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
+- [x] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
 - [x] M4-T4 `prompts/spec_extract.md` → `RequirementDraftBatch`, 6–10 paragraphs per call, role `extract_strong`.
 - [ ] M4-T5 Verification: the quote must be located inside the paragraph's page span; every number in `value_text` must appear in the quote; otherwise drop and count `dropped_unverified`. Parse units with pint into `Quantity` + `QuantityKind`.
 - [ ] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
