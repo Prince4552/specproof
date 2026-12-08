@@ -11,9 +11,9 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
 
 ## Now
-- **Updated:** 2026-12-08 18:50 IST.
+- **Updated:** 2026-12-08 19:05 IST.
 - **main:** M8 merged (#22, v0.8.0); keyless `demo --replay`, MCP smoke and smoke eval replay green in CI.
-- **Branch `m10-readme-results`:** README (quickstart, MCP, cut tools, results with caveats), dev error-analysis fix (opposing terms), τ = 0.50 calibrated on dev, eval reports, pitch docs. PR next, then tag v0.7.0.
+- **M7 done:** results PR #23 merged, tagged v0.7.0; CI on main green (lint, test, types, schemas, keyless demo + MCP smoke + smoke eval replay). README results, pitch docs (`docs/pitch/`), `scripts/demo_run.sh` on main.
 - **Results (synthetic, seeded faults):** smoke 8 cases / 184 items: FCR 0/11, selective precision 98.8 %, auto 92.9 %. Dev 9/12 cases / 252 items (tuning split): FCR 0/18 after the fix (3/18 before), selective precision 97.1 %, auto 81 %, injection decided flips 2/55.
 - **Deadline plan:** 18:00–20:00 fixes and docs (now); after 20:00 fixes on request only; 23:59 submission.
 
@@ -45,3 +45,4 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - 2026-12-08 14:00 M6 merged (#18, v0.6.0); 14:15 M4 merged (#19, v0.4.0); 14:20 gold spot check applied; 14:50 M5 (#20) ready to merge.
 - 2026-12-08 14:55 M5 merged (#20, v0.5.0); 15:30 M7 code merged (#21); 15:55 keyless demo replay passes; 16:40 M8 PR #22.
 - 2026-12-08 16:45 M8 merged (#22, v0.8.0); 17:07 smoke eval done; before 18:40 eval chain stopped by low memory (dev 9/12); 18:45 dev error analysis → opposing-terms fix; τ 0.50 calibrated on dev; README and pitch docs.
+- 2026-12-08 19:00 results PR #23 merged after rules review (1 blocker fixed: devpost baseline claim); v0.7.0 tagged; main green.
