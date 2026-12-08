@@ -178,6 +178,17 @@ def test_judge_tally() -> None:
     assert split.verdict == n and split.agreement == pytest.approx(1 / 3, abs=1e-3)
 
 
+def test_match_req_id() -> None:
+    from specproof.check.context import match_req_id
+
+    wanted = ["262300/2.1.1#1", "262300/2.1.1#2", "262300/2.2.1#1"]
+    assert match_req_id("262300/2.1.1#2", wanted) == "262300/2.1.1#2"
+    assert match_req_id(" 262300/2.2.1#1 ", wanted) == "262300/2.2.1#1"
+    assert match_req_id("2.2.1#1", wanted) == "262300/2.2.1#1"
+    assert match_req_id("262300/2.1.1", wanted) is None  # ambiguous
+    assert match_req_id("999", wanted) is None
+
+
 def test_missing_scan(ctx: DocContext) -> None:
     assert scan_pages(R_BATT, ctx) == []
     assert scan_pages(R_NOISE, ctx) == [3]

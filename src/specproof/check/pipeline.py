@@ -54,7 +54,7 @@ from specproof.store import Store
 log = logging.getLogger(__name__)
 
 TOP_PAGES = 2
-JUDGE_PAGES = 4
+JUDGE_PAGES = 6
 SYNTHETIC_MARK = "SYNTHETIC"
 
 
@@ -169,12 +169,10 @@ async def check_submittal(
     )
     hits = {r.req_id: retriever.top_pages(r, TOP_PAGES) for r in ruled}
     batches = batch_requirements(hits, table_pages=ctx.table_pages())
-    judge_pages: list[int] = []
-    for r in judged:
-        for p in retriever.top_pages(r, TOP_PAGES):
-            if p not in judge_pages:
-                judge_pages.append(p)
-    judge_pages = judge_pages[:JUDGE_PAGES] or ctx.page_numbers[:JUDGE_PAGES]
+    # One judge context for all qualitative requirements: the pages most of them point at.
+    votes_for_page = Counter(p for r in judged for p in retriever.top_pages(r, TOP_PAGES))
+    ranked = sorted(votes_for_page, key=lambda p: (-votes_for_page[p], p))
+    judge_pages = ranked[:JUDGE_PAGES] or ctx.page_numbers[:JUDGE_PAGES]
 
     extraction, votes = await asyncio.gather(
         extract_all(

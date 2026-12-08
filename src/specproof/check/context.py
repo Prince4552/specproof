@@ -78,3 +78,13 @@ class DocContext:
             url=self.info.url,
             doc_revision=self.info.revision,
         )
+
+
+def match_req_id(given: str, wanted: list[str]) -> str | None:
+    """The requested req_id a model meant: exact, else the single id that contains (or is
+    contained in) the given one after trimming spaces. Ambiguous or unknown -> None."""
+    g = "".join(given.split())
+    if g in wanted:
+        return g
+    hits = [w for w in wanted if g and (g in w or w in g)]
+    return hits[0] if len(hits) == 1 else None

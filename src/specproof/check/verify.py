@@ -84,6 +84,7 @@ class TableHit:
     col: int | None
     header: str
     row_label: str
+    cell_text: str = ""
 
 
 def _table_hit(ctx: DocContext, page: int, word: Word | None) -> TableHit | None:
@@ -95,13 +96,15 @@ def _table_hit(ctx: DocContext, page: int, word: Word | None) -> TableHit | None
             continue
         col = column_for_x(t, pt[0])
         header = t.header[col] if col is not None and col < len(t.header) else ""
-        row_label = ""
+        row_label = cell_text = ""
         for row in t.rows:
             boxes = [c.bbox for c in row if c.bbox]
             if any(b[1] - 1 <= pt[1] <= b[3] + 1 for b in boxes):
                 row_label = row[0].text if row else ""
+                if col is not None and col < len(row):
+                    cell_text = row[col].text
                 break
-        return TableHit(t, col, header, row_label)
+        return TableHit(t, col, header, row_label, cell_text)
     return None
 
 
@@ -258,6 +261,8 @@ def _check(
         unit = None
     if draft.value_text and _has(norm_context, draft.value_text):
         text = draft.value_text
+    elif hit is not None and hit.col not in (None, 0) and hit.cell_text:
+        text = hit.cell_text  # the table cell that holds the value, verbatim
     else:
         text = located
     qualifier = read_qualifier(context_text, draft.qualifier)

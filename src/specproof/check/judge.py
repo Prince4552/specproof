@@ -13,7 +13,7 @@ import logging
 from collections import Counter
 from dataclasses import dataclass, field
 
-from specproof.check.context import DocContext
+from specproof.check.context import DocContext, match_req_id
 from specproof.contracts import Requirement, SourceRef, Verdict
 from specproof.contracts.llm_io import JudgeVote, JudgeVoteBatch
 from specproof.llm import LLMGateway
@@ -104,14 +104,18 @@ async def judge(
         )
     )
     wanted = {r.req_id for r in reqs}
+    wanted_list = [r.req_id for r in reqs]
     per_req: dict[str, list[VerifiedVote]] = {r.req_id: [] for r in reqs}
     for name, out in zip(JUDGE_PROMPTS, outs, strict=True):
         seen: set[str] = set()
         for vote in out.votes:
-            if vote.req_id not in wanted or vote.req_id in seen:
+            rid = match_req_id(vote.req_id, wanted_list)
+            if rid is None or rid in seen:
                 continue
-            seen.add(vote.req_id)
-            per_req[vote.req_id].append(verify_vote(vote, name, ctx, shown))
+            seen.add(rid)
+            per_req[rid].append(
+                verify_vote(vote.model_copy(update={"req_id": rid}), name, ctx, shown)
+            )
         for rid in wanted - seen:  # a prompt that skipped a requirement abstains
             per_req[rid].append(VerifiedVote(name, Verdict.NEEDS_REVIEW, None, "no vote"))
     return {rid: tally(rid, votes) for rid, votes in per_req.items()}

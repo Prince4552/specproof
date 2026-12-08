@@ -11,7 +11,7 @@ import asyncio
 import logging
 from dataclasses import dataclass, field
 
-from specproof.check.context import DocContext
+from specproof.check.context import DocContext, match_req_id
 from specproof.check.verify import Rejected, Verified, verify_draft
 from specproof.contracts import Requirement
 from specproof.contracts.llm_io import AttributeDraftBatch
@@ -70,10 +70,13 @@ async def extract_batch(
     )
     per_req: dict[str, int] = {}
     for d in out.attributes:
-        req = reqs.get(d.req_id)
-        if req is None or d.req_id not in batch.req_ids:
+        rid = match_req_id(d.req_id, batch.req_ids)
+        req = reqs.get(rid) if rid else None
+        if rid is None or req is None:
             log.info("draft for unknown or unrequested req_id %r ignored", d.req_id)
             continue
+        if rid != d.req_id:
+            d = d.model_copy(update={"req_id": rid})
         if not d.found:
             continue
         per_req[d.req_id] = per_req.get(d.req_id, 0) + 1
