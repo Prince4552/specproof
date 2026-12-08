@@ -1,8 +1,16 @@
 """SpecProof command line. Milestones add commands here (see docs/BUILD_PLAN.md)."""
 
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import TYPE_CHECKING
+
 import typer
 
 from specproof import __version__
+
+if TYPE_CHECKING:
+    from specproof.data_sources import ManifestEntry
 
 app = typer.Typer(
     help="SpecProof: proof-carrying spec compliance agents for Kaya's Amber.",
@@ -129,6 +137,41 @@ def evidence(
     if out and ev.image_png_base64:
         Path(out).write_bytes(base64.b64decode(ev.image_png_base64))
         typer.echo(f"wrote {out}")
+
+
+def _print_manifest(entries: Mapping[str, ManifestEntry], only: list[str] | None = None) -> None:
+    """Print an OK/FAILED table of manifest entries."""
+    typer.echo(f"{'STATUS':<14} {'ID':<36} {'BYTES':>10}  DETAIL")
+    counts: dict[str, int] = {}
+    for key in sorted(entries):
+        e = entries[key]
+        if only and e.id not in only:
+            continue
+        counts[e.status] = counts.get(e.status, 0) + 1
+        size = str(e.bytes) if e.bytes is not None else "-"
+        typer.echo(f"{e.status:<14} {e.id:<36} {size:>10}  {e.detail[:80]}")
+    typer.echo(" ".join(f"{k}={v}" for k, v in sorted(counts.items())))
+
+
+@app.command("fetch-data")
+def fetch_data(
+    only: list[str] | None = typer.Option(None, "--only", help="source id(s) to fetch"),  # noqa: B008
+) -> None:
+    """Download public documents from data/sources.yaml into $SPECPROOF_DATA_DIR/raw/."""
+    from specproof import data_sources
+    from specproof.config import get_settings
+
+    entries = data_sources.fetch_all(get_settings(), only=only or None)
+    _print_manifest(entries, only or None)
+
+
+@app.command("register-manual")
+def register_manual() -> None:
+    """Hash documents a person saved into raw/manual/ and update the manifest."""
+    from specproof import data_sources
+    from specproof.config import get_settings
+
+    _print_manifest(data_sources.register_manual(get_settings()))
 
 
 if __name__ == "__main__":
