@@ -1,0 +1,2559 @@
+{
+  "schema_version": "1.0",
+  "report_id": "rpt_9c74c67b4ce12eff",
+  "project_id": "alpha",
+  "reqset_id": "reqset_3acec6655005659c",
+  "spec_section": "26 33 53",
+  "submittal": {
+    "doc_id": "doc_f0d3c0355435f052",
+    "sha256": "f0d3c0355435f052425e8cd760cb475b41e5212dd1d35173d41cb6a0d3529d50",
+    "file_name": "submittal.pdf",
+    "role": "submittal",
+    "pages": 5,
+    "title": null,
+    "manufacturer": "Vendor-X (SYNTHETIC)",
+    "product_family": "STATIC UNINTERRUPTIBLE POWER SUPPLY (UPS)",
+    "revision": "R0",
+    "url": null,
+    "retrieved_at": null,
+    "synthetic": true
+  },
+  "vendor_as_stated": "Vendor-X (SYNTHETIC)",
+  "variant": {
+    "resolved_variant": "SYN-SU-100",
+    "method": "input",
+    "candidates_seen": [
+      "Model code",
+      "SYN-SU-100",
+      "SYN-SU-200",
+      "SYN-SU-300"
+    ],
+    "source": null
+  },
+  "stamp_recommendation": "C",
+  "stamp_provisional": true,
+  "stamp_confidence": 0.99,
+  "requires_human_approval": true,
+  "summary": "26 requirements checked: 18 complies, 2 deviates, 4 needs review, 2 not applicable. Recommended stamp C (Revise and resubmit) (provisional: critical items need a person).",
+  "coverage": {
+    "requirements_total": 26,
+    "findings_total": 26,
+    "by_verdict": {
+      "complies": 18,
+      "deviates": 2,
+      "missing": 0,
+      "needs_review": 4,
+      "not_applicable": 2
+    },
+    "auto_decided": 22,
+    "needs_review": 4,
+    "unaccounted": 0
+  },
+  "findings": [
+    {
+      "finding_id": "fnd_078abbfc2b877d7d",
+      "req_id": "263353/2.4.2#1",
+      "parameter": "rated_kva",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Single UPS module rated at least 750 kVA.",
+      "required": {
+        "text": "750 kVA",
+        "value": 750.0,
+        "value_max": null,
+        "unit": "kVA",
+        "norm_value": 750000.0,
+        "norm_value_max": null,
+        "norm_unit": "VA",
+        "kind": "apparent_power",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "rated_kva",
+          "value": {
+            "text": "825 kVA",
+            "value": 825.0,
+            "value_max": null,
+            "unit": "kVA",
+            "norm_value": 825000.0,
+            "norm_value_max": null,
+            "norm_unit": "VA",
+            "kind": "apparent_power",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Rated kva 825 kVA",
+            "bbox": [
+              60.0,
+              104.25,
+              257.8000183105469,
+              117.98999786376953
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.2",
+        "quote": "Provide one UPS sized for [_____] kVA and",
+        "bbox": [
+          276.0,
+          136.47998046875,
+          522.0,
+          148.96998596191406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Rated kva 825 kVA",
+          "bbox": [
+            60.0,
+            104.25,
+            257.8000183105469,
+            117.98999786376953
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 825 kVA ≥ required 750 kVA",
+      "rationale": "provided 825 kVA ≥ required 750 kVA",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_10d58b028b101145",
+      "req_id": "263353/2.4.2#2",
+      "parameter": "rated_kw",
+      "verdict": "deviates",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Single UPS module rated at least 675 kW.",
+      "required": {
+        "text": "675 kW",
+        "value": 675.0,
+        "value_max": null,
+        "unit": "kW",
+        "norm_value": 675000.0,
+        "norm_value_max": null,
+        "norm_unit": "W",
+        "kind": "real_power",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "rated_kw",
+          "value": {
+            "text": "608 kW",
+            "value": 608.0,
+            "value_max": null,
+            "unit": "kW",
+            "norm_value": 608000.0,
+            "norm_value_max": null,
+            "norm_unit": "W",
+            "kind": "real_power",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Rated kw 608 kW",
+            "bbox": [
+              60.0,
+              122.25,
+              253.90000915527344,
+              135.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.2",
+        "quote": "[_____] kW.",
+        "bbox": [
+          108.0,
+          147.52001953125,
+          174.0,
+          160.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Rated kw 608 kW",
+          "bbox": [
+            60.0,
+            122.25,
+            253.90000915527344,
+            135.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 608 kW < required 675 kW",
+      "rationale": "provided 608 kW < required 675 kW",
+      "flags": [],
+      "reviewer_comment": "Para 2.4.2 (spec p.24) requires Single UPS module rated at least 675 kW. Submittal p.3 states \"Rated kw 608 kW\" (provided 608 kW < required 675 kW). Revise to comply, or submit a deviation request for the Engineer's decision."
+    },
+    {
+      "finding_id": "fnd_a4923f9fa4e8fb18",
+      "req_id": "263353/2.4.3#1",
+      "parameter": "battery_runtime",
+      "verdict": "needs_review",
+      "severity": "critical",
+      "decided_by": "none",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load.",
+      "required": {
+        "text": "10 minutes",
+        "value": 10.0,
+        "value_max": null,
+        "unit": "min",
+        "norm_value": 600.0,
+        "norm_value_max": null,
+        "norm_unit": "s",
+        "kind": "time",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "battery_runtime",
+          "value": {
+            "text": "11 min",
+            "value": 11.0,
+            "value_max": null,
+            "unit": "min",
+            "norm_value": 660.0,
+            "norm_value_max": null,
+            "norm_unit": "s",
+            "kind": "time",
+            "qualifier": "min"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Battery runtime (at 25 degrees C) 11 min",
+            "bbox": [
+              60.0,
+              140.25,
+              250.010009765625,
+              153.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.3",
+        "quote": "Discharge time to end voltage: [10][15][30][_____] minutes,",
+        "bbox": [
+          83.04000091552734,
+          576.52001953125,
+          437.0400085449219,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Battery runtime (at 25 degrees C) 11 min",
+          "bbox": [
+            60.0,
+            140.25,
+            250.010009765625,
+            153.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "required condition(s) at 25 degrees C not matched by provided (no condition)",
+      "rationale": "required condition(s) at 25 degrees C not matched by provided (no condition)",
+      "flags": [
+        "condition_mismatch"
+      ],
+      "reviewer_comment": "Para 2.4.3 (spec p.24) requires Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load. Submittal p.3 states \"Battery runtime (at 25 degrees C) 11 min\"; compliance could not be confirmed automatically (condition_mismatch). Reviewer to verify; vendor to clarify if needed."
+    },
+    {
+      "finding_id": "fnd_ea638f6791b6fe69",
+      "req_id": "263353/2.4.4#1",
+      "parameter": "static_switch_rating",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Static switch rated at least 1200 A continuous duty.",
+      "required": {
+        "text": "1200 A",
+        "value": 1200.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 1200.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "static_switch_rating",
+          "value": {
+            "text": "1320 A",
+            "value": 1320.0,
+            "value_max": null,
+            "unit": "A",
+            "norm_value": 1320.0,
+            "norm_value_max": null,
+            "norm_unit": "A",
+            "kind": "current",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Static switch rating 1320 A",
+            "bbox": [
+              60.0,
+              158.25,
+              251.69000244140625,
+              171.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.4",
+        "quote": "amperes (continuous duty)",
+        "bbox": [
+          131.04000854492188,
+          136.47998046875,
+          281.0400085449219,
+          148.96998596191406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Static switch rating 1320 A",
+          "bbox": [
+            60.0,
+            158.25,
+            251.69000244140625,
+            171.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 1320 A ≥ required 1200 A",
+      "rationale": "provided 1320 A ≥ required 1200 A",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_2c2c0d64bce3940f",
+      "req_id": "263353/2.4.5#1",
+      "parameter": "short_circuit_rating",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Short-circuit withstand at least 65,000 A symmetrical.",
+      "required": {
+        "text": "65,000 A",
+        "value": 65000.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 65000.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "short_circuit_rating",
+          "value": {
+            "text": "71500 A",
+            "value": 71500.0,
+            "value_max": null,
+            "unit": "A",
+            "norm_value": 71500.0,
+            "norm_value_max": null,
+            "norm_unit": "A",
+            "kind": "current",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Short circuit rating 71500 A",
+            "bbox": [
+              60.0,
+              176.25,
+              257.25,
+              189.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.5",
+        "quote": "Braced for at least [_____] amperes symmetrical interrupting capacity.",
+        "bbox": [
+          83.04000091552734,
+          180.52001953125,
+          503.0400085449219,
+          193.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Short circuit rating 71500 A",
+          "bbox": [
+            60.0,
+            176.25,
+            257.25,
+            189.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 71500 A ≥ required 65,000 A",
+      "rationale": "provided 71500 A ≥ required 65,000 A",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_88a0a5324d6f9c5a",
+      "req_id": "263353/2.4.6#1",
+      "parameter": "input_voltage",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "AC input voltage 480 V line-to-line.",
+      "required": {
+        "text": "480 V",
+        "value": 480.0,
+        "value_max": null,
+        "unit": "V",
+        "norm_value": 480.0,
+        "norm_value_max": null,
+        "norm_unit": "V",
+        "kind": "voltage",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "input_voltage",
+          "value": {
+            "text": "480 V",
+            "value": 480.0,
+            "value_max": null,
+            "unit": "V",
+            "norm_value": 480.0,
+            "norm_value_max": null,
+            "norm_unit": "V",
+            "kind": "voltage",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Input voltage 480 V",
+            "bbox": [
+              60.0,
+              194.25,
+              246.1300048828125,
+              207.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.6",
+        "quote": "Voltage [208][240][480][_____] volts line-to-line.",
+        "bbox": [
+          107.04000091552734,
+          290.44000244140625,
+          407.0400085449219,
+          302.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Input voltage 480 V",
+          "bbox": [
+            60.0,
+            194.25,
+            246.1300048828125,
+            207.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 480 V = required 480 V",
+      "rationale": "provided 480 V = required 480 V",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_48caca919b3c4aa7",
+      "req_id": "263353/2.4.6#2",
+      "parameter": "input_voltage_range",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "confidence_factors": {
+        "agreement": 1.0,
+        "quote": 1.0
+      },
+      "required_text": "Input voltage range +10 % / -15 % without battery discharge.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.6",
+        "quote": "Voltage Range: Plus 10 percent, minus 15 percent nominal",
+        "bbox": [
+          107.04000091552734,
+          433.4800109863281,
+          443.0400085449219,
+          445.97003173828125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Input voltage range +10 % / -15 % without battery discharge.",
+          "bbox": [
+            60.0,
+            347.25,
+            328.199951171875,
+            360.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": null,
+      "rationale": "Model vote (checklist=complies, adversarial=complies, plain=complies); majority complies.",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_fd1729a43187cb31",
+      "req_id": "263353/2.4.6#3",
+      "parameter": "frequency",
+      "verdict": "complies",
+      "severity": "critical",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Input frequency 60 Hz.",
+      "required": {
+        "text": "60 Hz",
+        "value": 60.0,
+        "value_max": null,
+        "unit": "Hz",
+        "norm_value": 60.0,
+        "norm_value_max": null,
+        "norm_unit": "Hz",
+        "kind": "frequency",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "frequency",
+          "value": {
+            "text": "60 Hz",
+            "value": 60.0,
+            "value_max": null,
+            "unit": "Hz",
+            "norm_value": 60.0,
+            "norm_value_max": null,
+            "norm_unit": "Hz",
+            "kind": "frequency",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 3,
+            "paragraph_id": null,
+            "quote": "Frequency 60 Hz",
+            "bbox": [
+              60.0,
+              212.25,
+              246.1199951171875,
+              225.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 25,
+        "paragraph_id": "2.4.6",
+        "quote": "Frequency: [60][50] Hz, plus or minus 5 percent.",
+        "bbox": [
+          107.04000091552734,
+          521.4400024414062,
+          395.0400085449219,
+          533.9299926757812
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 3,
+          "paragraph_id": null,
+          "quote": "Frequency 60 Hz",
+          "bbox": [
+            60.0,
+            212.25,
+            246.1199951171875,
+            225.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 60 Hz = required 60 Hz",
+      "rationale": "provided 60 Hz = required 60 Hz",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_790507e588f8c218",
+      "req_id": "263353/2.4.6#4",
+      "parameter": "input_current_thd",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Input current THD at most 5 percent at full load.",
+      "required": {
+        "text": "5 percent",
+        "value": 5.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 5.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "input_current_thd",
+          "value": {
+            "text": "4.5 %",
+            "value": 4.5,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 4.5,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 100.0,
+              "value_max": null,
+              "unit": "percent",
+              "text": "at full load"
+            }
+          ],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Input current thd 4.5 % at full load",
+            "bbox": [
+              60.0,
+              104.25,
+              461.0220031738281,
+              117.98999786376953
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.6",
+        "quote": "line: [5][10] percent maximum at full load.",
+        "bbox": [
+          108.0,
+          103.48004913330078,
+          366.0,
+          115.97004699707031
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Input current thd 4.5 % at full load",
+          "bbox": [
+            60.0,
+            104.25,
+            461.0220031738281,
+            117.98999786376953
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 4.5 % ≤ required 5 percent",
+      "rationale": "provided 4.5 % ≤ required 5 percent",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_f63f9f7b80861ce8",
+      "req_id": "263353/2.4.6#5",
+      "parameter": "surge_protection_standard",
+      "verdict": "deviates",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Input surge protection per IEEE C62.41.1 and IEEE C62.41.2.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "surge_protection_standard",
+          "value": {
+            "text": "IEEE C62.41.1, IEC 62040-1",
+            "value": 62040.0,
+            "value_max": 1.0,
+            "unit": null,
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "other",
+            "qualifier": "range"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "Surge protection standard IEEE C62.41.1, IEC 62040-1",
+            "bbox": [
+              60.0,
+              122.25,
+              487.8499755859375,
+              135.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.6",
+        "quote": "Input surge protection: per IEEE C62.41.1 and IEEE C62.41.2,",
+        "bbox": [
+          107.04000091552734,
+          158.44000244140625,
+          467.0400085449219,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Surge protection standard IEEE C62.41.1, IEC 62040-1",
+          "bbox": [
+            60.0,
+            122.25,
+            487.8499755859375,
+            135.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided list does not include: IEEE C62.41.2",
+      "rationale": "provided list does not include: IEEE C62.41.2",
+      "flags": [
+        "partial_match"
+      ],
+      "reviewer_comment": "Para 2.4.6 (spec p.26) requires Input surge protection per IEEE C62.41.1 and IEEE C62.41.2. Submittal p.5 states \"Surge protection standard IEEE C62.41.1, IEC 62040-1\" (provided list does not include: IEEE C62.41.2). Revise to comply, or submit a deviation request for the Engineer's decision."
+    },
+    {
+      "finding_id": "fnd_d9767aa96cbad4d1",
+      "req_id": "263353/2.4.7#1",
+      "parameter": "output_voltage",
+      "verdict": "needs_review",
+      "severity": "critical",
+      "decided_by": "none",
+      "confidence": 0.5,
+      "confidence_factors": {},
+      "required_text": "AC output voltage 480 V line-to-line, 277 V line-to-neutral.",
+      "required": {
+        "text": "480 V",
+        "value": 480.0,
+        "value_max": null,
+        "unit": "V",
+        "norm_value": 480.0,
+        "norm_value_max": null,
+        "norm_unit": "V",
+        "kind": "voltage",
+        "qualifier": "unspecified"
+      },
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.7",
+        "quote": "Voltage [208][220][240][480][_____] volts line-to-line[,",
+        "bbox": [
+          107.04000091552734,
+          576.52001953125,
+          443.0400085449219,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [],
+      "rule": null,
+      "rationale": "Related text appears on page(s) 4, but no value could be verified (1 draft(s) failed verification). A person should check.",
+      "flags": [
+        "evidence_unverified"
+      ],
+      "reviewer_comment": "Para 2.4.7 (spec p.26) requires AC output voltage 480 V line-to-line, 277 V line-to-neutral. compliance could not be confirmed automatically (evidence_unverified). Reviewer to verify; vendor to clarify if needed."
+    },
+    {
+      "finding_id": "fnd_12c9b16898ee57dc",
+      "req_id": "263353/2.4.7#2",
+      "parameter": "output_voltage_regulation",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Output voltage regulation within +/-1.0 percent for balanced load.",
+      "required": {
+        "text": "1.0 percent",
+        "value": 1.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 1.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "output_voltage_regulation",
+          "value": {
+            "text": "0.9 %",
+            "value": 0.9,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 0.9,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Output voltage regulation 0.9 %",
+            "bbox": [
+              60.0,
+              122.25,
+              285.57000732421875,
+              135.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.7",
+        "quote": "Balanced load: Plus or minus 1.0 percent.",
+        "bbox": [
+          137.04000854492188,
+          653.4400024414062,
+          383.0400085449219,
+          665.9299926757812
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Output voltage regulation 0.9 %",
+          "bbox": [
+            60.0,
+            122.25,
+            285.57000732421875,
+            135.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 0.9 % ≤ required 1.0 percent",
+      "rationale": "provided 0.9 % ≤ required 1.0 percent",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_1b34104170acbd48",
+      "req_id": "263353/2.4.7#3",
+      "parameter": "output_voltage_thd",
+      "verdict": "needs_review",
+      "severity": "major",
+      "decided_by": "none",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Output voltage THD at most 4 percent with linear load.",
+      "required": {
+        "text": "4 percent",
+        "value": 4.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 4.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "output_voltage_thd",
+          "value": {
+            "text": "3.6 %",
+            "value": 3.6,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 3.6,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Output voltage thd 3.6 % linear load",
+            "bbox": [
+              60.0,
+              140.25,
+              461.5169677734375,
+              153.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2",
+        "bbox": [
+          107.04000091552734,
+          257.44000244140625,
+          486.0,
+          280.9700622558594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Output voltage thd 3.6 % linear load",
+          "bbox": [
+            60.0,
+            140.25,
+            461.5169677734375,
+            153.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "required condition(s) linear load not matched by provided (no condition)",
+      "rationale": "required condition(s) linear load not matched by provided (no condition)",
+      "flags": [
+        "condition_mismatch"
+      ],
+      "reviewer_comment": "Para 2.4.7 (spec p.27) requires Output voltage THD at most 4 percent with linear load. Submittal p.4 states \"Output voltage thd 3.6 % linear load\"; compliance could not be confirmed automatically (condition_mismatch). Reviewer to verify; vendor to clarify if needed."
+    },
+    {
+      "finding_id": "fnd_dd3752d4da5c80de",
+      "req_id": "263353/2.4.7#4",
+      "parameter": "load_power_factor_range",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "confidence_factors": {
+        "agreement": 1.0,
+        "quote": 1.0
+      },
+      "required_text": "Load power factor range 0.9 leading to 0.9 lagging without derating.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "0.9 lagging][0.95 leading to 0.9 lagging][______].",
+        "bbox": [
+          108.0,
+          433.4800109863281,
+          408.0,
+          445.97003173828125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Load power factor range 0.9 leading to 0.9 lagging without derating.",
+          "bbox": [
+            60.0,
+            365.25,
+            359.0599365234375,
+            378.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": null,
+      "rationale": "Model vote (checklist=complies, adversarial=complies, plain=complies); majority complies.",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_7234f35aef182101",
+      "req_id": "263353/2.4.7#5",
+      "parameter": "overload_capacity",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Inverter overload capability 125 percent load for at least 10 minutes.",
+      "required": {
+        "text": "10 minutes",
+        "value": 10.0,
+        "value_max": null,
+        "unit": "min",
+        "norm_value": 600.0,
+        "norm_value_max": null,
+        "norm_unit": "s",
+        "kind": "time",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "overload_capacity",
+          "value": {
+            "text": "11 min",
+            "value": 11.0,
+            "value_max": null,
+            "unit": "min",
+            "norm_value": 660.0,
+            "norm_value_max": null,
+            "norm_unit": "s",
+            "kind": "time",
+            "qualifier": "min"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 125.0,
+              "value_max": null,
+              "unit": "%",
+              "text": "125 percent load"
+            }
+          ],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Overload capacity 11 min 125 percent load",
+            "bbox": [
+              60.0,
+              158.25,
+              487.041015625,
+              171.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "125 percent load for [10 minutes][30",
+        "bbox": [
+          137.04000854492188,
+          675.52001953125,
+          353.0400085449219,
+          688.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Overload capacity 11 min 125 percent load",
+          "bbox": [
+            60.0,
+            158.25,
+            487.041015625,
+            171.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 11 min ≥ required 10 minutes",
+      "rationale": "provided 11 min ≥ required 10 minutes",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_d857974722c4613b",
+      "req_id": "263353/2.4.7#6",
+      "parameter": "overload_capacity_150",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Inverter overload capability 150 percent load for at least 60 seconds.",
+      "required": {
+        "text": "60 seconds",
+        "value": 60.0,
+        "value_max": null,
+        "unit": "s",
+        "norm_value": 60.0,
+        "norm_value_max": null,
+        "norm_unit": "s",
+        "kind": "time",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "overload_capacity_150",
+          "value": {
+            "text": "66 s",
+            "value": 66.0,
+            "value_max": null,
+            "unit": "s",
+            "norm_value": 66.0,
+            "norm_value_max": null,
+            "norm_unit": "s",
+            "kind": "time",
+            "qualifier": "exact"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 150.0,
+              "value_max": null,
+              "unit": "%",
+              "text": "150 percent load"
+            }
+          ],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Overload capacity 150 66 s 150 percent load",
+            "bbox": [
+              60.0,
+              176.25,
+              487.041015625,
+              189.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "150 percent load for [60 seconds][40 ms].",
+        "bbox": [
+          137.04000854492188,
+          697.47998046875,
+          383.0400085449219,
+          709.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Overload capacity 150 66 s 150 percent load",
+          "bbox": [
+            60.0,
+            176.25,
+            487.041015625,
+            189.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 66 s ≥ required 60 seconds",
+      "rationale": "provided 66 s ≥ required 60 seconds",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_b6197744ff0d4e1c",
+      "req_id": "263353/2.4.8.1#1",
+      "parameter": "voltage_transient_load_step",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Output voltage transient at most +/-5 percent for a 100 percent load step.",
+      "required": {
+        "text": "5 percent",
+        "value": 5.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 5.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "voltage_transient_load_step",
+          "value": {
+            "text": "4.5 %",
+            "value": 4.5,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 4.5,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Voltage transient load step 4.5 %",
+            "bbox": [
+              60.0,
+              194.25,
+              285.57000732421875,
+              207.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 28,
+        "paragraph_id": "2.4.8.1",
+        "quote": "100 percent load step: Plus or minus 5 percent.",
+        "bbox": [
+          107.04000091552734,
+          378.5199890136719,
+          389.0400085449219,
+          391.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Voltage transient load step 4.5 %",
+          "bbox": [
+            60.0,
+            194.25,
+            285.57000732421875,
+            207.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 4.5 % ≤ required 5 percent",
+      "rationale": "provided 4.5 % ≤ required 5 percent",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_32bfee23ae030391",
+      "req_id": "263353/2.4.9#1",
+      "parameter": "efficiency",
+      "verdict": "needs_review",
+      "severity": "major",
+      "decided_by": "none",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Single-module efficiency at least 94 percent at full load.",
+      "required": {
+        "text": "94 percent",
+        "value": 94.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 94.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "efficiency",
+          "value": {
+            "text": "97 %",
+            "value": 97.0,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 97.0,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 50.0,
+              "value_max": null,
+              "unit": "percent",
+              "text": "at 50 percent load"
+            }
+          ],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Efficiency 97 % at full load",
+            "bbox": [
+              60.0,
+              212.25,
+              461.0220031738281,
+              225.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 29,
+        "paragraph_id": "2.4.9",
+        "quote": "Minimum Single-Module Efficiency: [94][_____] percent at full load kW",
+        "bbox": [
+          107.04000091552734,
+          488.44000244140625,
+          527.0400390625,
+          500.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Efficiency 97 % at full load",
+          "bbox": [
+            60.0,
+            212.25,
+            461.0220031738281,
+            225.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "required condition(s) at full load not matched by provided (at 50 percent load)",
+      "rationale": "required condition(s) at full load not matched by provided (at 50 percent load)",
+      "flags": [
+        "condition_mismatch"
+      ],
+      "reviewer_comment": "Para 2.4.9 (spec p.29) requires Single-module efficiency at least 94 percent at full load. Submittal p.4 states \"Efficiency 97 % at full load\"; compliance could not be confirmed automatically (condition_mismatch). Reviewer to verify; vendor to clarify if needed."
+    },
+    {
+      "finding_id": "fnd_7f97dade8bb8ec85",
+      "req_id": "263353/2.4.9#2",
+      "parameter": "efficiency_50",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Single-module efficiency at least 92 percent at 50 percent load.",
+      "required": {
+        "text": "92 percent",
+        "value": 92.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 92.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "provided": [
+        {
+          "parameter": "efficiency_50",
+          "value": {
+            "text": "96 %",
+            "value": 96.0,
+            "value_max": null,
+            "unit": "%",
+            "norm_value": 96.0,
+            "norm_value_max": null,
+            "norm_unit": "percent",
+            "kind": "ratio",
+            "qualifier": "exact"
+          },
+          "conditions": [
+            {
+              "key": "load_pct",
+              "op": "eq",
+              "value": 50.0,
+              "value_max": null,
+              "unit": "%",
+              "text": "at 50 percent load"
+            }
+          ],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 4,
+            "paragraph_id": null,
+            "quote": "Efficiency 50 96 % at 50 percent load",
+            "bbox": [
+              60.0,
+              230.25,
+              492.0450439453125,
+              243.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 29,
+        "paragraph_id": "2.4.9",
+        "quote": "percent at 50 percent load.",
+        "bbox": [
+          204.0,
+          499.47998046875,
+          366.0,
+          511.9700012207031
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 4,
+          "paragraph_id": null,
+          "quote": "Efficiency 50 96 % at 50 percent load",
+          "bbox": [
+            60.0,
+            230.25,
+            492.0450439453125,
+            243.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "provided 96 % ≥ required 92 percent",
+      "rationale": "provided 96 % ≥ required 92 percent",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_88423963a4df1214",
+      "req_id": "263353/2.4.10#1",
+      "parameter": "energy_saving_mode",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "UPS provides an energy saving mode with automatic return to double conversion.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "energy_saving_mode",
+          "value": {
+            "text": "Included",
+            "value": null,
+            "value_max": null,
+            "unit": null,
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "text",
+            "qualifier": "unspecified"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "Energy saving mode Included",
+            "bbox": [
+              60.0,
+              158.25,
+              397.79998779296875,
+              171.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 30,
+        "paragraph_id": "2.4.10",
+        "quote": "Provide the UPS with an energy saving mode",
+        "bbox": [
+          83.04000091552734,
+          147.52001953125,
+          335.0400085449219,
+          160.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Energy saving mode Included",
+          "bbox": [
+            60.0,
+            158.25,
+            397.79998779296875,
+            171.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "verified affirmative evidence: 'Included'",
+      "rationale": "verified affirmative evidence: 'Included'",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_1978b5a75e8c3b57",
+      "req_id": "263353/2.3.9.2#1",
+      "parameter": "repo_switch",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "Remote emergency power off (REPO) provision.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "repo_switch",
+          "value": {
+            "text": "Included",
+            "value": null,
+            "value_max": null,
+            "unit": null,
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "text",
+            "qualifier": "unspecified"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "Remote emergency power off (REPO) provision Included",
+            "bbox": [
+              60.0,
+              176.25,
+              397.79998779296875,
+              189.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 22,
+        "paragraph_id": "2.3.9.2",
+        "quote": "Provide a remote emergency power off switch that is separate from the",
+        "bbox": [
+          83.04000091552734,
+          345.5199890136719,
+          497.0400085449219,
+          358.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Remote emergency power off (REPO) provision Included",
+          "bbox": [
+            60.0,
+            176.25,
+            397.79998779296875,
+            189.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "verified affirmative evidence: 'Included'",
+      "rationale": "verified affirmative evidence: 'Included'",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_7e56720f51a6bcba",
+      "req_id": "263353/2.6.2#1",
+      "parameter": "static_bypass_transfer",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "confidence_factors": {
+        "agreement": 1.0,
+        "quote": 1.0
+      },
+      "required_text": "Automatic uninterrupted transfer of the load to static bypass.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 39,
+        "paragraph_id": "2.6.2",
+        "quote": "automatically causes the bypass ac power",
+        "bbox": [
+          287.0400085449219,
+          675.52001953125,
+          527.0400390625,
+          688.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Automatic uninterrupted transfer of the load to static bypass.",
+          "bbox": [
+            60.0,
+            383.25,
+            326.7999572753906,
+            396.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": null,
+      "rationale": "Model vote (checklist=complies, adversarial=complies, plain=complies); majority complies.",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_f62c1815838e0b70",
+      "req_id": "263353/2.7.1#1",
+      "parameter": "maintenance_bypass",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "rule",
+      "confidence": 0.99,
+      "confidence_factors": {
+        "quote": 1.0,
+        "unit": 1.0,
+        "condition": 1.0,
+        "variant": 1.0
+      },
+      "required_text": "External maintenance bypass circuit.",
+      "required": null,
+      "provided": [
+        {
+          "parameter": "maintenance_bypass",
+          "value": {
+            "text": "Included",
+            "value": null,
+            "value_max": null,
+            "unit": null,
+            "norm_value": null,
+            "norm_value_max": null,
+            "norm_unit": null,
+            "kind": "text",
+            "qualifier": "unspecified"
+          },
+          "conditions": [],
+          "variant_label": "SYN-SU-100",
+          "source": {
+            "doc_id": "doc_f0d3c0355435f052",
+            "file_name": "submittal.pdf",
+            "page": 5,
+            "paragraph_id": null,
+            "quote": "External maintenance bypass circuit Included",
+            "bbox": [
+              60.0,
+              212.25,
+              397.79998779296875,
+              225.99000549316406
+            ],
+            "match_score": 100.0,
+            "url": null,
+            "doc_revision": "R0"
+          },
+          "extraction_confidence": 1.0
+        }
+      ],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 42,
+        "paragraph_id": "2.7.1",
+        "quote": "Provide a maintenance bypass switch or arrangement of switch devices",
+        "bbox": [
+          83.04000091552734,
+          158.44000244140625,
+          491.0400085449219,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "External maintenance bypass circuit Included",
+          "bbox": [
+            60.0,
+            212.25,
+            397.79998779296875,
+            225.99000549316406
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": "verified affirmative evidence: 'Included'",
+      "rationale": "verified affirmative evidence: 'Included'",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_e83d8f567828e23a",
+      "req_id": "263353/2.12#1",
+      "parameter": "communications",
+      "verdict": "complies",
+      "severity": "major",
+      "decided_by": "llm",
+      "confidence": 0.9,
+      "confidence_factors": {
+        "agreement": 1.0,
+        "quote": 1.0
+      },
+      "required_text": "Communications interface for remote monitoring and data acquisition.",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 49,
+        "paragraph_id": "2.12",
+        "quote": "This port allows the system parameters, status, alarm indication and control panel functions specified to be remotely monitored and controlled.",
+        "bbox": [
+          83.04000091552734,
+          576.52001953125,
+          509.0400085449219,
+          610.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [
+        {
+          "doc_id": "doc_f0d3c0355435f052",
+          "file_name": "submittal.pdf",
+          "page": 5,
+          "paragraph_id": null,
+          "quote": "Communications interface for remote monitoring and data acquisition.",
+          "bbox": [
+            60.0,
+            329.25,
+            367.89996337890625,
+            342.989990234375
+          ],
+          "match_score": 100.0,
+          "url": null,
+          "doc_revision": "R0"
+        }
+      ],
+      "rule": null,
+      "rationale": "Model vote (checklist=complies, adversarial=complies, plain=complies); majority complies.",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_06df4350e0a60656",
+      "req_id": "263353/2.17.2#1",
+      "parameter": "efficiency_tests",
+      "verdict": "not_applicable",
+      "severity": "major",
+      "decided_by": "none",
+      "confidence": 1.0,
+      "confidence_factors": {},
+      "required_text": "Factory efficiency tests (witnessed at the factory; not from product data).",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 57,
+        "paragraph_id": "2.17.2",
+        "quote": "Perform testing for efficiency at zero output up to 100 percent of stated",
+        "bbox": [
+          83.04000091552734,
+          422.44000244140625,
+          521.0400390625,
+          434.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [],
+      "rule": null,
+      "rationale": "Not checkable from product data (e.g. field test, site work or drawings).",
+      "flags": [],
+      "reviewer_comment": null
+    },
+    {
+      "finding_id": "fnd_8411ebd954e02bf6",
+      "req_id": "263353/2.17.1#1",
+      "parameter": "transient_tests",
+      "verdict": "not_applicable",
+      "severity": "minor",
+      "decided_by": "none",
+      "confidence": 1.0,
+      "confidence_factors": {},
+      "required_text": "Factory transient response tests (not from product data).",
+      "required": null,
+      "provided": [],
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 57,
+        "paragraph_id": "2.17.1",
+        "quote": "Conduct transient tests using high-speed oscillograph type recorders",
+        "bbox": [
+          83.04000091552734,
+          323.44000244140625,
+          491.0400085449219,
+          335.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_refs": [],
+      "rule": null,
+      "rationale": "Not checkable from product data (e.g. field test, site work or drawings).",
+      "flags": [],
+      "reviewer_comment": null
+    }
+  ],
+  "reviewer_comments": [
+    {
+      "comment_id": "cmt_d0f00836b91799cc",
+      "req_id": "263353/2.4.2#2",
+      "severity": "critical",
+      "text": "Para 2.4.2 (spec p.24) requires Single UPS module rated at least 675 kW. Submittal p.3 states \"Rated kw 608 kW\" (provided 608 kW < required 675 kW). Revise to comply, or submit a deviation request for the Engineer's decision.",
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.2",
+        "quote": "[_____] kW.",
+        "bbox": [
+          108.0,
+          147.52001953125,
+          174.0,
+          160.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_ref": {
+        "doc_id": "doc_f0d3c0355435f052",
+        "file_name": "submittal.pdf",
+        "page": 3,
+        "paragraph_id": null,
+        "quote": "Rated kw 608 kW",
+        "bbox": [
+          60.0,
+          122.25,
+          253.90000915527344,
+          135.99000549316406
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": "R0"
+      }
+    },
+    {
+      "comment_id": "cmt_e2e2d0ab26507ec4",
+      "req_id": "263353/2.4.6#5",
+      "severity": "major",
+      "text": "Para 2.4.6 (spec p.26) requires Input surge protection per IEEE C62.41.1 and IEEE C62.41.2. Submittal p.5 states \"Surge protection standard IEEE C62.41.1, IEC 62040-1\" (provided list does not include: IEEE C62.41.2). Revise to comply, or submit a deviation request for the Engineer's decision.",
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.6",
+        "quote": "Input surge protection: per IEEE C62.41.1 and IEEE C62.41.2,",
+        "bbox": [
+          107.04000091552734,
+          158.44000244140625,
+          467.0400085449219,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_ref": {
+        "doc_id": "doc_f0d3c0355435f052",
+        "file_name": "submittal.pdf",
+        "page": 5,
+        "paragraph_id": null,
+        "quote": "Surge protection standard IEEE C62.41.1, IEC 62040-1",
+        "bbox": [
+          60.0,
+          122.25,
+          487.8499755859375,
+          135.99000549316406
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": "R0"
+      }
+    },
+    {
+      "comment_id": "cmt_23f72d6441f6f4fa",
+      "req_id": "263353/2.4.3#1",
+      "severity": "critical",
+      "text": "Para 2.4.3 (spec p.24) requires Battery discharge time to end voltage at least 10 minutes at 25 degrees C at full load. Submittal p.3 states \"Battery runtime (at 25 degrees C) 11 min\"; compliance could not be confirmed automatically (condition_mismatch). Reviewer to verify; vendor to clarify if needed.",
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 24,
+        "paragraph_id": "2.4.3",
+        "quote": "Discharge time to end voltage: [10][15][30][_____] minutes,",
+        "bbox": [
+          83.04000091552734,
+          576.52001953125,
+          437.0400085449219,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_ref": {
+        "doc_id": "doc_f0d3c0355435f052",
+        "file_name": "submittal.pdf",
+        "page": 3,
+        "paragraph_id": null,
+        "quote": "Battery runtime (at 25 degrees C) 11 min",
+        "bbox": [
+          60.0,
+          140.25,
+          250.010009765625,
+          153.99000549316406
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": "R0"
+      }
+    },
+    {
+      "comment_id": "cmt_eb7063bd3e2a80b6",
+      "req_id": "263353/2.4.7#1",
+      "severity": "critical",
+      "text": "Para 2.4.7 (spec p.26) requires AC output voltage 480 V line-to-line, 277 V line-to-neutral. compliance could not be confirmed automatically (evidence_unverified). Reviewer to verify; vendor to clarify if needed.",
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 26,
+        "paragraph_id": "2.4.7",
+        "quote": "Voltage [208][220][240][480][_____] volts line-to-line[,",
+        "bbox": [
+          107.04000091552734,
+          576.52001953125,
+          443.0400085449219,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_ref": null
+    },
+    {
+      "comment_id": "cmt_3138cd2fd54236fd",
+      "req_id": "263353/2.4.7#3",
+      "severity": "major",
+      "text": "Para 2.4.7 (spec p.27) requires Output voltage THD at most 4 percent with linear load. Submittal p.4 states \"Output voltage thd 3.6 % linear load\"; compliance could not be confirmed automatically (condition_mismatch). Reviewer to verify; vendor to clarify if needed.",
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 27,
+        "paragraph_id": "2.4.7",
+        "quote": "Harmonic content (RMS voltage): Provide a system that meets the following voltage THD levels: maximum of 4 percent RMS total,2",
+        "bbox": [
+          107.04000091552734,
+          257.44000244140625,
+          486.0,
+          280.9700622558594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_ref": {
+        "doc_id": "doc_f0d3c0355435f052",
+        "file_name": "submittal.pdf",
+        "page": 4,
+        "paragraph_id": null,
+        "quote": "Output voltage thd 3.6 % linear load",
+        "bbox": [
+          60.0,
+          140.25,
+          461.5169677734375,
+          153.99000549316406
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": "R0"
+      }
+    },
+    {
+      "comment_id": "cmt_20e49f5836cd9c03",
+      "req_id": "263353/2.4.9#1",
+      "severity": "major",
+      "text": "Para 2.4.9 (spec p.29) requires Single-module efficiency at least 94 percent at full load. Submittal p.4 states \"Efficiency 97 % at full load\"; compliance could not be confirmed automatically (condition_mismatch). Reviewer to verify; vendor to clarify if needed.",
+      "spec_ref": {
+        "doc_id": "doc_80889b29aa4d617c",
+        "file_name": "UFGS-26-33-53.pdf",
+        "page": 29,
+        "paragraph_id": "2.4.9",
+        "quote": "Minimum Single-Module Efficiency: [94][_____] percent at full load kW",
+        "bbox": [
+          107.04000091552734,
+          488.44000244140625,
+          527.0400390625,
+          500.9300231933594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2033%2053.pdf",
+        "doc_revision": null
+      },
+      "evidence_ref": {
+        "doc_id": "doc_f0d3c0355435f052",
+        "file_name": "submittal.pdf",
+        "page": 4,
+        "paragraph_id": null,
+        "quote": "Efficiency 97 % at full load",
+        "bbox": [
+          60.0,
+          212.25,
+          461.0220031738281,
+          225.99000549316406
+        ],
+        "match_score": 100.0,
+        "url": null,
+        "doc_revision": "R0"
+      }
+    }
+  ],
+  "schedule_impact": {
+    "expected_resubmittal_cycles": 1,
+    "projected_approval_date": "2027-01-12",
+    "projected_delivery_date": "2027-10-29",
+    "float_days": 32,
+    "misses_order_by": false,
+    "at_risk": false,
+    "assumptions": [
+      "Stamp C (Revise and resubmit) -> 1 expected resubmittal cycle(s).",
+      "Review cycle 14 days; resubmittal prep 7 days; shipping 10 days (project context or defaults).",
+      "Submitted 2026-12-08 (project context).",
+      "Approval = submittal + 14 + 1 x (7 + 14) days = 2027-01-12; release for fabrication at approval.",
+      "Quoted lead time 40 weeks (280 days) after approval plus 10 days shipping -> delivery 2027-10-29.",
+      "Need on site 2027-11-30 -> float 32 days.",
+      "Order-by 2027-04-30: approval meets it."
+    ]
+  },
+  "security_flags": [],
+  "disclaimers": [
+    "SYNTHETIC document: a generated sample, not a real product or vendor.",
+    "Findings apply only to the cited document revision: submittal.pdf (revision R0). They say nothing about other revisions, options or products.",
+    "This is a recommendation. A qualified person must review and apply the stamp."
+  ],
+  "run": {
+    "run_id": "run_20261208T131651Z_71f6b6",
+    "started_at": "2026-12-08T13:16:51.479601Z",
+    "duration_ms": 68,
+    "mode": "replay",
+    "models": [
+      "qwen3:8b"
+    ],
+    "llm_calls": 8,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "replay_hits": 8,
+    "cost_usd": 0.0,
+    "prompt_versions": {
+      "check_extract": "1+p1",
+      "doc_identity": "1+p1",
+      "judge_adversarial": "1+p1",
+      "judge_checklist": "1+p1",
+      "judge_plain": "1+p1"
+    },
+    "warnings": []
+  }
+}

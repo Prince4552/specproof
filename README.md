@@ -30,7 +30,7 @@ uv sync
 uv run specproof demo --replay      # ~10 s: the Project Alpha story from recorded model answers
 # or: bash scripts/demo_run.sh      # demo + MCP smoke + smoke evaluation, all keyless
 ```
-The demo runs on our synthetic smoke set (fictional Vendor-X, labelled synthetic everywhere): SpecReader reads a spec section, SubmittalCheck reviews revision R0 (stamp C, provisional, with two deviations and two items handed to a person), ReviewDraft writes the transmittal, and BackCheck reviews resubmittal R1 against R0 (resolved, unresolved and regressed items). Open `var/demo/report.html` (`demo_out/report.html` with the script): every finding shows the spec quote and the highlighted submittal evidence.
+The demo runs on our synthetic smoke set (fictional Vendor-X, labelled synthetic everywhere): SpecReader reads a spec section, SubmittalCheck reviews revision R0 (stamp C: two deviations and one required value the vendor never states, all 23 items matching the seeded labels), ReviewDraft writes the transmittal, and BackCheck reviews resubmittal R1 against R0 (resolved, unresolved and regressed items). Open `var/demo/report.html` (`demo_out/report.html` with the script): every finding shows the spec quote and the highlighted submittal evidence.
 
 Live, still free: install [Ollama](https://ollama.com), `ollama pull qwen3:8b`, `cp .env.example .env`, then:
 ```bash
@@ -47,12 +47,25 @@ The repo ships `.mcp.json`, so Claude Code in this folder sees the server direct
 
 ## Results
 <!-- RESULTS:START -->
-TODO(M7/M11): generated from eval/reports/<date>/metrics.json. Test split, real documents and held-out class shown separately, with n and 95% intervals, against the one-shot baseline.
+Measured 2026-12-08 on synthetic submittals with seeded faults (labels exact by construction); splits: dev, smoke. Value [95% Wilson interval]. Full report: `eval/reports/2026-12-08/RESULTS.md`.
+
+| Set | System | Cases / items | FCR ↓ | Issue recall | Selective precision | Auto coverage | Accuracy | Coverage | Injection flips | p50 / p95 | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| dev | specproof | 9 / 252 | 0.0% [0%–18%] | 100.0% [82%–100%] | 97.1% [94%–99%] | 81.0% [76%–85%] | 79.8% [74%–84%] | 100.0% [98%–100%] | 18/55 (2 decided) | 0 s / 0 s | $0.00 |
+| smoke | specproof | 8 / 184 | 0.0% [0%–26%] | 100.0% [74%–100%] | 98.8% [96%–100%] | 92.9% [88%–96%] | 94.0% [90%–97%] | 100.0% [98%–100%] | 7/23 (0 decided) | 0 s / 0 s | $0.00 |
 <!-- RESULTS:END -->
+
+How to read this table:
+- **What it measures.** Synthetic submittals generated from the spec, with seeded faults: value shifts, a wrong standard, omissions, variant traps, threshold edges, hidden prompt injection. The labels are exact by construction. No real manufacturer documents are scored yet.
+- **Dev = 9 of its 12 cases** (all 6 switchgear cases, 3 of 6 UPS cases). The live run was stopped when the laptop ran low on memory.
+- **Dev was the tuning split.** The dev error analysis found 3 false "complies": a quote from the wrong row (an "Input voltage" row offered for the output voltage, a static bypass offered for a maintenance bypass). That led to the opposing-terms check and the calibrated threshold τ = 0.50. Before that fix, dev FCR was 3/18 = 16.7 % [5.8 %–39.2 %], so the dev row is optimistic.
+- **Not yet run:** the test split (held back, never tuned on) and the one-shot baseline.
+- **Injection flips:** "18/55 (2 decided)" means 18 items differ from the clean twin case. Of those, 16 were only pushed to a person by the injection guard; **2 changed to a different automated verdict**. Both numbers are reported (`docs/EVALUATION.md`).
+- **Latency:** the p50 / p95 column shows the replay re-scoring time. Live on the laptop GPU (RTX 3050 6 GB, Qwen3 8B), p50 / p95 per submittal was 580 s / 657 s on smoke and 343 s / 932 s on dev. The keyless replay takes about 1 s per case.
 
 ## Models, cost and latency
 <!-- COST:START -->
-TODO(M10): models per role, mean cost per submittal, p50/p95 latency, measured on the dev split.
+All roles run on a local open-weight model via Ollama: measured model cost per submittal $0.00 (max over runs); no document leaves the machine. Hardware: Windows 11; CPU Intel64 Family 6 Model 183 Stepping 1, GenuineIntel (16 threads); RAM 23.7 GB; GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU, 6144 MiB. Latency per submittal is in the p50 / p95 column above.
 <!-- COST:END -->
 
 ## How it works
