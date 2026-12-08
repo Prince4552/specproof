@@ -1,5 +1,7 @@
 """SpecProof command line. Milestones add commands here (see docs/BUILD_PLAN.md)."""
 
+from typing import Annotated
+
 import typer
 
 from specproof import __version__
@@ -129,6 +131,76 @@ def evidence(
     if out and ev.image_png_base64:
         Path(out).write_bytes(base64.b64decode(ev.image_png_base64))
         typer.echo(f"wrote {out}")
+
+
+@app.command("extract-reqs")
+def extract_reqs(
+    spec: str = typer.Argument(..., help="spec section PDF or DOCX"),
+    project: str = typer.Option("alpha", "--project"),
+    section: str | None = typer.Option(None, "--section", help='e.g. "26 23 00"'),
+    out: str | None = typer.Option(None, "--out", help="write the RequirementSet JSON here"),
+    no_overrides: bool = typer.Option(False, "--no-overrides", help="ignore project overrides"),
+) -> None:
+    """SpecReader: turn a spec section into verified, atomic requirements (JSON + Markdown)."""
+    import asyncio
+    from pathlib import Path
+
+    from specproof.llm.gateway import LLMGateway
+    from specproof.spec_reader.pipeline import extract_requirements
+    from specproof.spec_reader.review import to_markdown
+
+    gw = LLMGateway.from_settings()
+    rs = asyncio.run(
+        extract_requirements(
+            Path(spec),
+            gateway=gw,
+            project_id=project,
+            section=section,
+            apply_overrides=not no_overrides,
+        )
+    )
+    md = to_markdown(rs)
+    if out:
+        out_path = Path(out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(rs.model_dump_json(indent=2), encoding="utf-8")
+        out_path.with_suffix(".md").write_text(md, encoding="utf-8")
+        typer.echo(f"wrote {out_path} and {out_path.with_suffix('.md')}")
+    else:
+        typer.echo(rs.model_dump_json(indent=2))
+    typer.echo(md)
+
+
+@app.command("review-reqs")
+def review_reqs(
+    reqset: str = typer.Argument(..., help="RequirementSet JSON file or a stored reqset_id"),
+    out: str = typer.Option(..., "--out", help="eval/gold/<section>/requirements.gold.json"),
+    reject: Annotated[
+        list[str] | None, typer.Option("--reject", help="req_id to drop (repeatable)")
+    ] = None,
+) -> None:
+    """Curate a RequirementSet into a gold file (non-interactive; human spot check pending)."""
+    from pathlib import Path
+
+    from specproof.contracts import RequirementSet
+    from specproof.spec_reader.review import curate, write_gold
+    from specproof.store import default_store
+
+    reject = list(reject or [])
+    path = Path(reqset)
+    if path.exists():
+        rs = RequirementSet.model_validate_json(path.read_text(encoding="utf-8"))
+    else:
+        rs = default_store().load("reqsets", reqset, RequirementSet)
+    try:
+        curated = curate(rs, reject)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    written = write_gold(curated, Path(out), reject, reqset)
+    typer.echo(
+        f"wrote {written} ({len(curated.requirements)} kept, {len(reject)} rejected) "
+        f"and {written.parent / 'CURATION.md'}"
+    )
 
 
 if __name__ == "__main__":
