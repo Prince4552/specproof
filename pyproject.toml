@@ -68,4 +68,4 @@ mypy_path = "src"
 overrides = [
   { module = ["specproof.ingest.*", "specproof.security.*"], disallow_untyped_calls = false, warn_return_any = false },
 ]
-files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py", "src/specproof/llm", "src/specproof/ingest", "src/specproof/security", "src/specproof/vocab.py", "src/specproof/synth", "src/specproof/spec_reader", "src/specproof/check", "src/specproof/index", "src/specproof/schedule", "src/specproof/backcheck", "src/specproof/review", "src/specproof/eval"]
+files = ["src/specproof/contracts", "src/specproof/config.py", "src/specproof/store.py", "src/specproof/errors.py", "src/specproof/llm", "src/specproof/ingest", "src/specproof/security", "src/specproof/vocab.py", "src/specproof/synth", "src/specproof/spec_reader", "src/specproof/check", "src/specproof/index", "src/specproof/schedule", "src/specproof/backcheck", "src/specproof/review", "src/specproof/eval", "src/specproof/mcp_server", "src/specproof/report", "src/specproof/demo.py"]
