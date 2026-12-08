@@ -153,6 +153,85 @@ def evidence(
 
 
 @app.command()
+def demo(
+    replay: bool = typer.Option(False, "--replay", help="no model calls: recorded answers only"),
+    out: str = typer.Option("var/demo", "--out", help="folder for report.html and friends"),
+) -> None:
+    """The Project Alpha story on the smoke set: extract, check R0, draft review, back-check R1."""
+    import asyncio
+    import time
+    from pathlib import Path
+
+    from rich.console import Console
+    from rich.table import Table
+
+    from specproof.demo import run_demo
+    from specproof.errors import SpecProofError
+
+    console = Console()
+    t0 = time.perf_counter()
+    try:
+        res = asyncio.run(run_demo(Path(out), replay=replay))
+    except SpecProofError as exc:
+        console.print(f"[bold red]demo failed[/] {exc.code}: {exc.message}")
+        if exc.code == "E_REPLAY_MISS":
+            console.print("A recorded model answer is missing; record it or run without --replay.")
+        raise typer.Exit(code=1) from exc
+    table = Table(title="SpecProof demo: Project Alpha (smoke set)")
+    for col in ("Step", "Time", "LLM calls", "Cost", "Result"):
+        table.add_column(col)
+    for s in res.steps:
+        calls = "stub" if s.stub else (str(s.run.llm_calls) if s.run else "-")
+        cost = "stub" if s.stub else (f"${s.run.cost_usd:.2f}" if s.run else "-")
+        table.add_row(s.name, f"{s.seconds:.1f} s", calls, cost, s.detail)
+    console.print(table)
+    for note in res.notes:
+        console.print(f"[yellow]note[/] {note}")
+    console.print(
+        f"total {time.perf_counter() - t0:.1f} s, {res.llm_calls} LLM calls,"
+        f" cost ${res.cost_usd:.2f} (local model), mode {'replay' if replay else 'configured'}"
+    )
+    for f in res.files:
+        console.print(f"wrote {f}")
+    console.print("Every result is a recommendation; a person reviews and applies the stamp.")
+
+
+@app.command("mcp-smoke")
+def mcp_smoke(
+    full: bool | None = typer.Option(
+        None, "--full/--quick", help="also run the model-backed tools on the smoke set (replay)"
+    ),
+) -> None:
+    """Spawn the MCP server over stdio, list tools, check outputSchemas, call tools (no model)."""
+    import asyncio
+
+    from specproof.mcp_server.smoke import run_smoke
+
+    res = asyncio.run(run_smoke(full=full))
+    for name, passed, detail in res.checks:
+        typer.echo(f"{'PASS' if passed else 'FAIL'}  {name}" + (f"  ({detail})" if detail else ""))
+    typer.echo("mcp smoke: OK" if res.ok else "mcp smoke: FAILED")
+    if not res.ok:
+        raise typer.Exit(code=1)
+
+
+@app.command("serve-mcp")
+def serve_mcp(
+    http: bool = typer.Option(False, "--http", help="streamable HTTP on 127.0.0.1 (default stdio)"),
+    port: int = typer.Option(8765, "--port"),
+) -> None:
+    """Run the SpecProof MCP server (stdio by default; bearer token from SPECPROOF_MCP_TOKEN)."""
+    import logging
+    import sys
+
+    from specproof.mcp_server.server import serve
+
+    # stdout carries the MCP protocol in stdio mode: logs go to stderr only.
+    logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
+    serve(http=http, port=port)
+
+
+@app.command()
 def check(
     reqs: str = typer.Option(..., "--reqs", help="RequirementSet JSON file or stored reqset id"),
     submittal: str = typer.Option(..., "--submittal", help="submittal PDF or DOCX"),

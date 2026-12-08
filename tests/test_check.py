@@ -361,3 +361,22 @@ def test_project_context_and_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     assert report.schedule_impact is not None
     assert report.schedule_impact.projected_delivery_date is not None
     assert "| req_id | verdict |" in res.output
+
+
+def test_truncated_extraction_retries_with_more_room(tmp_path: Path) -> None:
+    from specproof.errors import ContractViolationError
+
+    resp = fake_responses()
+    good = resp["check_extract"]
+    budgets: list[int] = []
+
+    def truncated_once(req: Any, model: Any) -> Any:
+        budgets.append(req.max_tokens)
+        if len(budgets) == 1:
+            raise ContractViolationError("Invalid JSON: EOF while parsing a string")
+        return good(req, model) if callable(good) else good
+
+    resp["check_extract"] = truncated_once
+    report = run_check(tmp_path, FakeLLM(resp), build_submittal(tmp_path / "s.pdf"))
+    assert len(budgets) >= 2 and budgets[1] == min(4096, 2 * budgets[0])
+    assert "extraction_failed" not in by_req(report)[R_NOISE.req_id].flags

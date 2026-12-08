@@ -1,0 +1,12 @@
+{
+ "key": "ae4e62629190ad280f0f29d47a082befd93bd54dfffb51bec1f4f947a19f2211",
+ "prompt": "judge_plain",
+ "prompt_version": "1+p1",
+ "provider": "ollama",
+ "model": "qwen3:8b",
+ "output_json": "{\"votes\":[{\"req_id\":\"269901/2.3#5\",\"verdict\":\"complies\",\"page\":5,\"quote\":\"The display will show alarms and events in plain language.\",\"reason\":\"Document explicitly states plain language for alarms and events.\"}]}",
+ "input_tokens": 508,
+ "output_tokens": 67,
+ "latency_ms": 5319,
+ "created_at": "2026-12-08T09:45:00.558302Z"
+}

@@ -286,3 +286,33 @@ def test_live_smoke_against_ollama() -> None:
     answer, meta, found = run(run_smoke())
     assert answer.value == 65 and found
     assert meta.cost_usd == 0.0 and meta.output_tokens > 0
+
+
+def test_unusable_output_is_recorded_and_replayed_as_a_failure(tmp_path: Path) -> None:
+    def broken(req: Any, model: Any) -> Any:
+        raise ContractViolationError("Invalid JSON: EOF while parsing")
+
+    docs = [DocBlock("doc_x", 1, SMOKE_TEXT)]
+    gw = gateway(tmp_path, FakeLLM({"llm_smoke": broken}), LLMMode.AUTO)
+    with pytest.raises(ContractViolationError):
+        run(gw.parse("llm_smoke", SmokeAnswer, documents=docs))
+    replay = gateway(tmp_path, FakeLLM(), LLMMode.REPLAY)
+    with pytest.raises(ContractViolationError, match="EOF"):
+        run(replay.parse("llm_smoke", SmokeAnswer, documents=docs))
+
+
+def test_recorded_failure_is_retried_live_in_auto(tmp_path: Path) -> None:
+    def broken(req: Any, model: Any) -> Any:
+        raise ContractViolationError("Invalid JSON: EOF while parsing")
+
+    docs = [DocBlock("doc_x", 1, SMOKE_TEXT)]
+    with pytest.raises(ContractViolationError):
+        run(
+            gateway(tmp_path, FakeLLM({"llm_smoke": broken}), LLMMode.AUTO).parse(
+                "llm_smoke", SmokeAnswer, documents=docs
+            )
+        )
+    fixed = FakeLLM({"llm_smoke": smoke_answer()})
+    again = gateway(tmp_path, fixed, LLMMode.AUTO)
+    assert run(again.parse("llm_smoke", SmokeAnswer, documents=docs)) == smoke_answer()
+    assert len(fixed.calls) == 1

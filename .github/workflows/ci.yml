@@ -64,3 +64,18 @@ jobs:
       - run: uv run specproof export-schemas
       - name: Fail on stale schemas
         run: git add -N schemas/ && git diff --exit-code schemas/
+
+  demo:
+    # Keyless judge demo and MCP smoke: replay fixtures only, no model, no key.
+    runs-on: ubuntu-latest
+    env:
+      SPECPROOF_VAR_DIR: var-ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run specproof demo --replay --out var-ci/demo
+      - run: uv run specproof mcp-smoke

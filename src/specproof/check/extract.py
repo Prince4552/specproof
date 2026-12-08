@@ -17,7 +17,7 @@ from specproof.contracts import Requirement
 from specproof.contracts.llm_io import AttributeDraftBatch
 from specproof.errors import ContractViolationError
 from specproof.index.bm25 import Batch
-from specproof.llm import LLMGateway
+from specproof.llm import DocBlock, LLMGateway
 
 log = logging.getLogger(__name__)
 
@@ -47,6 +47,24 @@ def _req_view(r: Requirement) -> dict[str, str]:
     return {"req_id": r.req_id, "parameter": r.parameter, "text": " ".join(r.text.split())[:240]}
 
 
+async def _parse(
+    gateway: LLMGateway,
+    items: list[Requirement],
+    variant: str | None,
+    blocks: list[DocBlock],
+    role: str,
+    max_tokens: int,
+) -> AttributeDraftBatch:
+    return await gateway.parse(
+        "check_extract",
+        AttributeDraftBatch,
+        variables={"requirements": [_req_view(r) for r in items], "variant": variant},
+        documents=blocks,
+        role=role,
+        max_tokens=max_tokens,
+    )
+
+
 async def extract_batch(
     batch: Batch,
     reqs: dict[str, Requirement],
@@ -63,15 +81,16 @@ async def extract_batch(
     if not items or not blocks:
         return res
     role = "extract_strong" if batch.table_pages else "extract_fast"
+    budget = min(4096, 200 + OUT_TOKENS_PER_REQ * len(items))
     try:
-        out = await gateway.parse(
-            "check_extract",
-            AttributeDraftBatch,
-            variables={"requirements": [_req_view(r) for r in items], "variant": variant},
-            documents=blocks,
-            role=role,
-            max_tokens=min(4096, 200 + OUT_TOKENS_PER_REQ * len(items)),
-        )
+        try:
+            out = await _parse(gateway, items, variant, blocks, role, budget)
+        except ContractViolationError as exc:
+            if "EOF" not in str(exc) or budget >= 4096:
+                raise
+            # The output was cut off at the token budget: one more try with twice the room.
+            log.info("check_extract output truncated at %d tokens; retrying larger", budget)
+            out = await _parse(gateway, items, variant, blocks, role, min(4096, 2 * budget))
     except ContractViolationError as exc:
         # Unusable model output: these requirements go to a person, never to `missing`.
         log.warning("extraction batch failed (%s); %d requirements need review", exc, len(items))
