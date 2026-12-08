@@ -15,7 +15,7 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - **M7 done:** results PR #23 merged, tagged v0.7.0; CI on main green (lint, test, types, schemas, keyless demo + MCP smoke + smoke eval replay). README results, pitch docs (`docs/pitch/`), `scripts/demo_run.sh` on main.
 - **Live runs resumed 19:13 (user go-ahead):** dev 12/12, test 8/8, one-shot baseline on dev and test. Test (held back, run once): FCR 2/14 vs baseline 3/14; selective precision 96.2 % vs 88.1 %. Dev: 0/21 vs 10/21. Two test misses reported, not fixed.
 - **Earlier results (synthetic, seeded faults):** smoke 8 cases / 184 items: FCR 0/11, selective precision 98.8 %, auto 92.9 %. Dev 9/12 cases / 252 items (tuning split): FCR 0/18 after the fix (3/18 before), selective precision 97.1 %, auto 81 %, injection decided flips 2/55.
-- **Deadline plan:** 18:00–20:00 fixes and docs (now); after 20:00 fixes on request only; 23:59 submission.
+- **Deadline plan:** after 20:00 fixes on request only; 23:59 submission.
 
 ## Done
 - Kit: docs, Claude Code config, GitHub automation, data sources, contracts as code.

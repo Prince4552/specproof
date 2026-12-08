@@ -23,11 +23,11 @@ OrEqual (verified equivalents) and VendorMatrix (bid leveling) are designed and 
 - Built in parallel lanes with Claude Code, each milestone reviewed by an independent rules-reviewer agent before merge.
 
 ## Results (synthetic cases with seeded faults; labels exact by construction; same local model for both systems)
-- **Test split (held back, run once, 8 cases / 220 items):** SpecProof passed 2 of 14 seeded issues as "complies" (14.3 % [4–40 %]), the one-shot baseline 3 of 14. Selective precision was 96.2 % vs 88.1 %. The two misses were a negated value ("Other than 3-phase 4-wire") and a quote from the wrong row. We report them and did not fix them on test.
-- **Dev (our tuning split, 12 cases / 330 items):** 0/21 vs 10/21 for the baseline; selective precision 97.8 % vs 82.2 %. This is after a fix found by dev error analysis: 3/18 slipped through before, from a quote taken from the wrong row, e.g. "Input voltage" offered for the output voltage.
+- **Test split (held back, run once, 8 cases / 220 items):** SpecProof passed 2 of 14 seeded issues as "complies" (14.3 % [4–40 %]), the one-shot baseline 3 of 14. Selective precision was 96.2 % vs 88.1 % (on the 83 % vs 96 % of items each decides itself). On test the difference is one item and the intervals overlap; exact-verdict accuracy is lower than the baseline (80.5 % vs 84.1 %) because SpecProof sends 17 % of items to a person, and deviation recall is equal (8/14 each). The two misses were a negated value ("Other than 3-phase 4-wire") and a quote from the wrong row. We report them and did not fix them on test.
+- **Dev (our tuning split, 12 cases / 330 items):** 0/21 vs 10/21 for the baseline; selective precision 97.8 % vs 82.2 %. This is after a fix found by dev error analysis: 3/18 slipped through on the first 9 dev cases before, from a quote taken from the wrong row, e.g. "Input voltage" offered for the output voltage.
 - **Smoke (8 cases / 184 items):** 0/11; selective precision 98.8 %.
 - **Injection:** on test, 2/55 items changed to a different automated verdict. Every other difference went to a person.
-- **Weak spots:** no seeded omission was called "missing" (they go to a person as needs_review), and 4 compliant items were marked deviates on each of dev and test.
+- **Weak spots:** on dev, 0/7 seeded omissions were called "missing" (they go to a person as needs_review; test has none); compliant items marked deviates: 4 on dev and 4 on test, marked missing: 2 and 1.
 - **Speed and cost:** about 10 minutes per submittal live on a laptop GPU, $0. All numbers, intervals and the error analysis are in `eval/reports/2026-12-08/`.
 
 ## Challenges
