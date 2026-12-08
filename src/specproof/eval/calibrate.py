@@ -46,8 +46,14 @@ class Calibration(BaseModel):
 
 
 def raw_verdict(item: Item) -> str:
-    """The verdict before any threshold: the lean if it abstained, else the prediction."""
-    return item.lean or item.pred
+    """The verdict before any threshold: the lean if it abstained only for low confidence.
+
+    Findings held back for other reasons (e.g. `spec_ambiguous`) also carry a `lean:` flag,
+    but the pipeline never auto-decides them at any tau, so they stay needs_review.
+    """
+    if item.lean and "low_confidence" in item.flags:
+        return item.lean
+    return item.pred
 
 
 def at_tau(items: Sequence[Item], tau: float) -> list[Item]:

@@ -51,6 +51,8 @@ def run(
             date=date,
             tau=tau,
             tau_calibrated=calibrated,
+            final=final,
+            force_rerun=force_rerun,
         )
     )
     if set_name == "heldout":
@@ -91,6 +93,8 @@ def calibrate(
 
     if set_name != "dev":
         raise typer.BadParameter("calibration uses the dev split only")
+    if system != "specproof":
+        raise typer.BadParameter("tau is calibrated only on the full specproof system's runs")
     d = REPORTS / (date or date_cls.today().isoformat()) / "dev" / system.replace(":", "-")
     lines = (d / "items.jsonl").read_text(encoding="utf-8").splitlines()
     items = [Item.model_validate_json(x) for x in lines if x.strip()]
@@ -126,15 +130,33 @@ def report(
     console.print(f"[green]wrote[/green] {out}")
     if readme:
         sums = load_summaries(d)
+        sets = sorted({str(x.get("set")) for x in sums})
+        synthetic = all(x in ("smoke", "dev", "test") for x in sets)
+        origin = (
+            "synthetic submittals with seeded faults (labels exact by construction)"
+            if synthetic
+            else "synthetic submittals and real manufacturer documents (hand-verified labels)"
+        )
         res = (
-            f"Measured {d.name} on synthetic submittals with seeded faults (labels exact by "
-            f"construction). Value [95% Wilson interval]. Full report: `{out.as_posix()}`.\n\n"
+            f"Measured {d.name} on {origin}; splits: {', '.join(sets)}. "
+            f"Value [95% Wilson interval]. Full report: `{out.as_posix()}`.\n\n"
             + headline_table(sums)
         )
+        if not synthetic:
+            res += (
+                "\n\nFindings on manufacturer documents apply only to the cited document revision."
+            )
+        costs: list[float] = []
+        for x in sums:
+            m = x.get("metrics")
+            c = m.get("mean_cost_usd") if isinstance(m, dict) else None
+            if isinstance(c, int | float):
+                costs.append(float(c))
+        cost_txt = f"${max(costs):.2f}" if costs else "not measured"
         cost = (
-            f"All roles run on a local open-weight model via Ollama: **$0.00 per submittal**, "
-            f"no document leaves the machine. Hardware: {hw}. Latency per submittal is in the "
-            f"p50 / p95 column above (laptop GPU; most time is model output at ~10 tokens/s)."
+            f"All roles run on a local open-weight model via Ollama: measured model cost "
+            f"per submittal {cost_txt} (max over runs); no document leaves the machine. "
+            f"Hardware: {hw}. Latency per submittal is in the p50 / p95 column above."
         )
         update_readme(Path("README.md"), res, cost)
         console.print("[green]README blocks refreshed[/green]")

@@ -130,8 +130,10 @@ def macro_f1(items: Sequence[Item]) -> float | None:
 
 
 def issue_recall(items: Sequence[Item]) -> Proportion:
+    """Seeded issues caught. A requirement with no finding (a coverage gap or a failed case)
+    is never counted as caught, so gaps cannot raise recall."""
     issues = [i for i in items if i.gold in ISSUES]
-    return proportion(sum(i.pred in FLAGGED for i in issues), len(issues))
+    return proportion(sum(i.pred in FLAGGED and i.has_finding for i in issues), len(issues))
 
 
 def deviation_recall(items: Sequence[Item]) -> Proportion:

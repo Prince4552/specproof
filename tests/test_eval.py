@@ -31,7 +31,13 @@ FIXTURE_PDF = Path("tests/fixtures/pdf/table_variants.pdf")
 
 def item(gold: str, pred: str, conf: float | None = 0.9, lean: str | None = None) -> M.Item:
     return M.Item(
-        case_id="c", req_id=f"r{gold}{pred}", gold=gold, pred=pred, confidence=conf, lean=lean
+        case_id="c",
+        req_id=f"r{gold}{pred}",
+        gold=gold,
+        pred=pred,
+        confidence=conf,
+        lean=lean,
+        flags=["low_confidence", f"lean:{lean}"] if lean else [],
     )
 
 
@@ -189,3 +195,35 @@ def test_readme_block_replacement() -> None:
     new = replace_block(text, ("<!-- RESULTS:START -->", "<!-- RESULTS:END -->"), "new")
     assert "old" not in new and "new" in new and new.endswith("b")
     assert json.loads(json.dumps({"ok": True}))
+
+
+def test_sweep_keeps_spec_ambiguous_items_in_review() -> None:
+    def it(flags: list[str]) -> M.Item:
+        return M.Item(
+            case_id="c",
+            req_id="r",
+            gold="complies",
+            pred="needs_review",
+            confidence=0.9,
+            lean="complies",
+            flags=flags,
+        )
+
+    low, ambiguous = at_tau(
+        [it(["low_confidence", "lean:complies"]), it(["spec_ambiguous", "lean:complies"])], 0.5
+    )
+    assert low.pred == "complies"
+    assert ambiguous.pred == "needs_review"
+
+
+def test_missing_finding_is_never_a_caught_issue() -> None:
+    report = example_compliance_report()
+    gold = {"no/such#1": Verdict.DEVIATES.value}
+    items = M.items_from_report("c", report, gold)
+    assert items[0].has_finding is False and items[0].pred == "needs_review"
+    assert M.issue_recall(items).value == 0.0
+
+
+def test_run_eval_guards_heldout_itself(tmp_path: Path) -> None:
+    with pytest.raises(InvalidInputError, match="--final"):
+        asyncio.run(run_eval("heldout", datasets_dir=tmp_path, reports_dir=tmp_path))

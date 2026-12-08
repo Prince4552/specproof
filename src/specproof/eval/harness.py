@@ -192,10 +192,21 @@ async def run_eval(
     fresh: bool = False,
     tau: float | None = None,
     tau_calibrated: bool = False,
+    final: bool = False,
+    force_rerun: str | None = None,
 ) -> tuple[RunSummary, Path]:
-    """Run, save predictions, score, write metrics.json and RESULTS.md. Returns (summary, dir)."""
+    """Run, save predictions, score, write metrics.json and RESULTS.md. Returns (summary, dir).
+
+    The held-out split is guarded here, not only in the CLI: it needs `final=True` (and a
+    reason to run twice), and it never reuses saved predictions.
+    """
     if set_name not in SETS:
         raise InvalidInputError(f"unknown set {set_name!r}; use one of {', '.join(SETS)}")
+    if set_name == "heldout":
+        from specproof.eval.heldout import check_heldout
+
+        check_heldout(final, force_rerun)
+        fresh = True
     validate_system(system)
     date = date or date_cls.today().isoformat()
     case_dirs = iter_cases(datasets_dir / set_name)
