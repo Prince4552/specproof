@@ -137,3 +137,11 @@ def test_store_metadata_keeps_first_registration(tmp_path: Path) -> None:
 def test_raw_dir_when_data_dir_is_raw(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("SPECPROOF_DATA_DIR", str(tmp_path / "raw"))
     assert Settings(_env_file=None).raw_dir == tmp_path / "raw"  # type: ignore[call-arg]
+
+
+def test_settings_provider_is_case_insensitive(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SPECPROOF_PROVIDER", "Ollama")
+    monkeypatch.setenv("SPECPROOF_LLM_MODE", "Replay")
+    s = Settings(_env_file=None)  # type: ignore[call-arg]
+    assert s.provider == "ollama"
+    assert s.llm_mode.value == "replay"
