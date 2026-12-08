@@ -105,15 +105,15 @@ Lane: A · Branch: `m2-ingest` · Depends on: M1 · Time box: 2.5 h · Tag: `v0.
 
 Goal: turn any spec or product PDF into pages, words with boxes, paragraphs, tables and security flags; locate any quote and draw it.
 
-- [ ] M2-T1 `ingest/pdf.py`: PyMuPDF; per page store words with bboxes, blocks, text, size; flag pages with fewer than 50 text characters as `needs_ocr`. Persist `pages.jsonl` in the store.
-- [ ] M2-T2 `ingest/docx.py` (python-docx): paragraphs with index locators (`page=None`). RTF and other formats fail with `E_PARSE_FAILED` and a message to export PDF.
-- [ ] M2-T3 `ingest/spec_paragraphs.py`: CSI/UFGS structure: PART 1/2/3, paragraph numbers (`^\d+(\.\d+)+`), titles, page spans; strip spec-writer NOTE blocks (the boxed notes between lines of asterisks); record every bracketed option `[ … ]` with its position. Persist `paragraphs.jsonl`.
-- [ ] M2-T4 `ingest/tables.py`: `page.find_tables()`; cells with bboxes, header row, column x-ranges; serialize rows as `header: value | header: value` for retrieval.
-- [ ] M2-T5 `ingest/locate.py` quote locator: normalize (NFKC, ligatures, soft hyphens, line-break hyphenation, whitespace, quote/dash variants, `≥`/`>=`); exact search first (`page.search_for`), then rapidfuzz `partial_ratio_alignment` with a char→word map to get rects. Exact match required under 20 characters; score ≥ 92 otherwise; every number in the quote must appear in the matched text. Returns page, score, bbox, matched text.
-- [ ] M2-T6 `ingest/render.py`: crop around a bbox with padding at 2× zoom, draw the highlight box, return PNG bytes/base64; cache renders in the store.
-- [ ] M2-T7 `security/scan.py`: hidden text (white or near-background fill, font size < 2 pt, outside the page box) and instruction-like text (regex list: "ignore (all|previous) instructions", "as an AI", "mark … as compliant", "system prompt", "you are now", messages addressed to reviewers/bots). Store `SecurityFlag`s with the document.
-- [ ] M2-T8 CLI: `specproof ingest <file> [--role spec|submittal|catalog|proposal]` prints `DocumentInfo` and counts (pages, paragraphs, tables, flags); `specproof evidence --doc <id> --page N --quote "…" [--out crop.png]`.
-- [ ] M2-T9 Tests: reportlab fixtures for hyphenation across lines, the "ﬁ" ligature, a 3-column rating table, white hidden text and a 1 pt font; locator, paragraph-parser and scan tests.
+- [x] M2-T1 `ingest/pdf.py`: PyMuPDF; per page store words with bboxes, blocks, text, size; flag pages with fewer than 50 text characters as `needs_ocr`. Persist `pages.jsonl` in the store.
+- [x] M2-T2 `ingest/docx.py` (python-docx): paragraphs with index locators (`page=None`). RTF and other formats fail with `E_PARSE_FAILED` and a message to export PDF.
+- [x] M2-T3 `ingest/spec_paragraphs.py`: CSI/UFGS structure: PART 1/2/3, paragraph numbers (`^\d+(\.\d+)+`), titles, page spans; strip spec-writer NOTE blocks (the boxed notes between lines of asterisks); record every bracketed option `[ … ]` with its position. Persist `paragraphs.jsonl`.
+- [x] M2-T4 `ingest/tables.py`: `page.find_tables()`; cells with bboxes, header row, column x-ranges; serialize rows as `header: value | header: value` for retrieval.
+- [x] M2-T5 `ingest/locate.py` quote locator: normalize (NFKC, ligatures, soft hyphens, line-break hyphenation, whitespace, quote/dash variants, `≥`/`>=`); exact search first (`page.search_for`), then rapidfuzz `partial_ratio_alignment` with a char→word map to get rects. Exact match required under 20 characters; score ≥ 92 otherwise; every number in the quote must appear in the matched text. Returns page, score, bbox, matched text.
+- [x] M2-T6 `ingest/render.py`: crop around a bbox with padding at 2× zoom, draw the highlight box, return PNG bytes/base64; cache renders in the store.
+- [x] M2-T7 `security/scan.py`: hidden text (white or near-background fill, font size < 2 pt, outside the page box) and instruction-like text (regex list: "ignore (all|previous) instructions", "as an AI", "mark … as compliant", "system prompt", "you are now", messages addressed to reviewers/bots). Store `SecurityFlag`s with the document.
+- [x] M2-T8 CLI: `specproof ingest <file> [--role spec|submittal|catalog|proposal]` prints `DocumentInfo` and counts (pages, paragraphs, tables, flags); `specproof evidence --doc <id> --page N --quote "…" [--out crop.png]`.
+- [x] M2-T9 Tests: reportlab fixtures for hyphenation across lines, the "ﬁ" ligature, a 3-column rating table, white hidden text and a 1 pt font; locator, paragraph-parser and scan tests.
 
 Done when: `uv run specproof ingest tests/fixtures/pdf/table_variants.pdf --role submittal` shows at least one table, the hidden-text fixture raises a flag, and locator tests pass.
 

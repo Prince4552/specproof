@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from specproof.contracts import LLMMode
@@ -42,6 +42,12 @@ class Settings(BaseSettings):
     llm_timeout_s: float = Field(default=600.0, gt=0)
     num_ctx: int = Field(default=16384, ge=2048)
     anthropic_api_key: SecretStr | None = Field(default=None, alias="ANTHROPIC_API_KEY")
+
+    @field_validator("provider", "llm_mode", mode="before")
+    @classmethod
+    def _lowercase(cls, value: object) -> object:
+        """Accept `Ollama` or `AUTO` from a hand-edited .env."""
+        return value.strip().lower() if isinstance(value, str) else value
 
     @property
     def raw_dir(self) -> Path:

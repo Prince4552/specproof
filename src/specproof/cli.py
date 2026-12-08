@@ -74,5 +74,62 @@ def replay_export(
     typer.echo(f"exported {len(copied)} entries from {len(records)} calls to {dest}/")
 
 
+@app.command()
+def ingest(
+    file: str = typer.Argument(..., help="PDF or DOCX to ingest"),
+    role: str = typer.Option("submittal", help="spec | submittal | catalog | proposal | other"),
+    manufacturer: str | None = typer.Option(None, help="as printed, if known"),
+    product_family: str | None = typer.Option(None),
+    url: str | None = typer.Option(None),
+    force: bool = typer.Option(False, help="re-parse even if already stored"),
+) -> None:
+    """Ingest a document: pages, words with boxes, paragraphs (specs), tables, security flags."""
+    from pathlib import Path
+
+    from specproof.contracts import DocRole
+    from specproof.ingest.pipeline import ingest_bytes
+    from specproof.store import default_store
+
+    path = Path(file)
+    res = ingest_bytes(
+        default_store(),
+        path.read_bytes(),
+        path.name,
+        DocRole(role),
+        force=force,
+        manufacturer=manufacturer,
+        product_family=product_family,
+        url=url,
+    )
+    typer.echo(res.info.model_dump_json(indent=2))
+    typer.echo(
+        f"pages={res.pages} paragraphs={res.paragraphs} tables={res.tables} "
+        f"security_flags={res.flags} needs_ocr_pages={res.needs_ocr_pages}"
+    )
+    if res.spec:
+        typer.echo(f"spec section={res.spec.section} title={res.spec.title}")
+
+
+@app.command()
+def evidence(
+    doc: str = typer.Option(..., "--doc", help="doc_id"),
+    page: int = typer.Option(..., "--page"),
+    quote: str = typer.Option(..., "--quote"),
+    out: str | None = typer.Option(None, "--out", help="write the PNG crop here"),
+) -> None:
+    """Locate a quote on a page and (optionally) save the highlighted crop."""
+    import base64
+    from pathlib import Path
+
+    from specproof.ingest.evidence import get_evidence
+    from specproof.store import default_store
+
+    ev = get_evidence(default_store(), doc, page, quote=quote, render_image=out is not None)
+    typer.echo(f"page={ev.source.page} score={ev.source.match_score} bbox={ev.source.bbox}")
+    if out and ev.image_png_base64:
+        Path(out).write_bytes(base64.b64decode(ev.image_png_base64))
+        typer.echo(f"wrote {out}")
+
+
 if __name__ == "__main__":
     app()
