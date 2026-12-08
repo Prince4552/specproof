@@ -16,7 +16,6 @@ from specproof.check.verify import Verified
 from specproof.contracts import (
     DecidedBy,
     Finding,
-    Op,
     ProductAttribute,
     Requirement,
     SourceRef,
@@ -25,11 +24,9 @@ from specproof.contracts import (
 )
 from specproof.contracts.ids import stable_id
 from specproof.ingest.normalize import normalize_text
+from specproof.vocab import SALIENCE_FACTOR
 
 SPEC_AMBIGUITY = frozenset({"unresolved_bracket", "conflicting"})
-UNIT_FACTOR = {"explicit": 1.0, "header": 0.85, "none": 0.6}
-INJECTION_FACTOR = 0.5
-TEXT_OPS = frozenset({Op.ONE_OF, Op.CONTAINS_ALL, Op.EXISTS, Op.IS_TRUE})  # no unit involved
 
 
 @dataclass
@@ -61,7 +58,7 @@ def usable(items: list[Verified], variant: VariantContext) -> list[Verified]:
 
 def _variant_factor(variant: VariantContext) -> float:
     """v = 1.0: the variant is single, from input or a quoted cover sheet/BOM, or every variant
-    agrees (ambiguous cases never reach here). No heuristic resolution exists yet (v = 0.6)."""
+    agrees (disagreement is needs_review in `best`). No heuristic resolution exists (v = 0.6)."""
     return 1.0
 
 
@@ -71,14 +68,14 @@ def _security(
     c: float,
     factors: dict[str, float],
     flags: list[str],
-) -> float:
+) -> tuple[float, list[str]]:
+    """Security flag on an evidence page: confidence x 0.5 and `injection_nearby`."""
     flagged = ctx.flagged_pages()
     if any(s.page in flagged for s in evidence if s.page is not None):
-        factors["security"] = INJECTION_FACTOR
-        if "injection_nearby" not in flags:
-            flags.append("injection_nearby")
-        return c * INJECTION_FACTOR
-    return c
+        new_c, new_flags = _compat.security_adjust(c, flags)
+        factors["security"] = new_c / c if c else 0.0
+        return new_c, new_flags
+    return c, flags
 
 
 def decide_rule(
@@ -87,50 +84,21 @@ def decide_rule(
     """Deterministic comparison over the verified attributes of one requirement."""
     entry = ctx.vocab.get(req.parameter)
     cs = bool(entry and entry.condition_sensitive)
-    flags: list[str] = []
-    labels = {v.attr.variant_label for v in items if v.attr.variant_label}
-    if variant.resolved_variant is None and len(labels) > 1:
-        # Unresolved variant: decide only where every variant agrees (§4.5).
-        groups: dict[str, list[Verified]] = {}
-        for v in items:
-            groups.setdefault(v.attr.variant_label or "", []).append(v)
-        outcomes = []
-        for g in groups.values():
-            _attr, cmp = _compat.best(req, [v.attr for v in g], condition_sensitive=cs)
-            outcomes.append(cmp.verdict if cmp else Verdict.NEEDS_REVIEW)
-        if len(set(outcomes)) > 1:
-            return Decision(
-                Verdict.NEEDS_REVIEW,
-                DecidedBy.NONE,
-                0.5,
-                {"v": 0.0},
-                ["variant_ambiguous"],
-                None,
-                "The document lists several variants that give different results and the "
-                "proposed variant is not identified.",
-                [v.attr for v in items],
-                [v.attr.source for v in items],
-            )
-        flags.append("variants_agree")
     attrs = [v.attr for v in items]
-    attr, cmp = _compat.best(req, attrs, condition_sensitive=cs)
+    attr, cmp = _compat.best(req, attrs, condition_sensitive=cs, variant=variant.resolved_variant)
     if attr is None or cmp is None:
         return Decision(
             Verdict.NEEDS_REVIEW, DecidedBy.NONE, 0.5, {}, ["no_comparison"], None,
             "Evidence was found but could not be compared.", attrs, [a.source for a in attrs],
         )  # fmt: skip
-    chosen = next(v for v in items if v.attr is attr)
-    flags += [f for f in cmp.flags if f not in flags]
+    flags = list(dict.fromkeys(cmp.flags))
     c, factors = _compat.rule_confidence(
-        attr.source.match_score,
-        {**cmp.factors, "u": 1.0 if req.op in TEXT_OPS else UNIT_FACTOR[chosen.unit_source]},
-        variant_factor=_variant_factor(variant),
+        attr.source.match_score, cmp.factors, variant_factor=_variant_factor(variant)
     )
-    evidence = [attr.source] + [a.source for a in attrs if a is not attr]
-    c = _security([attr.source], ctx, c, factors, flags)
+    c, flags = _security([attr.source], ctx, c, factors, flags)
     verdict = cmp.verdict
     decided = DecidedBy.RULE if verdict != Verdict.NEEDS_REVIEW else DecidedBy.NONE
-    rationale = cmp.rule or f"Compared {req.parameter} by rule."
+    others = [a for a in attrs if a is not attr]
     return Decision(
         verdict,
         decided,
@@ -138,9 +106,9 @@ def decide_rule(
         factors,
         flags,
         cmp.rule,
-        rationale,
-        [attr] + [a for a in attrs if a is not attr],
-        evidence,
+        cmp.rule or f"Compared {req.parameter} by rule.",
+        [attr, *others],
+        [attr.source, *(a.source for a in others)],
     )
 
 
@@ -148,11 +116,10 @@ def decide_judge(req: Requirement, jr: JudgeResult, ctx: DocContext) -> Decision
     """3-vote majority; confidence 0.90 x agreement x q."""
     votes = ", ".join(f"{v.prompt.removeprefix('judge_')}={v.verdict.value}" for v in jr.votes)
     q = _compat.quote_factor(jr.best_match_score) if jr.evidence else 1.0
-    c, factors = _compat.judge_confidence(jr.agreement, q)
-    flags: list[str] = []
-    c = _security(jr.evidence, ctx, c, factors, flags)
+    c = _compat.judge_confidence(jr.agreement, q)
+    factors = {"agreement": jr.agreement, "quote": q}
+    c, flags = _security(jr.evidence, ctx, c, factors, [])
     verdict = jr.verdict
-    rationale = f"Model vote ({votes}); majority {verdict.value}."
     return Decision(
         verdict,
         DecidedBy.LLM if verdict != Verdict.NEEDS_REVIEW else DecidedBy.NONE,
@@ -160,19 +127,19 @@ def decide_judge(req: Requirement, jr: JudgeResult, ctx: DocContext) -> Decision
         factors,
         flags,
         None,
-        rationale,
+        f"Model vote ({votes}); majority {verdict.value}.",
         [],
         jr.evidence,
     )
 
 
-def decide_missing(req: Requirement, coverage: float, salience: float) -> Decision:
-    c, factors = _compat.missing_confidence(coverage, salience)
+def decide_missing(req: Requirement, coverage: float, salience: str) -> Decision:
+    c = _compat.missing_confidence(coverage, salience)
     return Decision(
         Verdict.MISSING,
         DecidedBy.RULE,
         c,
-        factors,
+        {"text_coverage": coverage, "salience": SALIENCE_FACTOR.get(salience, 0.8)},
         [],
         "retrieval and full-document term scan found nothing",
         f"The submittal does not state {req.parameter.replace('_', ' ')}: retrieval and a "

@@ -14,7 +14,6 @@ from specproof.check.context import DocContext
 from specproof.contracts import Requirement
 from specproof.ingest.locate import find_bounded
 from specproof.ingest.normalize import normalize_text
-from specproof.vocab import SALIENCE_FACTOR
 
 MAX_RESCAN_PAGES = 2
 _GENERIC_UNITS = {"v", "a", "w", "%", "m", "s", "h", "c", "f", "k"}
@@ -60,6 +59,7 @@ def text_coverage(ctx: DocContext) -> float:
     return good / len(pages)
 
 
-def salience(req: Requirement, ctx: DocContext) -> float:
+def salience(req: Requirement, ctx: DocContext) -> str:
+    """How often datasheets state the parameter: high / medium / low (medium if unknown)."""
     entry = ctx.vocab.get(req.parameter)
-    return SALIENCE_FACTOR[entry.salience] if entry else SALIENCE_FACTOR["medium"]
+    return entry.salience if entry else "medium"
