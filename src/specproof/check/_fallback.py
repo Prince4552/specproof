@@ -125,14 +125,15 @@ def compare(
     if not req.conditions and condition_sensitive and not attr.conditions:
         factors["k"] = 0.8
     v, tv = q.norm_value, tq.norm_value
-    ops = {
+    ops: dict[Op, bool] = {
         Op.GE: v >= tv, Op.GT: v > tv, Op.LE: v <= tv, Op.LT: v < tv, Op.EQ: v == tv,
         Op.BETWEEN: tq.norm_value_max is not None and tv <= v <= tq.norm_value_max,
         Op.SUPPORTS: (q.norm_value_max or v) >= tv and v <= tv,
     }  # fmt: skip
-    ok = ops.get(req.op)
-    if ok is None:
+    got = ops.get(req.op)
+    if got is None:
         return _review(f"op {req.op.value} not supported", "unsupported_op")
+    ok = bool(got)
     rule = f"{q.text} {'meets' if ok else 'fails'} {req.op.value} {t.text}"
     return Comparison(Verdict.COMPLIES if ok else Verdict.DEVIATES, rule, [], factors)
 

@@ -167,8 +167,8 @@ Goal: one finding per requirement, proven from both documents, decided by code w
 - [ ] M5-T9 `check/confidence.py`: factors and formula from `docs/ARCHITECTURE.md` §4.7; threshold τ from `config/calibration.yaml`; below τ → `needs_review`, keeping the original lean in the rationale.
 - [ ] M5-T10 `check/stamp.py` and comments: rules from ARCHITECTURE §4.9; comments cite paragraph and page; an optional `writer` polish pass may not add facts (a no-new-numbers check enforces it).
 - [ ] M5-T11 `schedule/impact.py`: formula from ARCHITECTURE §4.10 with every assumption written out; tests.
-- [ ] M5-T12 Report assembly: coverage invariant (test), disclaimers, security flags; persist; CLI `specproof check --reqs <id|file> --submittal <pdf> [--project alpha --package SWGR-480]` → JSON + Markdown.
-- [ ] M5-T13 Concurrency: asyncio with a `SPECPROOF_CONCURRENCY` semaphore; prompt caching of shared page context where the API supports it; log p50/p95 per run.
+- [x] M5-T12 Report assembly: coverage invariant (test), disclaimers, security flags; persist; CLI `specproof check --reqs <id|file> --submittal <pdf> [--project alpha --package SWGR-480]` → JSON + Markdown.
+- [x] M5-T13 Concurrency: asyncio with a `SPECPROOF_CONCURRENCY` semaphore; prompt caching of shared page context where the API supports it; log p50/p95 per run.
 
 Done when: a FakeLLM end-to-end test on a synthetic submittal catches every implemented fault type; units/compare/schedule tests pass; one live run on a real datasheet gives 100% coverage with cost and latency printed.
 

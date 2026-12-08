@@ -131,5 +131,61 @@ def evidence(
         typer.echo(f"wrote {out}")
 
 
+@app.command()
+def check(
+    reqs: str = typer.Option(..., "--reqs", help="RequirementSet JSON file or stored reqset id"),
+    submittal: str = typer.Option(..., "--submittal", help="submittal PDF or DOCX"),
+    project: str | None = typer.Option(None, "--project", help="project id, e.g. alpha"),
+    package: str | None = typer.Option(None, "--package", help="package id, e.g. SWGR-480"),
+    variant: str | None = typer.Option(None, "--variant", help="proposed model / rating"),
+    lead_time_weeks: float | None = typer.Option(None, "--lead-time-weeks"),
+    out: str | None = typer.Option(None, "--out", help="write the report JSON here"),
+) -> None:
+    """SubmittalCheck: one cited finding per requirement, stamp and schedule impact."""
+    import asyncio
+    from pathlib import Path
+
+    from specproof.check.pipeline import check_submittal
+    from specproof.check.project import load_project_context
+    from specproof.contracts import RequirementSet
+    from specproof.llm import LLMGateway
+    from specproof.store import default_store
+
+    path = Path(reqs)
+    if path.exists():
+        reqset = RequirementSet.model_validate_json(path.read_text(encoding="utf-8"))
+    else:
+        reqset = default_store().load("reqsets", reqs, RequirementSet)
+    ctx = load_project_context(project, package) if project else None
+    if ctx is not None and lead_time_weeks is not None:
+        ctx = ctx.model_copy(update={"quoted_lead_time_weeks": lead_time_weeks})
+    gateway = LLMGateway.from_settings()
+    report = asyncio.run(
+        check_submittal(
+            reqset, Path(submittal), gateway=gateway, project=ctx, proposed_variant=variant
+        )
+    )
+    text = report.model_dump_json(indent=2)
+    if out:
+        Path(out).write_text(text, encoding="utf-8")
+        typer.echo(f"wrote {out}")
+    else:
+        typer.echo(text)
+    typer.echo(f"\n# {report.report_id}\n\n{report.summary}\n")
+    typer.echo("| req_id | verdict | conf | page | rationale |\n|---|---|---|---|---|")
+    for f in report.findings:
+        page = f.evidence_refs[0].page if f.evidence_refs else ""
+        why = f.rationale.replace("|", "/")[:90]
+        typer.echo(f"| {f.req_id} | {f.verdict.value} | {f.confidence:.2f} | {page} | {why} |")
+    run = report.run
+    typer.echo(
+        f"\ncalls={run.llm_calls} replay_hits={run.replay_hits} tokens in/out="
+        f"{run.input_tokens}/{run.output_tokens} cost=${run.cost_usd:.4f} "
+        f"duration={run.duration_ms} ms"
+    )
+    for w in run.warnings:
+        typer.echo(f"note: {w}")
+
+
 if __name__ == "__main__":
     app()
