@@ -144,8 +144,8 @@ Goal: any CSI-style spec section becomes atomic, verified, categorized requireme
 - [x] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
 - [x] M4-T4 `prompts/spec_extract.md` → `RequirementDraftBatch`, 6–10 paragraphs per call, role `extract_strong`.
 - [x] M4-T5 Verification: the quote must be located inside the paragraph's page span; every number in `value_text` must appear in the quote; otherwise drop and count `dropped_unverified`. Parse units with pint into `Quantity` + `QuantityKind`.
-- [ ] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
-- [ ] M4-T7 Ambiguity flags: unresolved brackets; "as indicated / as shown / as scheduled"; references to drawings or other sections; conflicting duplicates.
+- [x] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
+- [x] M4-T7 Ambiguity flags: unresolved brackets; "as indicated / as shown / as scheduled"; references to drawings or other sections; conflicting duplicates.
 - [ ] M4-T8 CLI: `specproof extract-reqs <spec> --project alpha [--section "26 23 00"]` (JSON + Markdown table) and `specproof review-reqs <reqset_id>`, the **HUMAN** review tool (accept/edit/reject each requirement → `eval/gold/<section>/requirements.gold.json`).
 - [ ] M4-T9 Tests with FakeLLM: verified vs dropped drafts, overrides, ambiguity flags, PART tagging.
 
