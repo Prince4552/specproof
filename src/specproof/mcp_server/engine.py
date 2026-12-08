@@ -153,6 +153,13 @@ def fallback_draft(report: ComplianceReport, reviewer_name: str | None = None) -
     )
 
 
+class CheckTerms(BaseModel):
+    """The terms a report was checked under, so a back-check re-checks the resubmittal alike."""
+
+    project: ProjectContext | None = None
+    proposed_variant: str | None = None
+
+
 class Engine:
     """All tool logic, independent of the MCP transport (used by the server, demo and tests)."""
 
@@ -250,6 +257,8 @@ class Engine:
                 proposed_variant=proposed_variant,
             )
         self._save("reports", report.report_id, report)
+        terms = CheckTerms(project=project, proposed_variant=proposed_variant)
+        self._save("check_terms", report.report_id, terms)
         return report
 
     async def backcheck_submittal(self, inp: BackcheckInput) -> BackCheckReport:
@@ -262,7 +271,17 @@ class Engine:
         else:
             reqset = self.get_reqset(prior.reqset_id)
             info = self.resolve_document(inp.resubmittal, DocRole.SUBMITTAL)
-            current = await self.run_check(reqset, self.store.original_path(info.doc_id))
+            terms = (
+                self.store.load("check_terms", prior.report_id, CheckTerms)
+                if self.store.exists("check_terms", prior.report_id)
+                else CheckTerms()
+            )
+            current = await self.run_check(
+                reqset,
+                self.store.original_path(info.doc_id),
+                terms.project,
+                terms.proposed_variant,
+            )
             bc = fn(prior, current)
         self._save("backchecks", bc.backcheck_id, bc)
         return bc  # type: ignore[no-any-return]

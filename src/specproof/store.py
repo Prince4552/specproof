@@ -31,6 +31,7 @@ _RESERVED_META = {"doc_id", "sha256", "file_name", "role"}
 
 ARTIFACT_KINDS = (
     "reqsets",
+    "check_terms",
     "reports",
     "equivalents",
     "backchecks",
