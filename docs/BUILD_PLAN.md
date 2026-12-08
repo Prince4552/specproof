@@ -216,7 +216,7 @@ Goal: Amber (or any MCP client) can call every tool and get typed results; judge
 - [x] M8-T4 `specproof demo [--replay]`: the Project Alpha story end to end (extract → check R0 → draft review → find equivalents when the stamp is C/D or the schedule is at risk → back-check R1). Writes the HTML report and prints timing and cost. Falls back to the smoke set when real documents aren't downloaded, and says so.
 - [x] M8-T5 MCP configs: `.mcp.json` (project scope), `examples/mcp_configs/claude_desktop.json`, and a README section with `claude mcp add --transport stdio --scope project specproof -- uv --directory <absolute path> run specproof serve-mcp`.
 - [x] M8-T6 `mcp_server/smoke.py`: an MCP client that lists tools, checks each `outputSchema`, and calls every tool in replay mode on the smoke set. Add to CI.
-- [ ] M8-T7 `examples/amber_conductor.py`: a minimal "Amber" loop over MCP: check → if stamp C/D or at risk → find equivalents → draft review; logs every call with run ids.
+- [x] M8-T7 `examples/amber_conductor.py`: a minimal "Amber" loop over MCP: check → if stamp C/D or at risk → find equivalents → draft review; logs every call with run ids.
 
 Done when: `uv run specproof demo --replay` passes with no key; the MCP smoke job is green in CI; Claude Code or Claude Desktop can call `check_submittal` and receive structured output.
 
