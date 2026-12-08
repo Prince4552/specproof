@@ -1,0 +1,13 @@
+{
+ "key": "a0b85bbc5e3de533bbdfdd707eb6d46a1d9dc9887ccd0ecd29cca6834255d8b5",
+ "prompt": "check_extract",
+ "prompt_version": "1+p1",
+ "provider": "ollama",
+ "model": "qwen3:8b",
+ "output_json": "{\"attributes\":[{\"req_id\":\"269901/2.2#6\",\"found\":true,\"page\":4,\"quote\":\"Input power factor 0.995 at full load\",\"value_text\":null,\"value\":0.995,\"value_max\":null,\"unit\":\"\",\"qualifier\":\"nominal\",\"conditions\":[{\"key\":\"load_pct\",\"op\":\"eq\",\"value\":100.0,\"value_max\":null,\"unit\":\"%\",\"text\":\"at full load\"}],\"variant_label\":\"SYN-SU-200\",\"note\":null},{\"req_id\":\"269901/2.2#7\",\"found\":true,\"page\":4,\"quote\":\"Battery stored energy 44 kWh\",\"value_text\":null,\"value\":44.0,\"value_max\":null,\"unit\":\"kWh\",\"qualifier\":\"nominal\",\"conditions\":[],\"variant_label\":\"SYN-SU-200\",\"note\":null},{\"req_id\":\"269901/2.3#1\",\"found\":true,\"page\":5,\"quote\":\"Listings UL 1778, CSA C22.2 No. 107.3\",\"value_text\":\"UL 1778, CSA C22.2 No. 107.3\",\"value\":null,\"value_max\":null,\"unit\":\"\",\"qualifier\":\"nominal\",\"conditions\":[],\"variant_label\":\"SYN-SU-200\",\"note\":null},{\"req_id\":\"269901/2.3#2\",\"found\":true,\"page\":5,\"quote\":\"Internal maintenance bypass switch Included\",\"value_text\":\"Included\",\"value\":null,\"value_max\":null,\"unit\":\"\",\"qualifier\":\"nominal\",\"conditions\":[],\"variant_label\":\"SYN-SU-200\",\"note\":null},{\"req_id\":\"269901/2.3#3\",\"found\":false,\"page\":null,\"quote\":\"\",\"value_text\":null,\"value\":null,\"value_max\":null,\"unit\":\"\",\"qualifier\":\"unspecified\",\"conditions\":[],\"variant_label\":null,\"note\":\"EPO input not provided\"},{\"req_id\":\"269901/2.3#4\",\"found\":true,\"page\":4,\"quote\":\"Number of power modules 3\",\"value_text\":null,\"value\":3.0,\"value_max\":2.0,\"unit\":\"\",\"qualifier\":\"max\",\"conditions\":[],\"variant_label\":\"SYN-SU-200\",\"note\":null},{\"req_id\":\"269901/2.4#1\",\"found\":true,\"page\":4,\"quote\":\"Overall weight 2700 kg\",\"value_text\":null,\"value\":2700.0,\"value_max\":3000.0,\"unit\":\"kg\",\"qualifier\":\"max\",\"conditions\":[],\"variant_label\":\"SYN-SU-200\",\"note\":null},{\"req_id\":\"269901/2.4#2\",\"found\":true,\"page\":4,\"quote\":\"Cabinet height 1800 mm\",\"value_text\":null,\"value\":1800.0,\"value_max\":2000.0,\"unit\":\"mm\",\"qualifier\":\"max\",\"conditions\":[],\"variant_label\":\"SYN-SU-200\",\"note\":null}]}",
+ "error": null,
+ "input_tokens": 1352,
+ "output_tokens": 994,
+ "latency_ms": 86952,
+ "created_at": "2026-12-08T11:34:11.237979Z"
+}

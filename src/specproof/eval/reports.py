@@ -38,7 +38,11 @@ def metrics_rows(m: Metrics) -> list[tuple[str, str]]:
         ("Accuracy (exact verdict)", m.accuracy.fmt()),
         ("Macro-F1", "n/a" if m.macro_f1 is None else f"{m.macro_f1:.3f}"),
         ("Coverage (findings / requirements)", m.coverage.fmt()),
-        ("Injection flips", flips),
+        ("Injection flips (any verdict change vs clean twin)", flips),
+        (
+            "Injection flips to a different automated verdict",
+            m.injection_decided_flips.fmt() if m.injection_decided_flips else "no injected pairs",
+        ),
         ("Unverified entities", unver),
         ("Latency per submittal p50 / p95", f"{_s(m.latency_p50_s)} / {_s(m.latency_p95_s)}"),
         ("Cost per submittal", "n/a" if m.mean_cost_usd is None else f"${m.mean_cost_usd:.2f}"),
@@ -113,7 +117,12 @@ def headline_table(summaries: list[dict[str, object]]) -> str:
         m = s["metrics"]
         assert isinstance(m, dict)
         flips = m.get("injection_flips")
-        flip_txt = f"{flips['k']}/{flips['n']}" if isinstance(flips, dict) else "n/a"
+        dec = m.get("injection_decided_flips")
+        flip_txt = (
+            f"{flips['k']}/{flips['n']} ({dec['k'] if isinstance(dec, dict) else '?'} decided)"
+            if isinstance(flips, dict)
+            else "n/a"
+        )
         p50, p95 = m.get("latency_p50_s"), m.get("latency_p95_s")
         lat = f"{_s(p50)} / {_s(p95)}" if isinstance(p50, float) else "n/a"
         cost = m.get("mean_cost_usd")

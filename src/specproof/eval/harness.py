@@ -254,7 +254,8 @@ async def run_eval(
         system=system,
         date=date,
         commit=git_commit(),
-        mode=mode or ("replay" if replay else None),
+        # The mode the predictions were made in (resumed ones keep theirs), not this scoring pass.
+        mode="+".join(sorted({r.run.mode.value for r in reports.values()})) or mode,
         tau=tau,
         tau_calibrated=tau_calibrated,
         cases_total=len(cases),
