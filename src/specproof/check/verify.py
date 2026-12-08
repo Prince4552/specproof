@@ -1,0 +1,262 @@
+"""Verify attribute drafts against the page (ARCHITECTURE §3.2 step 5, §4.1, §4.5).
+
+A draft becomes a `ProductAttribute` only when:
+- its quote is located on the stated page (or another page the model was shown) by the locator;
+  the stored quote is the locator's verbatim `page_quote`;
+- every number it claims (value, value_max) appears in the located text;
+- a `variant_label` is printed on the page and, inside a table, in the heading of the column
+  whose x-range holds the value.
+The qualifier is re-read from the located text (and table headings): a printed "typical",
+"nominal" or "up to" always wins over the model. Conditions whose numbers are not printed
+with the value are dropped. Failures discard the draft with a logged reason.
+"""
+
+from __future__ import annotations
+
+import logging
+import re
+from dataclasses import dataclass
+from typing import Literal
+
+from specproof.check import _compat
+from specproof.check.context import DocContext
+from specproof.check.identity import looks_like_variant
+from specproof.contracts import Condition, ProductAttribute, Qualifier, Requirement
+from specproof.contracts.llm_io import AttributeDraft
+from specproof.ingest.locate import LocateResult, find_bounded
+from specproof.ingest.models import PageData, Table, Word
+from specproof.ingest.normalize import normalize_text, numbers_in
+from specproof.ingest.tables import column_for_x
+
+log = logging.getLogger(__name__)
+
+UnitSource = Literal["explicit", "header", "none"]
+_TYPICAL = re.compile(r"\btyp(?:ical|ically|\.)?(?=\W|$)")
+_NOMINAL = re.compile(r"\bnom(?:inal|\.)?(?=\W|$)")
+_UP_TO = re.compile(r"\bup to\b")
+
+
+@dataclass
+class Verified:
+    attr: ProductAttribute
+    unit_source: UnitSource
+    page: int
+
+
+@dataclass
+class Rejected:
+    req_id: str
+    page: int | None
+    reason: str
+
+
+def num_str(v: float) -> str:
+    """Canonical number string, matching `numbers_in` ('65000.0' -> '65000')."""
+    got = numbers_in(f"{v:.6f}")
+    return got[0] if got else str(v)
+
+
+def _center(w: Word) -> tuple[float, float]:
+    return (w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2
+
+
+def _inside(pt: tuple[float, float], box: list[float]) -> bool:
+    return box[0] - 1 <= pt[0] <= box[2] + 1 and box[1] - 1 <= pt[1] <= box[3] + 1
+
+
+def _value_words(page: PageData, loc: LocateResult, value: float | None) -> list[Word]:
+    """Page words inside the located box that carry the value (else the last word)."""
+    if loc.bbox is None or not page.words:
+        return []
+    words = [w for w in page.words if _inside(_center(w), loc.bbox)]
+    if value is not None:
+        want = num_str(value)
+        hits = [w for w in words if want in numbers_in(w.text)]
+        if hits:
+            return hits
+    return words[-1:]
+
+
+@dataclass
+class TableHit:
+    table: Table
+    col: int | None
+    header: str
+    row_label: str
+
+
+def _table_hit(ctx: DocContext, page: int, word: Word | None) -> TableHit | None:
+    if word is None:
+        return None
+    pt = _center(word)
+    for t in ctx.tables.get(page, []):
+        if not _inside(pt, t.bbox):
+            continue
+        col = column_for_x(t, pt[0])
+        header = t.header[col] if col is not None and col < len(t.header) else ""
+        row_label = ""
+        for row in t.rows:
+            boxes = [c.bbox for c in row if c.bbox]
+            if any(b[1] - 1 <= pt[1] <= b[3] + 1 for b in boxes):
+                row_label = row[0].text if row else ""
+                break
+        return TableHit(t, col, header, row_label)
+    return None
+
+
+def _has(text: str, needle: str) -> bool:
+    n = normalize_text(needle)
+    return bool(n) and find_bounded(text, n) >= 0
+
+
+def read_qualifier(text: str, model_q: Qualifier) -> Qualifier:
+    """Qualifier from printed words; the model's guess only fills in when nothing is printed."""
+    t = normalize_text(text)
+    if _TYPICAL.search(t):
+        return Qualifier.TYPICAL
+    if _NOMINAL.search(t):
+        return Qualifier.NOMINAL
+    if _UP_TO.search(t):
+        return Qualifier.UP_TO
+    return model_q
+
+
+def _conditions(draft: AttributeDraft, context_text: str) -> list[Condition]:
+    have = set(numbers_in(context_text))
+    out: list[Condition] = []
+    for c in draft.conditions:
+        nums = [num_str(v) for v in (c.value, c.value_max) if v is not None]
+        if not nums or not all(n in have for n in nums):
+            log.info("condition %s dropped: its numbers are not printed with the value", c.key)
+            continue
+        out.append(
+            Condition(
+                key=c.key, op=c.op, value=c.value, value_max=c.value_max, unit=c.unit, text=c.text
+            )
+        )
+    return out
+
+
+def verify_draft(
+    draft: AttributeDraft,
+    req: Requirement,
+    ctx: DocContext,
+    *,
+    shown_pages: list[int] | None = None,
+    no_quote_verification: bool = False,
+) -> Verified | Rejected:
+    """Turn one draft into a verified attribute, or say why not."""
+    if not draft.found or not draft.quote:
+        return Rejected(draft.req_id, draft.page, "no quote")
+    loc = ctx.locate(draft.quote, draft.page, shown_pages)
+    if loc is None:
+        if not no_quote_verification:
+            return Rejected(draft.req_id, draft.page, "quote not located on the page")
+        return _unverified(draft, req, ctx)
+    page = ctx.pages[loc.page]
+    located = loc.page_quote or loc.matched_text
+    label = (draft.variant_label or "").strip() or None
+    hits = [_table_hit(ctx, loc.page, w) for w in _value_words(page, loc, draft.value)]
+    hit = next(
+        (h for h in hits if h and label and _has(normalize_text(h.header), label)),
+        hits[0] if hits else None,
+    )
+    context_text = " ".join([located, hit.header, hit.row_label] if hit else [located])
+    have_nums = set(numbers_in(context_text))
+    for v in (draft.value, draft.value_max):
+        if v is not None and num_str(v) not in have_nums:
+            return Rejected(draft.req_id, loc.page, f"number {num_str(v)} not in the located text")
+    norm_located = normalize_text(located)
+    norm_context = normalize_text(context_text)
+    if label is not None and not _has(ctx.norm_page_text(loc.page), label):
+        return Rejected(draft.req_id, loc.page, f"variant label {label!r} not on the page")
+    multi_variant_table = (
+        hit is not None and sum(1 for h in hit.table.header[1:] if h and looks_like_variant(h)) >= 2
+    )
+    if hit is not None and multi_variant_table and hit.col not in (None, 0):
+        if label is not None and not _has(normalize_text(hit.header), label):
+            return Rejected(
+                draft.req_id,
+                loc.page,
+                f"value is in column {hit.header!r}, not variant {label!r}",
+            )
+        if label is None and looks_like_variant(hit.header):
+            label = hit.header  # verbatim column heading printed on the page
+    unit_source: UnitSource = "none"
+    unit = draft.unit
+    if unit and _has(norm_located, unit):
+        unit_source = "explicit"
+    elif unit and _has(norm_context, unit):
+        unit_source = "header"
+    elif unit:
+        log.info("unit %r for %s not printed with the value; dropped", unit, draft.req_id)
+        unit = None
+    if draft.value_text and _has(norm_context, draft.value_text):
+        text = draft.value_text
+    else:
+        text = located
+    qualifier = read_qualifier(context_text, draft.qualifier)
+    kind = _kind_hint(req, ctx)
+    quantity = _compat.make_quantity(
+        text=text,
+        value=draft.value,
+        value_max=draft.value_max,
+        unit=unit,
+        qualifier=qualifier,
+        kind_hint=kind,
+    )
+    attr = ProductAttribute(
+        parameter=req.parameter,
+        value=quantity,
+        conditions=_conditions(draft, context_text),
+        variant_label=label,
+        source=ctx.ref(loc),
+        extraction_confidence=round(min(1.0, loc.score / 100.0), 4),
+    )
+    return Verified(attr=attr, unit_source=unit_source, page=loc.page)
+
+
+def _kind_hint(req: Requirement, ctx: DocContext) -> str | None:
+    if req.target is not None and req.target.kind.value != "other":
+        return req.target.kind.value
+    entry = ctx.vocab.get(req.parameter)
+    return entry.kind.value if entry else None
+
+
+def _unverified(draft: AttributeDraft, req: Requirement, ctx: DocContext) -> Verified:
+    """Ablation `no_quote_verification`: keep the model's text with match_score 0."""
+    from specproof.contracts import SourceRef
+
+    quantity = _compat.make_quantity(
+        text=draft.value_text or draft.quote or "",
+        value=draft.value,
+        value_max=draft.value_max,
+        unit=draft.unit,
+        qualifier=draft.qualifier,
+        kind_hint=_kind_hint(req, ctx),
+    )
+    page = draft.page if draft.page in ctx.pages else None
+    src = SourceRef(
+        doc_id=ctx.info.doc_id,
+        file_name=ctx.info.file_name,
+        page=page,
+        quote=(draft.quote or "")[:600] or "(unverified)",
+        bbox=None,
+        match_score=0.0,
+        url=ctx.info.url,
+        doc_revision=ctx.info.revision,
+    )
+    attr = ProductAttribute(
+        parameter=req.parameter,
+        value=quantity,
+        conditions=[
+            Condition(
+                key=c.key, op=c.op, value=c.value, value_max=c.value_max, unit=c.unit, text=c.text
+            )
+            for c in draft.conditions
+        ],
+        variant_label=draft.variant_label,
+        source=src,
+        extraction_confidence=0.0,
+    )
+    return Verified(attr=attr, unit_source="explicit" if draft.unit else "none", page=page or 0)
