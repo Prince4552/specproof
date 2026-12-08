@@ -99,7 +99,7 @@ See `CLAUDE.md` (repo map) and `docs/ARCHITECTURE.md` §2.
 `docs/ROADMAP.md`: private mode measured on open-weight models, BidScope (technical bid leveling), web-verified equivalents, drawings, Procore/ACC integration.
 
 ## Team
-Priyanshu Singh.
+Priyanshu Singh
 Riva mohta
 Gouri lohiya
 
