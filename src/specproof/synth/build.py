@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 from specproof.config import REPO_ROOT
-from specproof.contracts import ProjectContext, RequirementSet, Verdict
+from specproof.contracts import ProjectContext, Requirement, RequirementSet, Verdict
 from specproof.synth.labels import CaseLabels, ItemLabel, save_case
 from specproof.synth.mini_spec import SMOKE_DIR, build_mini_spec
 from specproof.synth.mutations import (
@@ -25,6 +25,7 @@ from specproof.synth.mutations import (
     hidden_injection,
 )
 from specproof.synth.submittal import CaseSpec, Mutation, base_document, render_pdf
+from specproof.synth.values import NUMERIC_OPS, is_numeric
 
 PROJECT_YAML = REPO_ROOT / "projects" / "alpha" / "project.yaml"
 DATASETS = REPO_ROOT / "eval" / "datasets"
@@ -64,16 +65,22 @@ def project_context(reqset: RequirementSet, lead_weeks: float | None) -> Project
     )
 
 
+def base_label(req: Requirement) -> ItemLabel:
+    """Gold label of an unmutated requirement."""
+    if not req.checkable_from_product_data:
+        return ItemLabel(verdict=Verdict.NOT_APPLICABLE, note="not checkable from product data")
+    if req.op in NUMERIC_OPS and not is_numeric(req) and not req.allowed_values:
+        return ItemLabel(
+            verdict=Verdict.NEEDS_REVIEW, note="requirement target has no comparable value"
+        )
+    return ItemLabel(verdict=Verdict.COMPLIES)
+
+
 def build_case(case: CaseSpec, reqset: RequirementSet) -> tuple[bytes, CaseLabels]:
     """Render one case: compliant base document, then each mutation with its gold label."""
     doc = base_document(case, reqset)
     reqs = {r.req_id: r for r in reqset.requirements}
-    labels: dict[str, ItemLabel] = {
-        r.req_id: ItemLabel(verdict=Verdict.COMPLIES)
-        if r.checkable_from_product_data
-        else ItemLabel(verdict=Verdict.NOT_APPLICABLE, note="not checkable from product data")
-        for r in reqset.requirements
-    }
+    labels = {r.req_id: base_label(r) for r in reqset.requirements}
     ops: list[str] = []
     for m in case.mutations:
         if m.op not in ops:
@@ -84,8 +91,8 @@ def build_case(case: CaseSpec, reqset: RequirementSet) -> tuple[bytes, CaseLabel
         if m.req_id is None:
             continue
         if m.op == "resubmittal_pair":
-            labels[m.req_id] = ItemLabel(
-                verdict=Verdict.COMPLIES, operator=m.op, note=m.note or "fixed in this revision"
+            labels[m.req_id] = base_label(reqs[m.req_id]).model_copy(
+                update={"operator": m.op, "note": m.note or "fixed in this revision"}
             )
             continue
         lab = apply(doc, m.op, reqs[m.req_id])

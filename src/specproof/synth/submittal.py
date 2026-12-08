@@ -130,14 +130,16 @@ def compliant_value(req: Requirement) -> str:
     """Stated value that satisfies the requirement."""
     if is_numeric(req):
         return numeric_text(req, "pass")
-    if req.op == Op.ONE_OF and req.allowed_values:
-        return req.allowed_values[0]
     if req.op == Op.CONTAINS_ALL:
         return ", ".join(req.allowed_values)
+    if req.allowed_values and req.op not in (Op.EXISTS, Op.IS_TRUE, Op.QUALITATIVE):
+        return req.allowed_values[0]  # one_of, or a text eq
     if req.op == Op.IS_TRUE:
         return "Yes"
     if req.op == Op.QUALITATIVE:
         return "Yes, see product data"
+    if req.target is not None and req.op != Op.EXISTS:
+        return req.target.text  # a numeric op whose target has no parsed value: state it as written
     return "Included"
 
 

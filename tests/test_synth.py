@@ -230,3 +230,26 @@ def test_synth_build_cli(tmp_path: Path) -> None:
     assert "wrote 4 cases" in res.output
     plans = plan_cases(tiny_gold(), set_name="test", n=4, seed=23, reqset_path="x")
     assert [p.case_id for p in plans] == [f"test-999999-0{i}" for i in range(1, 5)]
+
+
+def test_builder_handles_odd_requirements(tmp_path: Path) -> None:
+    gold = tiny_gold()
+    odd = [
+        _req(7, Op.ONE_OF, text="Bus material: copper.", allowed_values=["copper"]),
+        _req(8, Op.GT, text="Spare ways: more than 2.", target=_q(2, None, QuantityKind.COUNT)),
+        _req(9, Op.GE, text="Bracing: as indicated.", target=Quantity(text="as indicated")),
+        _req(
+            10,
+            Op.LT,
+            text="Temperature rise: less than 65 degC.",
+            target=_q(65, "degC", QuantityKind.TEMPERATURE),
+        ),
+    ]
+    gold = gold.model_copy(update={"requirements": [*gold.requirements, *odd]})
+    path = tmp_path / "gold.json"
+    path.write_text(gold.model_dump_json(), encoding="utf-8")
+    for seed in range(5):
+        labels = build_from_gold(path, set_name="dev", out_dir=tmp_path / "ds", n=6, seed=seed)
+        for lab in labels:
+            assert len(lab.labels) == len(gold.requirements)
+            assert lab.labels["999999/2.1#9"].verdict in (Verdict.NEEDS_REVIEW, Verdict.MISSING)
