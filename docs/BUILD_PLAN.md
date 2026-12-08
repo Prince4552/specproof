@@ -139,15 +139,15 @@ Lane: A · Branch: `m4-spec-reader` · Depends on: M2, M3 (FakeLLM works before 
 
 Goal: any CSI-style spec section becomes atomic, verified, categorized requirements, with ambiguities surfaced.
 
-- [ ] M4-T1 `spec_reader/pipeline.py`: ingest → paragraphs → filter → batch → extract → verify → normalize → `RequirementSet`; persisted in the store.
-- [ ] M4-T2 Tagging: PART 2 → checkable; PART 1 product-data and quality paragraphs → `documentation`/`testing`, checkable when they define submittal content; PART 3 → `checkable_from_product_data=False` (listed, so reports show `not_applicable`).
-- [ ] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
-- [ ] M4-T4 `prompts/spec_extract.md` → `RequirementDraftBatch`, 6–10 paragraphs per call, role `extract_strong`.
-- [ ] M4-T5 Verification: the quote must be located inside the paragraph's page span; every number in `value_text` must appear in the quote; otherwise drop and count `dropped_unverified`. Parse units with pint into `Quantity` + `QuantityKind`.
-- [ ] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
-- [ ] M4-T7 Ambiguity flags: unresolved brackets; "as indicated / as shown / as scheduled"; references to drawings or other sections; conflicting duplicates.
-- [ ] M4-T8 CLI: `specproof extract-reqs <spec> --project alpha [--section "26 23 00"]` (JSON + Markdown table) and `specproof review-reqs <reqset_id>`, the **HUMAN** review tool (accept/edit/reject each requirement → `eval/gold/<section>/requirements.gold.json`).
-- [ ] M4-T9 Tests with FakeLLM: verified vs dropped drafts, overrides, ambiguity flags, PART tagging.
+- [x] M4-T1 `spec_reader/pipeline.py`: ingest → paragraphs → filter → batch → extract → verify → normalize → `RequirementSet`; persisted in the store.
+- [x] M4-T2 Tagging: PART 2 → checkable; PART 1 product-data and quality paragraphs → `documentation`/`testing`, checkable when they define submittal content; PART 3 → `checkable_from_product_data=False` (listed, so reports show `not_applicable`).
+- [x] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
+- [x] M4-T4 `prompts/spec_extract.md` → `RequirementDraftBatch`, 6–10 paragraphs per call, role `extract_strong`.
+- [x] M4-T5 Verification: the quote must be located inside the paragraph's page span; every number in `value_text` must appear in the quote; otherwise drop and count `dropped_unverified`. Parse units with pint into `Quantity` + `QuantityKind`.
+- [x] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
+- [x] M4-T7 Ambiguity flags: unresolved brackets; "as indicated / as shown / as scheduled"; references to drawings or other sections; conflicting duplicates.
+- [x] M4-T8 CLI: `specproof extract-reqs <spec> --project alpha [--section "26 23 00"]` (JSON + Markdown table) and `specproof review-reqs <reqset_id>`, the **HUMAN** review tool (accept/edit/reject each requirement → `eval/gold/<section>/requirements.gold.json`).
+- [x] M4-T9 Tests with FakeLLM: verified vs dropped drafts, overrides, ambiguity flags, PART tagging.
 
 Done when: on UFGS 26 23 00 (local, `data` marker) the set has at least 30 checkable requirements, 100% of quotes verified and the ambiguity list printed; CI tests green.
 

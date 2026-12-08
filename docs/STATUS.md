@@ -3,6 +3,7 @@
 Claude Code rewrites the top sections at the end of every milestone, before a session ends, and every ~2 hours (`/update-status`). A fresh session reads this first.
 
 ## Waiting on human
+- **Wrong tag `v0.5.0` (1 min, your OK needed).** At 14:52 IST the build agent pushed tag `v0.5.0` onto the M4 commit `00b261c` by mistake (the M5 merge had failed on a conflict). Deleting a tag needs your approval. Reply "re-point v0.5.0" and the agent deletes it and tags the real M5 merge; until then the M5 merge is tagged `v0.5.1`.
 - **Fix two placeholder paths in `.env` (2 min).** `.env` still has the template values `SPECPROOF_DATA_DIR=P:\absolute\path\to\specproof-shared\data` and a matching `SPECPROOF_VAR_DIR`. The downloads actually live in `data/raw/` inside the repo. Set `SPECPROOF_DATA_DIR=data` and `SPECPROOF_VAR_DIR=var` (or delete both lines; those are the defaults). Until then the build agent passes the right paths as shell variables. (Your `SPECPROOF_PROVIDER=Ollama` now works: settings accept any case.)
 - **Manual downloads (optional, 10 min).** `data/manifest.lock.json` lists 4 FAILED (HTTP 403) and 3 MANUAL_NEEDED documents (Eaton 93PM specs, Schneider Galaxy, Cat C175-16 for held-out). Save them by hand into `data/raw/manual/` with the file names in the manifest, then run `uv run specproof register-manual` (available once M6 merges). Not needed for the demo or the smoke/dev evals.
 - **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
