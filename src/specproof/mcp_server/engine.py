@@ -68,10 +68,15 @@ CUT_TOOLS = ("find_equivalents", "compare_vendors")
 def _lazy(module: str, attr: str) -> Callable[..., Any] | None:
     """Import `module.attr`, or None when that lane has not merged yet."""
     try:
-        fn = getattr(importlib.import_module(module), attr)
-    except (ImportError, AttributeError) as exc:
-        log.info("pipeline %s.%s not available: %s", module, attr, exc)
-        return None
+        mod = importlib.import_module(module)
+    except ModuleNotFoundError as exc:
+        # Only "this lane's module does not exist" means not merged; a broken import inside
+        # a real pipeline must fail loudly, never turn into example output.
+        if exc.name and module.startswith(exc.name):
+            log.info("pipeline %s not available: %s", module, exc)
+            return None
+        raise
+    fn = getattr(mod, attr, None)
     return fn if callable(fn) else None
 
 
@@ -82,6 +87,29 @@ def _stub_warning(name: str) -> str:
 def _mark_stub(obj: Any, name: str) -> Any:
     run = obj.run.model_copy(update={"warnings": [*obj.run.warnings, _stub_warning(name)]})
     return obj.model_copy(update={"run": run})
+
+
+STUB_BANNER = (
+    "> **STUB: synthetic contract example, not a review of your submittal.** A pipeline this "
+    "result depends on is not available in this build."
+)
+
+
+def is_stub(report: ComplianceReport) -> bool:
+    """True when the report (or anything it came from) is a synthetic stand-in."""
+    return any(w.startswith("stub:") for w in report.run.warnings)
+
+
+def label_stub_draft(report: ComplianceReport, draft: ReviewDraft) -> ReviewDraft:
+    """Carry the stub label and the report's disclaimers into the transmittal."""
+    if not is_stub(report):
+        return draft
+    from specproof.report.common import all_disclaimers
+
+    nl = "\n"
+    notes = nl.join(f"- {d}" for d in all_disclaimers(report))
+    text = f"{STUB_BANNER}{nl}{nl}{draft.transmittal_markdown}{nl}### Notes{nl}{notes}{nl}"
+    return draft.model_copy(update={"transmittal_markdown": text})
 
 
 def fallback_draft(report: ComplianceReport, reviewer_name: str | None = None) -> ReviewDraft:
@@ -260,6 +288,7 @@ class Engine:
             if fn is None
             else fn(report, reviewer_name=inp.reviewer_name)
         )
+        draft = label_stub_draft(report, draft)
         self._save("drafts", draft.draft_id, draft)
         return draft
 

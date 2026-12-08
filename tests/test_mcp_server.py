@@ -54,7 +54,12 @@ async def test_server_info(store: Store) -> None:
     assert "check_submittal" in r.structured_content["tools"]
 
 
-async def test_stub_path_marks_warning_and_stores_report(store: Store) -> None:
+async def test_stub_path_marks_warning_and_stores_report(
+    store: Store, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import specproof.mcp_server.engine as engine
+
+    monkeypatch.setattr(engine, "_lazy", lambda module, attr: None)  # force the stub path
     r = await _call(
         store,
         "check_submittal",
@@ -68,6 +73,7 @@ async def test_stub_path_marks_warning_and_stores_report(store: Store) -> None:
     d = await _call(store, "draft_review", {"request": {"report_id": sc["report_id"]}})
     assert d.structured_content["requires_human_approval"] is True
     assert "DRAFT" in d.structured_content["transmittal_markdown"]
+    assert "STUB" in d.structured_content["transmittal_markdown"]
 
 
 async def test_errors_are_errorinfo_json(store: Store) -> None:
