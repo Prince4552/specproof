@@ -36,7 +36,7 @@ class SmokeResult:
 
 
 def _pdf(path: Path) -> None:
-    from reportlab.pdfgen import canvas
+    from reportlab.pdfgen import canvas  # type: ignore[import-untyped]
 
     c = canvas.Canvas(str(path))
     c.drawString(72, 700, "SMOKE TEST DOCUMENT (synthetic). Rated voltage: 480 V.")
