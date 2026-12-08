@@ -90,7 +90,20 @@ def git_commit(short: bool = True) -> str | None:
         out = subprocess.run(args, capture_output=True, text=True, timeout=10, check=False)
     except (OSError, subprocess.SubprocessError):
         return None
-    return out.stdout.strip() or None
+    sha = out.stdout.strip() or None
+    if sha is None:
+        return None
+    try:  # uncommitted changes to code or config mean the commit alone does not reproduce it
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", "src", "config"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        dirty = ""
+    return f"{sha}-dirty" if dirty else sha
 
 
 def load_case_input(case_dir: Path, repo_root: Path, cache: dict[str, RequirementSet]) -> CaseInput:
@@ -258,7 +271,7 @@ async def run_eval(
         mode="+".join(sorted({r.run.mode.value for r in reports.values()})) or mode,
         tau=tau,
         tau_calibrated=tau_calibrated,
-        cases_total=len(cases),
+        cases_total=len(case_dirs),
         cases_run=ran,
         cases_resumed=resumed,
         failed_cases=failed,

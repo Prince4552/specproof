@@ -104,11 +104,11 @@ def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
+def _words(text: str) -> frozenset[str]:
+    return frozenset(re.findall(r"[a-z0-9]+", text.casefold()))
+
+
 @lru_cache(maxsize=4)
-def _words(text: str) -> set[str]:
-    return set(re.findall(r"[a-z0-9]+", text.casefold()))
-
-
 def load_vocab(path: Path = VOCAB_PATH) -> Vocab:
     """Load the parameter vocabulary."""
     return Vocab.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))

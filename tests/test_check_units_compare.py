@@ -312,3 +312,8 @@ def test_unitless_count_and_ratio_need_no_unit() -> None:
     assert pf.verdict == Verdict.COMPLIES and "no_unit" not in pf.flags
     # an untyped bare number still carries the no_unit doubt
     assert "no_unit" in compare(req("p", Op.GE, "2"), attr("p", "3")).flags
+
+
+def test_injection_nearby_always_needs_review() -> None:
+    v, flags = apply_threshold(Verdict.COMPLIES, 0.99, 0.10, ["injection_nearby"])
+    assert v == Verdict.NEEDS_REVIEW and "lean:complies" in flags
