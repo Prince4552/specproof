@@ -10,7 +10,7 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
 
 ## Now
-- **Updated:** 2026-12-08 22:25 IST.
+- **Updated:** 2026-12-08 22:20 IST.
 - **main:** M8 merged (#22, v0.8.0); keyless `demo --replay`, MCP smoke and smoke eval replay green in CI.
 - **M7 done:** results PR #23 merged, tagged v0.7.0; CI on main green (lint, test, types, schemas, keyless demo + MCP smoke + smoke eval replay). README results, pitch docs (`docs/pitch/`), `scripts/demo_run.sh` on main.
 - **Live runs resumed 19:13 (user go-ahead):** dev 12/12, test 8/8, one-shot baseline on dev and test. Test (held back, run once): FCR 2/14 vs baseline 3/14; selective precision 96.2 % vs 88.1 %. Dev: 0/21 vs 10/21. Two test misses reported, not fixed.
