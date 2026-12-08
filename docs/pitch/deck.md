@@ -27,13 +27,17 @@ Stamp C · 23/23 requirements accounted for, every verdict matching the seeded l
 ## 6. Trust
 - Coverage: one finding per requirement, 0 unaccounted (enforced by a test).
 - Smoke (8 cases, 184 items): false "complies" on seeded issues **0/11** [0–26 %]; selective precision 98.8 % [96–100 %]; 92.9 % auto-decided.
-- Dev (9 cases, 252 items; the tuning split): false "complies" **0/18** [0–18 %] after the fix that dev error analysis led to (3/18 before); selective precision 97.1 % [94–99 %].
+- Test (8 cases, 220 items, held back): false "complies" **2/14** [4–40 %]; selective precision 96.2 % [92–98 %].
+- Dev (12 cases, 330 items; the tuning split): false "complies" **0/21** after the fix that dev error analysis led to (3/18 before); selective precision 97.8 %.
 - Weak spots on dev: seeded omissions went to a person instead of being called missing (0/6 `missing`), and 4 compliant items were marked deviates.
 - Prompt injection: on smoke 0/23 items changed to a different automated verdict (7 pushed to a person); on dev 2/55 changed (both toward the correct answer), and 16 went to needs_review (11 flagged by the injection guard). Both "any change" and "decided" numbers are published.
 - Calibrated abstention: τ = 0.50 chosen on dev only by the pre-set rule (curve on slide).
 
 ## 7. Results
-Headline table from the README (smoke and dev rows, n and intervals) plus the honest caveats: dev was tuned on, test and the one-shot baseline are not yet run, everything is synthetic.
+Headline table from the README, same local model for both systems, synthetic cases:
+- **Test (held back, run once):** SpecProof passes 2/14 seeded issues as complies vs 3/14 for the one-shot baseline; selective precision 96.2 % vs 88.1 %.
+- **Dev (tuning split):** 0/21 vs 10/21; 97.8 % vs 82.2 %.
+- The two test misses (a negated value, a quote from the wrong row) are shown, not fixed.
 
 ## 8. Build quality
 `uv run specproof demo --replay`: keyless, ~10 s, green in CI · typed MCP tools (`outputSchema` + `structuredContent`) · every model call through one gateway with record/replay, audit log and cost meter · $0 per submittal on a local open-weight model; no document leaves the machine.
