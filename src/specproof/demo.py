@@ -219,7 +219,7 @@ async def run_demo(
                 f"BackCheck: {r1_lab.case_id} (R1) vs R0",
                 time.perf_counter() - t,
                 f"stamp {bc.stamp_recommendation.value}, {bc.counts}{_stub_note(bc.run)}",
-                bc.run,
+                current.run,  # the R1 check made the model calls
             )
         )
         res.files.append(_write(out_dir / "backcheck.md", render_backcheck_markdown(bc)))
