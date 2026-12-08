@@ -6,7 +6,7 @@ parameters:
   - {name: phases_wires, kind: text, salience: high, synonyms: [phase, wire, phases, configuration]}
   - {name: rated_kva, kind: apparent_power, salience: high, synonyms: [kva rating, rated power, apparent power, power rating, capacity]}
   - {name: rated_kw, kind: real_power, salience: high, synonyms: [kw rating, real power, active power]}
-  - {name: short_circuit_rating, kind: current, salience: high, synonyms: [short circuit current rating, sccr, withstand rating, interrupting rating, short-time rating, bracing]}
+  - {name: short_circuit_rating, kind: current, salience: high, synonyms: [short circuit current rating, sccr, withstand rating, short-time rating, bracing]}
   - {name: main_bus_ampacity, kind: current, salience: high, synonyms: [bus rating, main bus, continuous current, ampacity]}
   - {name: bus_material, kind: text, salience: medium, synonyms: [bus bar material, conductor material, copper, aluminum]}
   - {name: efficiency, kind: ratio, salience: high, condition_sensitive: true, synonyms: [ac-ac efficiency, double conversion efficiency, online efficiency]}
@@ -14,7 +14,7 @@ parameters:
   - {name: output_power_factor, kind: ratio, salience: high, synonyms: [output pf, rated power factor]}
   - {name: input_current_thd, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [input thd, current distortion, input harmonic distortion, ithd]}
   - {name: output_voltage_thd, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [output thd, voltage distortion, vthd]}
-  - {name: battery_runtime, kind: time, salience: medium, condition_sensitive: true, synonyms: [runtime, backup time, autonomy, battery time]}
+  - {name: battery_runtime, kind: time, salience: medium, condition_sensitive: true, synonyms: [runtime, backup time, autonomy, battery time, discharge time, battery discharge time, reserve time]}
   - {name: overload_capacity, kind: ratio, salience: medium, synonyms: [overload, overload rating]}
   - {name: audible_noise, kind: sound_level, salience: medium, synonyms: [sound level, noise level, acoustic noise, dba]}
   - {name: operating_temperature, kind: temperature, salience: medium, synonyms: [ambient temperature, operating ambient, ambient]}
@@ -25,3 +25,18 @@ parameters:
   - {name: arc_resistance, kind: text, salience: medium, synonyms: [arc resistant, arc-resistant, ieee c37.20.7]}
   - {name: weight, kind: mass, salience: low, synonyms: [mass, shipping weight]}
   - {name: dimensions, kind: length, salience: low, synonyms: [height, width, depth, footprint]}
+  # Added in M4 (SpecReader normalization): generic terms only.
+  - {name: neutral_bus_rating, kind: ratio, salience: medium, synonyms: [neutral bus, neutral rating, neutral bus rating]}
+  - {name: ground_bus, kind: text, salience: low, synonyms: [ground bus, grounding bus]}
+  - {name: insulating_barrier, kind: length, salience: low, synonyms: [insulating barriers, barrier thickness]}
+  - {name: interrupting_rating, kind: current, salience: high, synonyms: [interrupting capacity, breaker interrupting rating, aic]}
+  - {name: breaker_type, kind: text, salience: high, synonyms: [circuit breaker type, protective device, power circuit breaker]}
+  - {name: control_voltage, kind: voltage, salience: medium, synonyms: [control power, control power voltage]}
+  - {name: communication_protocol, kind: text, salience: medium, synonyms: [communications, protocol, network interface]}
+  - {name: voltage_regulation, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [output voltage regulation, steady state voltage regulation]}
+  - {name: frequency_regulation, kind: ratio, salience: medium, synonyms: [output frequency regulation]}
+  - {name: voltage_transient, kind: ratio, salience: medium, condition_sensitive: true, synonyms: [transient voltage, voltage transients, transient response]}
+  - {name: static_switch_rating, kind: current, salience: medium, synonyms: [static switch, static bypass rating]}
+  - {name: seismic_qualification, kind: text, salience: medium, synonyms: [seismic, seismic certification, seismic rating]}
+  - {name: paint_finish, kind: text, salience: low, synonyms: [paint, finish, paint color, coating]}
+  - {name: nameplate, kind: text, salience: low, synonyms: [nameplates, manufacturer nameplate]}

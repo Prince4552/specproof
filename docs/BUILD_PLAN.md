@@ -139,15 +139,15 @@ Lane: A · Branch: `m4-spec-reader` · Depends on: M2, M3 (FakeLLM works before 
 
 Goal: any CSI-style spec section becomes atomic, verified, categorized requirements, with ambiguities surfaced.
 
-- [ ] M4-T1 `spec_reader/pipeline.py`: ingest → paragraphs → filter → batch → extract → verify → normalize → `RequirementSet`; persisted in the store.
-- [ ] M4-T2 Tagging: PART 2 → checkable; PART 1 product-data and quality paragraphs → `documentation`/`testing`, checkable when they define submittal content; PART 3 → `checkable_from_product_data=False` (listed, so reports show `not_applicable`).
-- [ ] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
-- [ ] M4-T4 `prompts/spec_extract.md` → `RequirementDraftBatch`, 6–10 paragraphs per call, role `extract_strong`.
-- [ ] M4-T5 Verification: the quote must be located inside the paragraph's page span; every number in `value_text` must appear in the quote; otherwise drop and count `dropped_unverified`. Parse units with pint into `Quantity` + `QuantityKind`.
-- [ ] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
-- [ ] M4-T7 Ambiguity flags: unresolved brackets; "as indicated / as shown / as scheduled"; references to drawings or other sections; conflicting duplicates.
-- [ ] M4-T8 CLI: `specproof extract-reqs <spec> --project alpha [--section "26 23 00"]` (JSON + Markdown table) and `specproof review-reqs <reqset_id>`, the **HUMAN** review tool (accept/edit/reject each requirement → `eval/gold/<section>/requirements.gold.json`).
-- [ ] M4-T9 Tests with FakeLLM: verified vs dropped drafts, overrides, ambiguity flags, PART tagging.
+- [x] M4-T1 `spec_reader/pipeline.py`: ingest → paragraphs → filter → batch → extract → verify → normalize → `RequirementSet`; persisted in the store.
+- [x] M4-T2 Tagging: PART 2 → checkable; PART 1 product-data and quality paragraphs → `documentation`/`testing`, checkable when they define submittal content; PART 3 → `checkable_from_product_data=False` (listed, so reports show `not_applicable`).
+- [x] M4-T3 Overrides: apply `projects/<id>/spec_overrides.yaml` only when `status: approved` (otherwise warn and flag brackets); record each substitution in `overrides_applied`.
+- [x] M4-T4 `prompts/spec_extract.md` → `RequirementDraftBatch`, 6–10 paragraphs per call, role `extract_strong`.
+- [x] M4-T5 Verification: the quote must be located inside the paragraph's page span; every number in `value_text` must appear in the quote; otherwise drop and count `dropped_unverified`. Parse units with pint into `Quantity` + `QuantityKind`.
+- [x] M4-T6 Normalization: create `config/vocab/electrical.yaml` (generic parameter names, synonyms, expected kind, datasheet salience high/medium/low) and `config/severity.yaml` (category/parameter patterns → severity). Split compound requirements into atomic ones sharing the source quote.
+- [x] M4-T7 Ambiguity flags: unresolved brackets; "as indicated / as shown / as scheduled"; references to drawings or other sections; conflicting duplicates.
+- [x] M4-T8 CLI: `specproof extract-reqs <spec> --project alpha [--section "26 23 00"]` (JSON + Markdown table) and `specproof review-reqs <reqset_id>`, the **HUMAN** review tool (accept/edit/reject each requirement → `eval/gold/<section>/requirements.gold.json`).
+- [x] M4-T9 Tests with FakeLLM: verified vs dropped drafts, overrides, ambiguity flags, PART tagging.
 
 Done when: on UFGS 26 23 00 (local, `data` marker) the set has at least 30 checkable requirements, 100% of quotes verified and the ambiguity list printed; CI tests green.
 
@@ -156,19 +156,19 @@ Lane: B · Branch: `m5-submittal-check` · Depends on: M3, M4 (FakeLLM until M4 
 
 Goal: one finding per requirement, proven from both documents, decided by code wherever possible, with calibrated hand-offs, a stamp and schedule impact.
 
-- [ ] M5-T1 `index/bm25.py`: chunks are page blocks plus table rows; query = vocab synonyms + keywords from the requirement quote; top pages per requirement; batch requirements that share pages (≤ 12 per call).
-- [ ] M5-T2 Identity and variant: `prompts/doc_identity.md` (role `extract_fast`) for manufacturer/vendor/revision with verified quotes; `prompts/variant.md` → `VariantDraft`. Precedence: input `proposed_variant` > cover sheet / bill of materials > single variant > unresolved.
-- [ ] M5-T3 `prompts/check_extract.md` → `AttributeDraftBatch` (`extract_strong` for table pages, `extract_fast` otherwise).
-- [ ] M5-T4 Verification: quote located on the stated page; numbers present; a `variant_label` must appear on the page and, for tables, in the header of the column containing the quote. Failures discard the attribute and log why.
-- [ ] M5-T5 `check/units.py`: pint registry plus a kind map (W/kW/MW real; VA/kVA/MVA apparent; var/kvar reactive; A/kA; V/kV; Hz; °C/°F/K with offsets; percent; dBA opaque; length; mass; BTU/h↔W only for heat rejection). Normalize voltage-system strings ("480Y/277 V", "480/277", "480 V 3Ø 4W"). Test every kind, and that kW↔kVA is refused.
-- [ ] M5-T6 `check/compare.py`: pure functions for every `Op`; qualifier rules (typical/nominal never satisfies a guaranteed limit → `needs_review` + `typical_value`; "up to X" is a capability maximum); condition matching (missing or different required conditions → `needs_review` + `condition_mismatch`). Returns verdict, rule text, factors.
-- [ ] M5-T7 `check/judge.py`: qualitative requirements get 3 votes from 3 prompt variants (checklist, adversarial, plain) under role `judge`; majority wins; agreement feeds confidence; vote quotes are verified.
-- [ ] M5-T8 `check/missing.py`: with no verified evidence, scan all pages for synonyms and units; if still nothing → `missing` with confidence 0.9 × text coverage × salience; if something is found, re-extract from that page once.
-- [ ] M5-T9 `check/confidence.py`: factors and formula from `docs/ARCHITECTURE.md` §4.7; threshold τ from `config/calibration.yaml`; below τ → `needs_review`, keeping the original lean in the rationale.
-- [ ] M5-T10 `check/stamp.py` and comments: rules from ARCHITECTURE §4.9; comments cite paragraph and page; an optional `writer` polish pass may not add facts (a no-new-numbers check enforces it).
-- [ ] M5-T11 `schedule/impact.py`: formula from ARCHITECTURE §4.10 with every assumption written out; tests.
-- [ ] M5-T12 Report assembly: coverage invariant (test), disclaimers, security flags; persist; CLI `specproof check --reqs <id|file> --submittal <pdf> [--project alpha --package SWGR-480]` → JSON + Markdown.
-- [ ] M5-T13 Concurrency: asyncio with a `SPECPROOF_CONCURRENCY` semaphore; prompt caching of shared page context where the API supports it; log p50/p95 per run.
+- [x] M5-T1 `index/bm25.py`: chunks are page blocks plus table rows; query = vocab synonyms + keywords from the requirement quote; top pages per requirement; batch requirements that share pages (≤ 12 per call).
+- [x] M5-T2 Identity and variant: `prompts/doc_identity.md` (role `extract_fast`) for manufacturer/vendor/revision with verified quotes; `prompts/variant.md` → `VariantDraft`. Precedence: input `proposed_variant` > cover sheet / bill of materials > single variant > unresolved.
+- [x] M5-T3 `prompts/check_extract.md` → `AttributeDraftBatch` (`extract_strong` for table pages, `extract_fast` otherwise).
+- [x] M5-T4 Verification: quote located on the stated page; numbers present; a `variant_label` must appear on the page and, for tables, in the header of the column containing the quote. Failures discard the attribute and log why.
+- [x] M5-T5 `check/units.py`: pint registry plus a kind map (W/kW/MW real; VA/kVA/MVA apparent; var/kvar reactive; A/kA; V/kV; Hz; °C/°F/K with offsets; percent; dBA opaque; length; mass; BTU/h↔W only for heat rejection). Normalize voltage-system strings ("480Y/277 V", "480/277", "480 V 3Ø 4W"). Test every kind, and that kW↔kVA is refused.
+- [x] M5-T6 `check/compare.py`: pure functions for every `Op`; qualifier rules (typical/nominal never satisfies a guaranteed limit → `needs_review` + `typical_value`; "up to X" is a capability maximum); condition matching (missing or different required conditions → `needs_review` + `condition_mismatch`). Returns verdict, rule text, factors.
+- [x] M5-T7 `check/judge.py`: qualitative requirements get 3 votes from 3 prompt variants (checklist, adversarial, plain) under role `judge`; majority wins; agreement feeds confidence; vote quotes are verified.
+- [x] M5-T8 `check/missing.py`: with no verified evidence, scan all pages for synonyms and units; if still nothing → `missing` with confidence 0.9 × text coverage × salience; if something is found, re-extract from that page once.
+- [x] M5-T9 `check/confidence.py`: factors and formula from `docs/ARCHITECTURE.md` §4.7; threshold τ from `config/calibration.yaml`; below τ → `needs_review`, keeping the original lean in the rationale.
+- [x] M5-T10 `check/stamp.py` and comments: rules from ARCHITECTURE §4.9; comments cite paragraph and page; an optional `writer` polish pass may not add facts (a no-new-numbers check enforces it).
+- [x] M5-T11 `schedule/impact.py`: formula from ARCHITECTURE §4.10 with every assumption written out; tests.
+- [x] M5-T12 Report assembly: coverage invariant (test), disclaimers, security flags; persist; CLI `specproof check --reqs <id|file> --submittal <pdf> [--project alpha --package SWGR-480]` → JSON + Markdown.
+- [x] M5-T13 Concurrency: asyncio with a `SPECPROOF_CONCURRENCY` semaphore; prompt caching of shared page context where the API supports it; log p50/p95 per run.
 
 Done when: a FakeLLM end-to-end test on a synthetic submittal catches every implemented fault type; units/compare/schedule tests pass; one live run on a real datasheet gives 100% coverage with cost and latency printed.
 
@@ -235,8 +235,8 @@ Done when: the demo shows ranked equivalents with sources from real catalog docu
 ## M9b: BackCheck and ReviewDraft
 Lane: B · Branch: `m9b-backcheck-review` · Depends on: M5 · Time box: 2 h · Tag: `v0.9.1`
 
-- [ ] M9b-T1 `backcheck`: check the resubmittal against the same RequirementSet; diff by req_id → statuses; regressions highlighted; summary; stamp.
-- [ ] M9b-T2 `draft_review`: stamp label; transmittal Markdown (project, package, spec, revision, action, summary, numbered comments with paragraph and page refs, needs-review list, disclaimers, "for reviewer approval"). DOCX export is a stretch.
+- [x] M9b-T1 `backcheck`: check the resubmittal against the same RequirementSet; diff by req_id → statuses; regressions highlighted; summary; stamp.
+- [x] M9b-T2 `draft_review`: stamp label; transmittal Markdown (project, package, spec, revision, action, summary, numbered comments with paragraph and page refs, needs-review list, disclaimers, "for reviewer approval"). DOCX export is a stretch.
 - [ ] M9b-T3 Tests on the synthetic R0/R1 pair; CLI and MCP wiring.
 
 Done when: the R0→R1 back-check reports resolved, unresolved and regressed items exactly as labeled.
