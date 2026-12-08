@@ -3,7 +3,6 @@
 Claude Code rewrites the top sections at the end of every milestone, before a session ends, and every ~2 hours (`/update-status`). A fresh session reads this first.
 
 ## Waiting on human
-- **Wrong tag `v0.5.0` (1 min, your OK needed).** At 14:52 IST the build agent pushed tag `v0.5.0` onto the M4 commit `00b261c` by mistake (the M5 merge had failed on a conflict). Deleting a tag needs your approval. Reply "re-point v0.5.0" and the agent deletes it and tags the real M5 merge; until then the M5 merge is tagged `v0.5.1`.
 - **Fix two placeholder paths in `.env` (2 min).** `.env` still has the template values `SPECPROOF_DATA_DIR=P:\absolute\path\to\specproof-shared\data` and a matching `SPECPROOF_VAR_DIR`. The downloads actually live in `data/raw/` inside the repo. Set `SPECPROOF_DATA_DIR=data` and `SPECPROOF_VAR_DIR=var` (or delete both lines; those are the defaults). Until then the build agent passes the right paths as shell variables. (Your `SPECPROOF_PROVIDER=Ollama` now works: settings accept any case.)
 - **Manual downloads (optional, 10 min).** `data/manifest.lock.json` lists 4 FAILED (HTTP 403) and 3 MANUAL_NEEDED documents (Eaton 93PM specs, Schneider Galaxy, Cat C175-16 for held-out). Save them by hand into `data/raw/manual/` with the file names in the manifest, then run `uv run specproof register-manual` (available once M6 merges). Not needed for the demo or the smoke/dev evals.
 - **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
@@ -34,6 +33,7 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - None yet.
 
 ## Decisions
+- 2026-12-08 14:58 IST: Priyanshu Singh approved re-pointing `v0.5.0`. It now tags the M5 merge `08730f4`; `v0.5.1` (same commit) is kept.
 - 2026-12-08 13:40 IST: **Priyanshu Singh approved the Project Alpha spec choices as drafted** (`projects/alpha/spec_overrides.yaml`). The build agent sets `status: approved`, `approved_by: Priyanshu Singh`, `approved_on: 2026-12-08` when the M4 branch carrying the draft merges. Values: 480Y/277 V 3-phase 4-wire, 4000 A main bus, 65 kA SCCR and withstand, Type 2B arc-resistant, NEMA 1, copper silver-plated bus; UPS 750 kVA / 675 kW, 10 min at 25 °C, 480 V in/out 60 Hz, input THD ≤ 5 %, efficiency 94 % full / 92 % at 50 % load.
 
 ## Log
