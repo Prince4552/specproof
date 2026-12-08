@@ -1,0 +1,1038 @@
+{
+  "schema_version": "1.0",
+  "reqset_id": "reqset_00579ab66c948ac6",
+  "project_id": "alpha",
+  "spec_section": "26 23 00",
+  "spec_title": "LOW-VOLTAGE SWITCHGEAR",
+  "equipment_class": "lv_switchgear",
+  "spec_doc": {
+    "doc_id": "doc_07e60178ac34d022",
+    "sha256": "07e60178ac34d022e118f823cf0ffc08b7af35f4c8b2ae6a0405e8153db2333b",
+    "file_name": "UFGS-26-23-00.pdf",
+    "role": "spec",
+    "pages": 40,
+    "title": "SECTION 26 23 00 LOW-VOLTAGE SWITCHGEAR",
+    "manufacturer": null,
+    "product_family": null,
+    "revision": null,
+    "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+    "retrieved_at": null,
+    "synthetic": false
+  },
+  "overrides_applied": [],
+  "requirements": [
+    {
+      "req_id": "262300/2.2#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2",
+      "text": "Switchgear complies with IEEE C37.20.1 and UL 1558.",
+      "category": "safety_listing",
+      "parameter": "listings",
+      "op": "contains_all",
+      "target": null,
+      "allowed_values": [
+        "IEEE C37.20.1",
+        "UL 1558"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 13,
+        "paragraph_id": "2.2",
+        "quote": "IEEE C37.20.1 and UL 1558.",
+        "bbox": [
+          83.04000091552734,
+          576.52001953125,
+          239.04000854492188,
+          589.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.1#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.1",
+      "text": "Voltage rating 480Y/277 V AC.",
+      "category": "electrical_rating",
+      "parameter": "system_voltage",
+      "op": "one_of",
+      "target": {
+        "text": "480Y/277 V",
+        "value": 480.0,
+        "value_max": null,
+        "unit": "V",
+        "norm_value": 480.0,
+        "norm_value_max": null,
+        "norm_unit": "V",
+        "kind": "voltage",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [
+        "480Y/277V"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.1",
+        "quote": "Voltage rating: [480Y/277][208Y/120][_____] volts AC,",
+        "bbox": [
+          107.04000091552734,
+          81.52002716064453,
+          431.0400085449219,
+          94.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.1#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.1",
+      "text": "Three-phase, 4-wire system.",
+      "category": "electrical_rating",
+      "parameter": "phases_wires",
+      "op": "one_of",
+      "target": null,
+      "allowed_values": [
+        "3-phase 4-wire"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.1",
+        "quote": "[three-phase, [3][4]-wire][as",
+        "bbox": [
+          108.0,
+          92.44001007080078,
+          282.0,
+          104.93000793457031
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.1#3",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.1",
+      "text": "Main bus continuous current rating at least 4000 A.",
+      "category": "electrical_rating",
+      "parameter": "main_bus_ampacity",
+      "op": "ge",
+      "target": {
+        "text": "4000 A",
+        "value": 4000.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 4000.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.1",
+        "quote": "Continuous current rating of the main bus:",
+        "bbox": [
+          107.04000091552734,
+          114.51996612548828,
+          359.0400085449219,
+          127.00996398925781
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.1#4",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.1",
+      "text": "Short-circuit current rating at least 65,000 A rms symmetrical.",
+      "category": "electrical_rating",
+      "parameter": "short_circuit_rating",
+      "op": "ge",
+      "target": {
+        "text": "65,000 A rms symmetrical",
+        "value": 65000.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 65000.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.1",
+        "quote": "Short-circuit current rating: [_____ rms symmetrical amperes][as",
+        "bbox": [
+          107.04000091552734,
+          147.52001953125,
+          497.0400085449219,
+          160.01002502441406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.1#5",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.1",
+      "text": "Bus system short-circuit withstand rating at least 65,000 A symmetrical, tested to IEEE C37.20.1 and UL 1558.",
+      "category": "electrical_rating",
+      "parameter": "bus_withstand_rating",
+      "op": "ge",
+      "target": {
+        "text": "65,000 A symmetrical",
+        "value": 65000.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 65000.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.1",
+        "quote": "minimum ANSI short-circuit withstand rating",
+        "bbox": [
+          269.0400085449219,
+          235.47998046875,
+          527.0400390625,
+          247.96998596191406
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.1#6",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.1",
+      "text": "Switchgear is UL listed and labeled.",
+      "category": "safety_listing",
+      "parameter": "ul_listed",
+      "op": "is_true",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.1",
+        "quote": "UL listed and labeled[",
+        "bbox": [
+          107.04000091552734,
+          279.51995849609375,
+          239.04000854492188,
+          292.0099792480469
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2",
+      "text": "Switchgear consists of vertical sections bolted together into a rigid assembly.",
+      "category": "construction",
+      "parameter": "vertical_sections_bolted",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.2",
+        "quote": "consisting of vertical sections bolted together to form a rigid assembly",
+        "bbox": [
+          108.0,
+          642.5199584960938,
+          527.0400390625,
+          665.9299926757812
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2",
+      "text": "All circuit breakers are front accessible with rear load connections.",
+      "category": "construction",
+      "parameter": "breakers_front_accessible",
+      "op": "is_true",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.2",
+        "quote": "All circuit breakers: front accessible with rear load connections.",
+        "bbox": [
+          107.04000091552734,
+          675.52001953125,
+          509.0400085449219,
+          688.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2#3",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2",
+      "text": "Vertical insulating barriers between the device section, main bus section and cable compartment.",
+      "category": "construction",
+      "parameter": "compartment_barriers",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 14,
+        "paragraph_id": "2.2.2",
+        "quote": "Compartmentalized switchgear: vertical insulating barriers between",
+        "bbox": [
+          107.04000091552734,
+          697.47998046875,
+          509.0400085449219,
+          709.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2#4",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2",
+      "text": "Insulating barriers NEMA LI 1 Type GPO-3, at least 6.35 mm thick.",
+      "category": "construction",
+      "parameter": "barrier_thickness",
+      "op": "ge",
+      "target": {
+        "text": "6.35 mm",
+        "value": 6.35,
+        "value_max": null,
+        "unit": "mm",
+        "norm_value": 0.00635,
+        "norm_value_max": null,
+        "norm_unit": "m",
+        "kind": "length",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 15,
+        "paragraph_id": "2.2.2",
+        "quote": "GPO-3, 6.35 mm 0.25 inch minimum thickness.",
+        "bbox": [
+          108.0,
+          158.44000244140625,
+          366.0,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.2#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.2",
+      "text": "Switchgear certified as Type 2B arc-resistant per IEEE C37.20.7.",
+      "category": "safety_listing",
+      "parameter": "arc_resistance",
+      "op": "one_of",
+      "target": null,
+      "allowed_values": [
+        "Type 2B"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 17,
+        "paragraph_id": "2.2.2.2",
+        "quote": "Switchgear must be certified as Type 2B arc-resistant in a NEMA 250 Type 1 enclosure.\"",
+        "bbox": [
+          83.04000091552734,
+          257.44000244140625,
+          485.0400085449219,
+          280.9700622558594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.1#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.1",
+      "text": "Enclosure NEMA ICS 6 Type 1 (indoor).",
+      "category": "construction",
+      "parameter": "enclosure_type",
+      "op": "one_of",
+      "target": null,
+      "allowed_values": [
+        "NEMA 1"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 15,
+        "paragraph_id": "2.2.2.1",
+        "quote": "NEMA ICS 6 Type [3R][1][_____][as",
+        "bbox": [
+          239.0399932861328,
+          631.47998046875,
+          437.03997802734375,
+          643.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.1#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.1",
+      "text": "Paint color ASTM D1535 light gray No. 61 or No. 49.",
+      "category": "construction",
+      "parameter": "paint_finish",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "minor",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 16,
+        "paragraph_id": "2.2.2.1",
+        "quote": "Paint color: ASTM D1535 light gray No. 61 or No. 49 over rust",
+        "bbox": [
+          107.04000091552734,
+          213.51995849609375,
+          479.0400085449219,
+          226.0099639892578
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.3#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.3",
+      "text": "Bus bars copper with silver-plated contact surfaces.",
+      "category": "construction",
+      "parameter": "bus_material",
+      "op": "one_of",
+      "target": null,
+      "allowed_values": [
+        "copper"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 17,
+        "paragraph_id": "2.2.2.3",
+        "quote": "Bus bars: [copper with silver-plated contact surfaces][",
+        "bbox": [
+          107.04000091552734,
+          697.47998046875,
+          443.0400085449219,
+          709.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.3#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.3",
+      "text": "Neutral bus rated at least 100 percent of the main bus continuous current.",
+      "category": "electrical_rating",
+      "parameter": "neutral_bus_rating",
+      "op": "ge",
+      "target": {
+        "text": "100 percent",
+        "value": 100.0,
+        "value_max": null,
+        "unit": "percent",
+        "norm_value": 100.0,
+        "norm_value_max": null,
+        "norm_unit": "percent",
+        "kind": "ratio",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 18,
+        "paragraph_id": "2.2.2.3",
+        "quote": "Neutral bus: rated [100][_____] percent of the main bus",
+        "bbox": [
+          137.04000854492188,
+          125.44001007080078,
+          473.0400085449219,
+          137.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.2.3#3",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.2.3",
+      "text": "Copper ground bus, minimum 6.35 mm by 50.8 mm, along the entire length.",
+      "category": "construction",
+      "parameter": "ground_bus",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 18,
+        "paragraph_id": "2.2.2.3",
+        "quote": "copper ground bus",
+        "bbox": [
+          401.0400085449219,
+          213.51995849609375,
+          503.0400085449219,
+          226.0099639892578
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.3#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.3",
+      "text": "Low-voltage power circuit breakers per IEEE C37.13.",
+      "category": "safety_listing",
+      "parameter": "breaker_standard",
+      "op": "contains_all",
+      "target": null,
+      "allowed_values": [
+        "IEEE C37.13"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 19,
+        "paragraph_id": "2.2.3",
+        "quote": "IEEE C37.13.",
+        "bbox": [
+          360.96002197265625,
+          366.9700012207031,
+          432.96002197265625,
+          380.9700012207031
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.3#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.3",
+      "text": "Circuit breakers are electrically operated, drawout type.",
+      "category": "construction",
+      "parameter": "breaker_drawout",
+      "op": "is_true",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 19,
+        "paragraph_id": "2.2.3",
+        "quote": "operated drawout,",
+        "bbox": [
+          401.0400085449219,
+          675.52001953125,
+          503.0400085449219,
+          688.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.3#3",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.3",
+      "text": "Breaker short-circuit current rating at least 65,000 A rms symmetrical at 480 V.",
+      "category": "electrical_rating",
+      "parameter": "breaker_interrupting_rating",
+      "op": "ge",
+      "target": {
+        "text": "65,000 A at 480 V",
+        "value": 65000.0,
+        "value_max": null,
+        "unit": "A",
+        "norm_value": 65000.0,
+        "norm_value_max": null,
+        "norm_unit": "A",
+        "kind": "current",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "critical",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 19,
+        "paragraph_id": "2.2.3",
+        "quote": "short-circuit current rating[ of [_____] rms amperes symmetrical][",
+        "bbox": [
+          108.0,
+          697.47998046875,
+          504.0,
+          709.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.3#4",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.3",
+      "text": "Electrically operated breakers have a motor-charged, stored-energy closing mechanism.",
+      "category": "construction",
+      "parameter": "stored_energy_closing",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 20,
+        "paragraph_id": "2.2.3",
+        "quote": "against fault currents within the short time rating of the breaker,",
+        "bbox": [
+          108.0,
+          125.44001007080078,
+          510.0,
+          137.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.3#5",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.3",
+      "text": "Protective relays communicate over Modbus TCP and have self-checking diagnostics.",
+      "category": "controls_monitoring",
+      "parameter": "relay_protocol",
+      "op": "contains_all",
+      "target": null,
+      "allowed_values": [
+        "Modbus TCP"
+      ],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 20,
+        "paragraph_id": "2.2.3",
+        "quote": "Provide relays capable of communicating with",
+        "bbox": [
+          221.04000854492188,
+          158.44000244140625,
+          485.0400085449219,
+          170.9300079345703
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.4#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.4",
+      "text": "Drawout breakers have four-position operation (connected, test, disconnected, withdrawn).",
+      "category": "construction",
+      "parameter": "drawout_positions",
+      "op": "qualitative",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 20,
+        "paragraph_id": "2.2.4",
+        "quote": "four-position operation",
+        "bbox": [
+          83.04000091552734,
+          565.47998046875,
+          221.04000854492188,
+          577.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.4#2",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.4",
+      "text": "Drawout compartments have shutters over the breaker stabs.",
+      "category": "construction",
+      "parameter": "compartment_shutters",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 20,
+        "paragraph_id": "2.2.4",
+        "quote": "Provide drawout compartment shutters",
+        "bbox": [
+          209.04000854492188,
+          532.47998046875,
+          425.0400085449219,
+          544.969970703125
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.6#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.6",
+      "text": "Remote racking from at least 20 feet (6.1 m) away.",
+      "category": "controls_monitoring",
+      "parameter": "remote_racking_distance",
+      "op": "ge",
+      "target": {
+        "text": "20 feet",
+        "value": 20.0,
+        "value_max": null,
+        "unit": "ft",
+        "norm_value": 6.096,
+        "norm_value_max": null,
+        "norm_unit": "m",
+        "kind": "length",
+        "qualifier": "unspecified"
+      },
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 22,
+        "paragraph_id": "2.2.6",
+        "quote": "from at least 20 feet away from the front of the",
+        "bbox": [
+          191.04000854492188,
+          708.52001953125,
+          479.0400085449219,
+          721.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.2.7#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.2.7",
+      "text": "Microprocessor-based trip units with true rms sensing.",
+      "category": "controls_monitoring",
+      "parameter": "trip_unit_true_rms",
+      "op": "is_true",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": true,
+      "severity": "major",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 23,
+        "paragraph_id": "2.2.7",
+        "quote": "microprocessor-based trip unit that provides true rms sensing",
+        "bbox": [
+          83.04000091552734,
+          477.5199890136719,
+          449.0400085449219,
+          490.010009765625
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.5.2.1#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.5.2.1",
+      "text": "Design tests per IEEE C37.20.1 (factory test reports; verified at the factory, not from product data).",
+      "category": "testing",
+      "parameter": "design_tests",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": false,
+      "severity": "minor",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 30,
+        "paragraph_id": "2.5.2.1",
+        "quote": "Design Tests",
+        "bbox": [
+          186.0,
+          268.48004150390625,
+          258.0,
+          280.9700622558594
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    },
+    {
+      "req_id": "262300/2.5.3#1",
+      "spec_section": "26 23 00",
+      "paragraph_id": "2.5.3",
+      "text": "Production tests performed on the assembled switchgear (factory test, not from product data).",
+      "category": "testing",
+      "parameter": "production_tests",
+      "op": "exists",
+      "target": null,
+      "allowed_values": [],
+      "conditions": [],
+      "mandatory": true,
+      "checkable_from_product_data": false,
+      "severity": "minor",
+      "ambiguity": [],
+      "source": {
+        "doc_id": "doc_07e60178ac34d022",
+        "file_name": "UFGS-26-23-00.pdf",
+        "page": 30,
+        "paragraph_id": "2.5.3",
+        "quote": "Switchgear Production Tests",
+        "bbox": [
+          126.0,
+          686.4400024414062,
+          288.0,
+          698.9299926757812
+        ],
+        "match_score": 100.0,
+        "url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2023%2000.pdf",
+        "doc_revision": null
+      }
+    }
+  ],
+  "paragraphs_scanned": 57,
+  "dropped_unverified": 0,
+  "run": {
+    "run_id": "run_7035a06427a9733f",
+    "started_at": "2026-12-08T08:02:36.921374Z",
+    "duration_ms": 0,
+    "mode": "live",
+    "models": [],
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "replay_hits": 0,
+    "cost_usd": 0.0,
+    "prompt_versions": {},
+    "warnings": [
+      "gold set curated by the build agent from the spec text; human_spot_check: pending; targets use Project Alpha choices (draft-autopilot)"
+    ]
+  }
+}
