@@ -15,6 +15,7 @@ from specproof.check.context import DocContext, match_req_id
 from specproof.check.verify import Rejected, Verified, verify_draft
 from specproof.contracts import Requirement
 from specproof.contracts.llm_io import AttributeDraftBatch
+from specproof.errors import ContractViolationError
 from specproof.index.bm25 import Batch
 from specproof.llm import LLMGateway
 
@@ -30,12 +31,14 @@ class ExtractionResult:
     rejected: list[Rejected] = field(default_factory=list)
     drafts: int = 0
     pages_seen: dict[str, set[int]] = field(default_factory=dict)
+    failed: set[str] = field(default_factory=set)  # req_ids whose extraction call failed
 
     def merge(self, other: ExtractionResult) -> None:
         for rid, items in other.verified.items():
             self.verified.setdefault(rid, []).extend(items)
         self.rejected += other.rejected
         self.drafts += other.drafts
+        self.failed |= other.failed
         for rid, pages in other.pages_seen.items():
             self.pages_seen.setdefault(rid, set()).update(pages)
 
@@ -60,14 +63,21 @@ async def extract_batch(
     if not items or not blocks:
         return res
     role = "extract_strong" if batch.table_pages else "extract_fast"
-    out = await gateway.parse(
-        "check_extract",
-        AttributeDraftBatch,
-        variables={"requirements": [_req_view(r) for r in items], "variant": variant},
-        documents=blocks,
-        role=role,
-        max_tokens=min(4096, 200 + OUT_TOKENS_PER_REQ * len(items)),
-    )
+    try:
+        out = await gateway.parse(
+            "check_extract",
+            AttributeDraftBatch,
+            variables={"requirements": [_req_view(r) for r in items], "variant": variant},
+            documents=blocks,
+            role=role,
+            max_tokens=min(4096, 200 + OUT_TOKENS_PER_REQ * len(items)),
+        )
+    except ContractViolationError as exc:
+        # Unusable model output: these requirements go to a person, never to `missing`.
+        log.warning("extraction batch failed (%s); %d requirements need review", exc, len(items))
+        gateway.meter.warn(f"check_extract: unusable model output for {len(items)} requirements")
+        res.failed.update(r.req_id for r in items)
+        return res
     per_req: dict[str, int] = {}
     for d in out.attributes:
         rid = match_req_id(d.req_id, batch.req_ids)

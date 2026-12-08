@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from specproof.check.context import DocContext, match_req_id
 from specproof.contracts import Requirement, SourceRef, Verdict
 from specproof.contracts.llm_io import JudgeVote, JudgeVoteBatch
+from specproof.errors import ContractViolationError
 from specproof.llm import LLMGateway
 
 log = logging.getLogger(__name__)
@@ -91,18 +92,22 @@ async def judge(
     shown = [b.page for b in blocks if b.page is not None] or ctx.page_numbers[:1]
     max_tokens = min(4096, 150 + OUT_TOKENS_PER_REQ * len(reqs))
     views = [_view(r) for r in reqs]
-    outs = await asyncio.gather(
-        *(
-            gateway.parse(
+
+    async def one(name: str) -> JudgeVoteBatch:
+        try:
+            return await gateway.parse(
                 name,
                 JudgeVoteBatch,
                 variables={"requirements": views},
                 documents=blocks,
                 max_tokens=max_tokens,
             )
-            for name in JUDGE_PROMPTS
-        )
-    )
+        except ContractViolationError as exc:  # unusable output: this prompt abstains
+            log.warning("%s failed (%s); its votes count as needs_review", name, exc)
+            gateway.meter.warn(f"{name}: unusable model output; abstained")
+            return JudgeVoteBatch(votes=[])
+
+    outs = await asyncio.gather(*(one(name) for name in JUDGE_PROMPTS))
     wanted = {r.req_id for r in reqs}
     wanted_list = [r.req_id for r in reqs]
     per_req: dict[str, list[VerifiedVote]] = {r.req_id: [] for r in reqs}

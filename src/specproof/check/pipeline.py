@@ -277,6 +277,11 @@ def _decide_one(
     items = usable(extraction.verified.get(r.req_id, []), variant)
     if items:
         return decide_rule(r, items, ctx, variant)
+    if r.req_id in extraction.failed:
+        d = decide_unproven(r, scan_hits.get(r.req_id) or [], 0)
+        d.flags.append("extraction_failed")
+        d.rationale = "The extraction call returned unusable output; a person should check."
+        return d
     hits = scan_hits[r.req_id] if r.req_id in scan_hits else scan_pages(r, ctx)
     other_variants = extraction.verified.get(r.req_id, [])
     rejected = [x for x in extraction.rejected if x.req_id == r.req_id]

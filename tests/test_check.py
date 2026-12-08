@@ -292,6 +292,26 @@ def test_variant_unresolved_and_split_votes(tmp_path: Path) -> None:
     assert report.coverage.unaccounted == 0
 
 
+def test_unusable_model_output_degrades_to_review(tmp_path: Path) -> None:
+    from specproof.errors import ContractViolationError
+
+    def broken(req: Any, model: Any) -> Any:
+        raise ContractViolationError("bad json")
+
+    resp = fake_responses()
+    resp.update({"check_extract": broken, "judge_plain": broken, "doc_identity": broken})
+    report = run_check(tmp_path, FakeLLM(resp), build_submittal(tmp_path / "s.pdf"))
+    found = by_req(report)
+    assert report.coverage.unaccounted == 0
+    assert "extraction_failed" in found[R_NOISE.req_id].flags
+    assert found[R_NOISE.req_id].verdict == Verdict.NEEDS_REVIEW
+    # 2 of 3 prompts still vote complies: agreement 2/3 -> 0.6 < tau -> abstain, lean kept
+    assert found[R_DISP.req_id].verdict == Verdict.NEEDS_REVIEW
+    assert "lean:complies" in found[R_DISP.req_id].flags
+    assert report.variant.method == "unresolved"
+    assert any("unusable model output" in w for w in report.run.warnings)
+
+
 def test_ablation_options(tmp_path: Path) -> None:
     pdf = build_submittal(tmp_path / "s.pdf")
     strict = run_check(

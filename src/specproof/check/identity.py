@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from specproof.check.context import DocContext
 from specproof.contracts import DocumentInfo, SourceRef, VariantContext
 from specproof.contracts.llm_io import DocIdentityDraft, LLMContract, VariantDraft
+from specproof.errors import ContractViolationError
 from specproof.ingest.locate import find_bounded
 from specproof.ingest.normalize import normalize_text
 from specproof.llm import LLMGateway
@@ -137,9 +138,13 @@ async def identify(ctx: DocContext, gateway: LLMGateway, proposed_variant: str |
     blocks = ctx.blocks(ctx.page_numbers[:IDENTITY_PAGES], max_chars=12_000)
     draft: IdentityAndVariant | None = None
     if blocks:
-        draft = await gateway.parse(
-            "doc_identity", IdentityAndVariant, documents=blocks, max_tokens=400
-        )
+        try:
+            draft = await gateway.parse(
+                "doc_identity", IdentityAndVariant, documents=blocks, max_tokens=400
+            )
+        except ContractViolationError as exc:  # identity is optional: carry on without it
+            log.warning("doc_identity failed (%s); identity and variant left to code", exc)
+            gateway.meter.warn("doc_identity: unusable model output; identity not resolved")
     info, vendor, src = verify_identity(ctx, draft.identity if draft else None)
     ctx.info = info
     variant = resolve_variant(ctx, draft.variant if draft else None, proposed_variant)
