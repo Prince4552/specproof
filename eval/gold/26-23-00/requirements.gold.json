@@ -1019,9 +1019,9 @@
   "dropped_unverified": 0,
   "run": {
     "run_id": "run_7035a06427a9733f",
-    "started_at": "2026-12-08T08:02:36.921374Z",
+    "started_at": "2026-12-08T00:00:00Z",
     "duration_ms": 0,
-    "mode": "live",
+    "mode": "replay",
     "models": [],
     "llm_calls": 0,
     "input_tokens": 0,

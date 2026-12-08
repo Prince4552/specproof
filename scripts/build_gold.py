@@ -112,7 +112,7 @@ def main(yaml_path: Path, spec_pdf: Path) -> Path:
         )
     if errors:
         raise SystemExit("gold build failed:\n" + "\n".join(errors))
-    now = datetime.now(UTC)
+    now = datetime(2026, 12, 8, tzinfo=UTC)  # fixed: no model call, reproducible JSON
     rs = RequirementSet(
         reqset_id=stable_id("reqset", "gold", section, ing.info.doc_id),
         project_id="alpha",
@@ -127,7 +127,7 @@ def main(yaml_path: Path, spec_pdf: Path) -> Path:
             run_id=stable_id("run", "gold", section),
             started_at=now,
             duration_ms=0,
-            mode=LLMMode.LIVE,
+            mode=LLMMode.REPLAY,
             warnings=[
                 "gold set curated by the build agent from the spec text; "
                 "human_spot_check: pending; targets use Project Alpha choices (draft-autopilot)"
