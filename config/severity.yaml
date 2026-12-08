@@ -1,0 +1,15 @@
+# Generic severity rules (ARCHITECTURE 4.9). First parameter-pattern match wins, then category.
+default: major
+rules:
+  - severity: critical
+    fundamental: true
+    parameter_patterns: ["^system_voltage$", "^phases_wires$", "^frequency$", "^equipment_type$"]
+  - severity: critical
+    parameter_patterns: ["short_circuit", "interrupting", "withstand", "ampacity", "^rated_k(va|w)$", "listing", "arc_resist", "battery_runtime"]
+    categories: [electrical_rating, safety_listing]
+  - severity: major
+    parameter_patterns: ["efficiency", "thd", "temperature_rise", "noise", "sound", "dimension", "power_factor"]
+    categories: [performance, environmental, construction, controls_monitoring]
+  - severity: minor
+    parameter_patterns: ["finish", "paint", "nameplate", "color"]
+    categories: [documentation, testing, warranty_service, other]
