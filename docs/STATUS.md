@@ -2,32 +2,37 @@
 
 Claude Code rewrites the top sections at the end of every milestone, before a session ends, and every ~2 hours (`/update-status`). A fresh session reads this first.
 
+## Waiting on human
+- **Fix two placeholder paths in `.env` (2 min).** `.env` still has the template values `SPECPROOF_DATA_DIR=P:\absolute\path\to\specproof-shared\data` and a matching `SPECPROOF_VAR_DIR`. The downloads actually live in `data/raw/` inside the repo. Set `SPECPROOF_DATA_DIR=data` and `SPECPROOF_VAR_DIR=var` (or delete both lines; those are the defaults). Until then the build agent passes the right paths as shell variables. (Your `SPECPROOF_PROVIDER=Ollama` now works: settings accept any case.)
+- **Manual downloads (optional, 10 min).** `data/manifest.lock.json` lists 4 FAILED (HTTP 403) and 3 MANUAL_NEEDED documents (Eaton 93PM specs, Schneider Galaxy, Cat C175-16 for held-out). Save them by hand into `data/raw/manual/` with the file names in the manifest, then run `uv run specproof register-manual` (available once M6 merges). Not needed for the demo or the smoke/dev evals.
+- **Later today: spot-check gold requirements (15 min)** once `eval/gold/*/requirements.gold.json` exist (curated by the build agent, `human_spot_check: pending`).
+- **Later today: approve Project Alpha overrides (15 min)** in `projects/alpha/spec_overrides.yaml` (`status: draft-autopilot` → `approved`, `approved_by`).
+- **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
+
 ## Now
-- **Time (IST):** 2026-12-08, overnight autopilot (docs/AUTOPILOT.md)
-- **Branch:** main (M1 merged)
-- **Milestone:** M1 done: package v0.1.0, `SCHEMA_VERSION` 1.0 frozen. Next: M3.
-- **In progress:** M3 LLM layer
+- **Resumed at:** 2026-12-08 12:41 IST (laptop restart killed the overnight session).
+- **Branch:** main at `M2: Ingestion and evidence (#16)` + shared seams (#17).
+- **Milestones done:** M0, M1 (v0.1.0), M3 (v0.3.0), M2 (v0.2.0, PR #16, rules review PASS, CI green).
+- **In progress (parallel lanes, one worktree each):** M4 SpecReader (`m4-spec-reader`), M5 rules core + M9b deterministic (`m5-core-rules`), M5 pipeline (`m5-submittal-check`), M6 part 1 smoke set + generator (`m6-data-synth`), M7 eval harness (`m7-eval`), M8 MCP + reports + demo (`m8-mcp-report`). Seams: `docs/INTEGRATION.md`.
+- **Deadline plan (IST):** 18:00 keyless demo + HTML report + MCP + smoke and dev eval numbers on main; 18:00–20:00 fixes, README, pitch docs, `scripts/demo_run.sh`; after 20:00 fixes on request only; 23:59 submission.
+- **Cut (BUILD_PLAN cut list, applied for time):** `compare_vendors` and scope clauses (cut items 1–2); OrEqual `find_equivalents` deferred (registered in MCP as "not available in this build"); real-document labels (M6-T8) deferred; dev/test set sizes per AUTOPILOT, possibly smaller if live laptop time runs out (n always reported).
 
 ## Done
 - Kit: docs, Claude Code config, GitHub automation, data sources, contracts as code.
-- M0: `uv sync`, version command, secret hook proven (fake `sk-ant-` key blocked), Apache-2.0 LICENSE, CI workflow (lint, test, types), LF line endings.
-
-## Next
-1. M1 contracts freeze.
-2. M3 LLM layer (OllamaProvider first).
-3. M2 ingest.
-
-## Waiting on human
-- **Fix `.env` (2 min).** Settings read from `.env` show `SPECPROOF_PROVIDER=anthropic` and an empty `SPECPROOF_LOCAL_MODEL` (it looks copied from the older template). Open `.env` in a text editor and set `SPECPROOF_PROVIDER=ollama` and `SPECPROOF_LOCAL_MODEL=qwen3:8b`. Overnight, the autopilot passed these two values as shell variables, so only the free local model was used; the Anthropic adapter is disabled in code anyway.
-- **Install the GitHub CLI (`gh`).** The `gh` on PATH is an unrelated Python package (`pip`'s "gh" 0.0.4), so the autopilot could not create PRs, issues, labels or milestones, or watch CI. Fix (5 min): `winget install --id GitHub.cli`, open a new terminal, `gh auth login`, then `bash scripts/bootstrap_github.sh specproof` (adds labels, milestones and tracking issues; the repo already exists and stays private). Until then, each milestone branch is pushed and squash-merged into `main` locally after local checks pass, then tagged. The milestone branches stay on GitHub so you can open PRs for the record afterwards.
-- **Check CI on GitHub.** Open https://github.com/Prince4552/specproof/actions and confirm the CI runs are green (the autopilot can't read Actions for a private repo without `gh`).
+- M0: `uv sync`, version command, secret hook, LICENSE, CI (lint, test, types, schemas). GitHub CLI now installed and authenticated (labels, milestones, tracking issues #3–#14 exist).
+- M1: contracts frozen at `SCHEMA_VERSION` 1.0.
+- M3: LLM gateway (Ollama provider, FakeLLM, record/replay cache, cost meter, budget, audit); live smoke passed on qwen3:8b.
+- M2: PDF/DOCX ingest, UFGS paragraph parser, tables, quote locator, page crops, security scan, `ingest`/`evidence` CLI.
+- Data: 10 of 17 sources downloaded and hashed (`data/manifest.lock.json`, on `m6-data-synth`).
 
 ## Risks / blockers
-- No `gh`: no PRs or CI status for the overnight run (local checks used as the gate, per AUTOPILOT §4).
+- **Laptop model speed:** qwen3:8b on an RTX 3050 6 GB reads ~800 prompt tok/s but writes ~10 output tok/s (measured 12:50 IST: 2406 in / 349 out tokens in 48 s). Live runs (SpecReader on the two UFGS sections, dev eval) take tens of minutes each; outputs are kept compact.
+- Six parallel branches must be integrated in order: M6 → M4 → M5 rules → M5 pipeline → M7 → M8.
 
 ## Latest metrics
 - None yet.
 
 ## Log
 - 2026-12-07: kit created.
-- 2026-12-08: M0 on main (autopilot).
+- 2026-12-08 overnight: M0, M1, M3 on main; M2 complete on its branch; M6-T1 started (uncommitted).
+- 2026-12-08 12:41: resumed. 13:00 M2 merged (#16), tagged v0.2.0. 13:15 shared seams merged (#17). 13:30 six lanes started.
