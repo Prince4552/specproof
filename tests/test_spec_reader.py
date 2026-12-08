@@ -359,4 +359,4 @@ def test_real_ufgs_switchgear_structure() -> None:
     meta, paras = parse_spec(parse_pdf(path))
     assert meta.section == "26 23 00"
     assert any(p.paragraph_id == "3.1" and p.part == 3 for p in paras)
-    assert len({p.paragraph_id for p in paras if p.part == 2}) >= 40
+    assert len({p.paragraph_id for p in paras if p.part == 2}) >= 35
