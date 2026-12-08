@@ -149,7 +149,9 @@ def test_verify_qualifier_and_conditions(ctx: DocContext) -> None:
     fake_cond = DRAFTS[R_EFF.req_id][0].conditions[0].model_copy(update={"value": 50.0})
     d = DRAFTS[R_EFF.req_id][0].model_copy(update={"conditions": [fake_cond]})
     v = verify_draft(d, R_EFF, ctx)
-    assert isinstance(v, Verified) and v.attr.conditions == []  # unprinted condition dropped
+    # the model's unprinted 50% condition is dropped; the printed load condition is read by code
+    assert isinstance(v, Verified) and [c.value for c in v.attr.conditions] == [100]
+    assert read_qualifier("Rated 500 kVA", Qualifier.TYPICAL) == Qualifier.UNSPECIFIED
     assert read_qualifier("Rated 500 kVA nominal", Qualifier.UNSPECIFIED) == Qualifier.NOMINAL
     assert read_qualifier("up to 1000 m", Qualifier.UNSPECIFIED) == Qualifier.UP_TO
 

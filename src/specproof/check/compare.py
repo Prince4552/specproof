@@ -275,9 +275,13 @@ def _contains_all_text(req: Requirement, text: str, k: float) -> Comparison:
             rule="provided states every required value: " + ", ".join(req.allowed_values),
             factors=factors,
         )
-    return _nr(
-        "provided does not state: " + ", ".join(missing),
-        "partial_match",
+    # The document states its own list (e.g. its listings) and a required item is not in it:
+    # a deviation by the labeling rules (docs/DATASET.md, wrong_standard). Absence of any list
+    # goes through the missing logic instead, never here.
+    return Comparison(
+        verdict=Verdict.DEVIATES,
+        rule="provided list does not include: " + ", ".join(missing),
+        flags=["partial_match"],
         factors=factors,
     )
 

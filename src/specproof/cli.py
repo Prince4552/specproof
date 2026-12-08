@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
 import typer
 
 from specproof import __version__
+
+# Windows consoles default to cp1252; reports contain characters like "≥" and "°".
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure") and (_stream.encoding or "").lower() not in (
+        "utf-8",
+        "utf8",
+    ):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 if TYPE_CHECKING:
     from specproof.data_sources import ManifestEntry

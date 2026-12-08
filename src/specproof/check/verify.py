@@ -122,7 +122,29 @@ def read_qualifier(text: str, model_q: Qualifier) -> Qualifier:
         return Qualifier.NOMINAL
     if _UP_TO.search(t):
         return Qualifier.UP_TO
+    # Code decides: a model's "typical"/"nominal"/"up to" counts only when printed.
+    if model_q in (Qualifier.TYPICAL, Qualifier.NOMINAL, Qualifier.UP_TO):
+        return Qualifier.UNSPECIFIED
     return model_q
+
+
+_LOAD_PCT = re.compile(
+    r"\bat\s+(\d{1,3}(?:\.\d+)?)\s*(?:%|percent)\s*(?:of\s+)?(?:rated\s+)?load\b"
+)
+_FULL_LOAD = re.compile(r"\b(?:at\s+)?full\s+load\b")
+
+
+def printed_conditions(text: str) -> list[Condition]:
+    """Load conditions printed with the value ("at 50% load", "at full load"), read by code."""
+    t = text.lower()
+    m = _LOAD_PCT.search(t)
+    if m:
+        v = float(m.group(1))
+        return [Condition(key="load_pct", op="eq", value=v, unit="percent", text=m.group(0))]
+    m = _FULL_LOAD.search(t)
+    if m:
+        return [Condition(key="load_pct", op="eq", value=100.0, unit="percent", text=m.group(0))]
+    return []
 
 
 def _conditions(draft: AttributeDraft, context_text: str) -> list[Condition]:
@@ -138,6 +160,8 @@ def _conditions(draft: AttributeDraft, context_text: str) -> list[Condition]:
                 key=c.key, op=c.op, value=c.value, value_max=c.value_max, unit=c.unit, text=c.text
             )
         )
+    if not any(c.key == "load_pct" for c in out):
+        out += printed_conditions(context_text)
     return out
 
 

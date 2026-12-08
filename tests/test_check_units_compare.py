@@ -205,9 +205,9 @@ def test_contains_all() -> None:
         Verdict.COMPLIES
     )
     part = compare(r, attr("l", "UL 1558 listed", raw=True))
-    assert part.verdict == Verdict.NEEDS_REVIEW and "partial_match" in part.flags
+    assert part.verdict == Verdict.DEVIATES and "partial_match" in part.flags
     prefix = req("listings", Op.CONTAINS_ALL, allowed=["UL 155"])
-    assert compare(prefix, attr("l", "UL 1558", raw=True)).verdict == Verdict.NEEDS_REVIEW
+    assert compare(prefix, attr("l", "UL 1558", raw=True)).verdict == Verdict.DEVIATES
     assert norm_text("UL1558-listed") == "ul 1558 listed"
 
 
