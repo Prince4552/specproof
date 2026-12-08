@@ -23,8 +23,9 @@ OrEqual (verified equivalents) and VendorMatrix (bid leveling) are designed and 
 - Built in parallel lanes with Claude Code, each milestone reviewed by an independent rules-reviewer agent before merge.
 
 ## Results (synthetic cases with seeded faults; labels exact by construction)
-Smoke set, 8 cases / 184 items: false "complies" on seeded issues 0/11 [0–25.9 %]; issue recall 11/11; selective precision 159/159 [97.6–100 %]; 86.4 % of items decided automatically; injection: 0/23 items changed to a different automated verdict (7/23 pushed to a person).
-DEV ROWS AND BASELINE: fill from `eval/reports/2026-12-08/RESULTS.md`.
+- Smoke, 8 cases / 184 items: false "complies" on seeded issues 0/11 [0–26 %]; issue recall 11/11; selective precision 98.8 % [96–100 %]; 92.9 % of items decided automatically; injection: 0/23 items changed to a different automated verdict.
+- Dev, 9 cases / 252 items (our tuning split): false "complies" 0/18 [0–18 %] after a fix found by dev error analysis (3/18 before: a quote from the wrong row, e.g. "Input voltage" offered for the output voltage); selective precision 97.1 % [94–99 %]; injection: 2/55 items changed to a different automated verdict.
+- Not yet run: the held-back test split and the one-shot baseline. All numbers, intervals and the error analysis are in the repo (`eval/reports/2026-12-08/`).
 
 ## Challenges
 Multi-rating datasheets (the value must come from the proposed rating's column), headings and model numbers that look like values, "typical" and "nominal" values, load conditions, unit kinds, model output truncation on a 6 GB laptop GPU, and prompt injection hidden in vendor PDFs.
