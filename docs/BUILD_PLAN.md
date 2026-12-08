@@ -197,10 +197,10 @@ Goal: numbers a judge can trust, against a baseline, with error analysis.
 - [x] M7-T1 `specproof eval run --set smoke|dev|test|real|heldout [--system specproof|baseline|ablate:<name>] [--replay]` → per-case predictions, metrics JSON, Markdown.
 - [x] M7-T2 Metrics from `docs/EVALUATION.md` §4, with Wilson 95% intervals; SpecReader precision/recall against gold (quote-overlap matching).
 - [x] M7-T3 Baseline: one call per case with the whole PART 2 text, the whole submittal text and the gold requirement list → `BaselineBatch` (same model as `judge`), scored identically.
-- [ ] M7-T4 Ablations: `no_quote_verification`, `llm_decides_numbers`, `no_abstention`.
+- [x] M7-T4 Ablations: `no_quote_verification`, `llm_decides_numbers`, `no_abstention`.
 - [ ] M7-T5 Calibration on dev: sweep τ; pick the lowest τ with selective precision ≥ 0.95 and false-complies ≤ 1%; write `config/calibration.yaml` (`calibrated: true`, date, n); plot the precision–coverage curve.
 - [ ] M7-T6 Reports: `eval/reports/<YYYY-MM-DD>/RESULTS.md` + charts + JSON; refresh the README blocks between `<!-- RESULTS:START -->`/`<!-- RESULTS:END -->` and `<!-- COST:START -->`/`<!-- COST:END -->`.
-- [ ] M7-T7 Held-out guard: `--set heldout` requires `--final`; appends to `eval/reports/HELDOUT_LOG.md` (who, when, commit, numbers); a second run needs `--force-rerun "<reason>"`, also logged.
+- [x] M7-T7 Held-out guard: `--set heldout` requires `--final`; appends to `eval/reports/HELDOUT_LOG.md` (who, when, commit, numbers); a second run needs `--force-rerun "<reason>"`, also logged.
 - [ ] M7-T8 Error analysis (dev only): every wrong item with spec quote, evidence quote, predicted vs gold and factors → `eval/reports/<date>/ERRORS.md`. **HUMAN** reads 10 at random.
 
 Done when: `uv run specproof eval run --set smoke --replay` passes in CI, and the dev results, baseline, ablations and calibration file are committed.
