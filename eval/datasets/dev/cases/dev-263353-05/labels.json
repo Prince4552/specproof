@@ -1,0 +1,160 @@
+{
+  "case_id": "dev-263353-05",
+  "set": "dev",
+  "spec_section": "26 33 53",
+  "reqset_path": "eval/gold/26-33-53/requirements.gold.json",
+  "submittal": "submittal.pdf",
+  "synthetic": true,
+  "proposed_variant": "SYN-SU-100",
+  "project_context": {
+    "project_id": "alpha",
+    "package_id": "UPS-480",
+    "submittal_date": "2026-12-08",
+    "review_cycle_days": 14,
+    "resubmittal_prep_days": 7,
+    "shipping_days": 10,
+    "quoted_lead_time_weeks": 20.0,
+    "order_by_date": "2027-04-30",
+    "need_on_site_date": "2027-11-30"
+  },
+  "operators": [
+    "condition_shift",
+    "value_shift_pass",
+    "unit_trap_equivalent"
+  ],
+  "clean_twin": null,
+  "prior_case": null,
+  "seed": 1205,
+  "labels": {
+    "263353/2.4.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.2#2": {
+      "verdict": "complies",
+      "operator": "unit_trap_equivalent",
+      "note": "states 0.742 MW (equivalent unit)"
+    },
+    "263353/2.4.3#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.4#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.5#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#2": {
+      "verdict": "complies",
+      "operator": "value_shift_pass",
+      "note": "states 0.75 %, inside the limit"
+    },
+    "263353/2.4.7#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#6": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.8.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.9#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.9#2": {
+      "verdict": "needs_review",
+      "operator": "condition_shift",
+      "note": "value stated at 100 % load; requires at 50 percent load"
+    },
+    "263353/2.4.10#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.3.9.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.6.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.7.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.12#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.17.2#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    },
+    "263353/2.17.1#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    }
+  }
+}

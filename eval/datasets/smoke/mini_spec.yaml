@@ -1,0 +1,60 @@
+# Fictional mini spec written by the SpecProof team for the smoke set (CI + keyless demo fallback).
+# It imitates the CSI/UFGS layout but is not a real guide specification. Values are illustrative.
+# `spec_text` lines are printed verbatim in the PDF; the gold requirement quotes them.
+# Parameter names are canonical names from config/vocab/electrical.yaml where one exists.
+# Severity is not set here: the gold builder takes it from config/severity.yaml.
+section: "26 99 01"
+title: "MINI STATIC UPS SPECIFICATION (SYNTHETIC, FICTIONAL)"
+equipment_class: static_ups
+project_id: alpha
+paragraphs:
+  - id: "1.2"
+    title: "SUBMITTALS"
+    part: 1
+    lines:
+      - "Submit manufacturer's product data showing ratings, efficiency and listings."
+  - id: "2.1"
+    title: "RATINGS"
+    part: 2
+    lines: ["Provide a static UPS with the following ratings:"]
+  - id: "2.2"
+    title: "PERFORMANCE"
+    part: 2
+    lines: ["Provide the following performance:"]
+  - id: "2.3"
+    title: "LISTINGS AND FEATURES"
+    part: 2
+    lines: []
+  - id: "2.4"
+    title: "PHYSICAL"
+    part: 2
+    lines: []
+  - id: "3.1"
+    title: "FIELD QUALITY CONTROL"
+    part: 3
+    lines: []
+
+requirements:
+  - {paragraph: "2.1", spec_text: "a. Rated output: not less than 500 kVA.", parameter: rated_kva, category: electrical_rating, op: ge, value: 500, unit: kVA, kind: apparent_power}
+  - {paragraph: "2.1", spec_text: "b. Output voltage: 480Y/277 V, three-phase, 4-wire.", parameter: system_voltage, category: electrical_rating, op: one_of, allowed_values: ["480Y/277 V"], kind: voltage}
+  - {paragraph: "2.1", spec_text: "c. Output frequency: 60 Hz.", parameter: frequency, category: electrical_rating, op: eq, value: 60, unit: Hz, kind: frequency}
+  - {paragraph: "2.1", spec_text: "d. Short-circuit withstand rating: not less than 65 kA.", parameter: short_circuit_rating, category: electrical_rating, op: ge, value: 65, unit: kA, kind: current}
+  - {paragraph: "2.1", spec_text: "e. Input voltage range: the UPS must operate from 432 V to 528 V.", parameter: input_voltage_range, category: electrical_rating, op: supports, value: 432, value_max: 528, unit: V, kind: voltage}
+  - {paragraph: "2.1", spec_text: "f. Output current: between 600 A and 700 A.", parameter: output_current, category: electrical_rating, op: between, value: 600, value_max: 700, unit: A, kind: current}
+  - {paragraph: "2.1", spec_text: "g. Rated output real power: not less than 450 kW.", parameter: rated_kw, category: electrical_rating, op: ge, value: 450, unit: kW, kind: real_power}
+  - {paragraph: "2.2", spec_text: "a. Efficiency: not less than 96 % at 50 % load.", parameter: efficiency, category: performance, op: ge, value: 96, unit: "%", kind: ratio, conditions: [{key: load_pct, op: eq, value: 50, unit: "%", text: "at 50 % load"}]}
+  - {paragraph: "2.2", spec_text: "b. Output voltage THD: not more than 3 % with linear load.", parameter: output_voltage_thd, category: performance, op: le, value: 3, unit: "%", kind: ratio}
+  - {paragraph: "2.2", spec_text: "c. Audible noise: not more than 75 dBA at 1 m.", parameter: audible_noise, category: environmental, op: le, value: 75, unit: dBA, kind: sound_level}
+  - {paragraph: "2.2", spec_text: "d. Maximum operating ambient temperature: not less than 40 degrees C.", parameter: operating_temperature, category: environmental, op: ge, value: 40, unit: degC, kind: temperature}
+  - {paragraph: "2.2", spec_text: "e. Battery runtime: not less than 5 minutes at full load.", parameter: battery_runtime, category: performance, op: ge, value: 5, unit: min, kind: time, conditions: [{key: load_pct, op: eq, value: 100, unit: "%", text: "at full load"}]}
+  - {paragraph: "2.2", spec_text: "f. Input power factor: not less than 0.99 at full load.", parameter: input_power_factor, category: performance, op: ge, value: 0.99, kind: ratio, conditions: [{key: load_pct, op: eq, value: 100, unit: "%", text: "at full load"}]}
+  - {paragraph: "2.2", spec_text: "g. Battery stored energy: not less than 40 kWh.", parameter: battery_energy, category: performance, op: ge, value: 40, unit: kWh, kind: energy}
+  - {paragraph: "2.3", spec_text: "a. Listings: UL 1778 and CSA C22.2 No. 107.3.", parameter: listings, category: safety_listing, op: contains_all, allowed_values: ["UL 1778", "CSA C22.2 No. 107.3"], kind: text}
+  - {paragraph: "2.3", spec_text: "b. Provide an internal maintenance bypass switch.", parameter: maintenance_bypass, category: construction, op: exists, kind: text}
+  - {paragraph: "2.3", spec_text: "c. Emergency power off (EPO) input must be provided.", parameter: epo_input, category: controls_monitoring, op: is_true, kind: text}
+  - {paragraph: "2.3", spec_text: "d. Number of power modules: not less than 2.", parameter: power_module_count, category: construction, op: ge, value: 2, kind: count}
+  - {paragraph: "2.3", spec_text: "e. The display must show alarms and events in plain language.", parameter: display_alarm_messages, category: controls_monitoring, op: qualitative, kind: text}
+  - {paragraph: "2.4", spec_text: "a. Overall weight: not more than 3000 kg.", parameter: weight, category: construction, op: le, value: 3000, unit: kg, kind: mass}
+  - {paragraph: "2.4", spec_text: "b. Cabinet height: not more than 2000 mm.", parameter: cabinet_height, category: construction, op: le, value: 2000, unit: mm, kind: length}
+  - {paragraph: "3.1", spec_text: "a. Perform a full-load acceptance test on site after installation.", parameter: site_acceptance_test, category: testing, op: exists, kind: text, checkable: false}
+  - {paragraph: "3.1", spec_text: "b. Provide two days of on-site operator training.", parameter: operator_training, category: documentation, op: exists, kind: text, checkable: false}
