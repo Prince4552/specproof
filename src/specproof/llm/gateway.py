@@ -185,19 +185,32 @@ class LLMGateway:
         if self.mode in (LLMMode.REPLAY, LLMMode.AUTO):
             entry = self.cache.get(key)
             if entry is not None and entry.error is not None:
-                self.audit.write(
-                    AuditRecord(
-                        **base,
+                if self.mode == LLMMode.REPLAY:
+                    # Reproduce the recorded failure so code that reacts to it replays alike.
+                    self.meter.record(
+                        model=route.model,
+                        prompt=prompt_name,
+                        version=version,
                         input_tokens=entry.input_tokens,
                         output_tokens=entry.output_tokens,
-                        cost_usd=0.0,
+                        cost=0.0,
                         latency_ms=0,
                         replay_hit=True,
-                        validation_retries=0,
-                        error=ContractViolationError.code,
                     )
-                )
-                raise ContractViolationError(entry.error)
+                    self.audit.write(
+                        AuditRecord(
+                            **base,
+                            input_tokens=entry.input_tokens,
+                            output_tokens=entry.output_tokens,
+                            cost_usd=0.0,
+                            latency_ms=0,
+                            replay_hit=True,
+                            validation_retries=0,
+                            error=ContractViolationError.code,
+                        )
+                    )
+                    raise ContractViolationError(entry.error)
+                entry = None  # AUTO: a recorded failure is retried live, never frozen in
             if entry is not None:
                 try:
                     obj = output_model.model_validate_json(entry.output_json)
@@ -270,7 +283,7 @@ class LLMGateway:
                         provider=route.provider,
                         model=route.model,
                         output_json="",
-                        error=str(exc),
+                        error=exc.message,
                     )
                 )
             raise

@@ -174,6 +174,9 @@ async def run_demo(
         report = await engine.run_check(
             gold, r0_dir / r0_lab.submittal, r0_lab.project_context, r0_lab.proposed_variant
         )
+        if gold is not extracted:
+            report = _disclose_gold(report)
+            store.save("reports", report.report_id, report)
     res.report = report
     at_risk = bool(report.schedule_impact and report.schedule_impact.at_risk)
     res.steps.append(
@@ -239,6 +242,18 @@ async def run_demo(
 
 
 T = TypeVar("T", RequirementSet, ComplianceReport, BackCheckReport)
+
+
+GOLD_NOTE = (
+    "requirement set: the curated smoke gold set (eval/datasets/smoke), used so the demo is "
+    "reproducible; not this run's SpecReader output"
+)
+
+
+def _disclose_gold(report: ComplianceReport) -> ComplianceReport:
+    """Say on the report itself that the requirements came from the curated gold set."""
+    run = report.run.model_copy(update={"warnings": [*report.run.warnings, GOLD_NOTE]})
+    return report.model_copy(update={"run": run})
 
 
 def _no_smoke(obj: T) -> T:

@@ -271,9 +271,10 @@ class Engine:
         else:
             reqset = self.get_reqset(prior.reqset_id)
             info = self.resolve_document(inp.resubmittal, DocRole.SUBMITTAL)
+            known = self.store.exists("check_terms", prior.report_id)
             terms = (
                 self.store.load("check_terms", prior.report_id, CheckTerms)
-                if self.store.exists("check_terms", prior.report_id)
+                if known
                 else CheckTerms()
             )
             current = await self.run_check(
@@ -282,6 +283,18 @@ class Engine:
                 terms.project,
                 terms.proposed_variant,
             )
+            if not known:
+                note = (
+                    "back-check: the prior check's project context and proposed variant were not "
+                    "on record, so the resubmittal was checked without them"
+                )
+                current = current.model_copy(
+                    update={
+                        "run": current.run.model_copy(
+                            update={"warnings": [*current.run.warnings, note]}
+                        )
+                    }
+                )
             bc = fn(prior, current)
         self._save("backchecks", bc.backcheck_id, bc)
         return bc  # type: ignore[no-any-return]
@@ -356,6 +369,6 @@ class Engine:
 
     def seed_examples(self) -> list[str]:
         """Store the synthetic example report so clients can try get_report/draft_review offline."""
-        report = ex.example_compliance_report()
+        report = _mark_stub(ex.example_compliance_report(), "example")
         self._save("reports", report.report_id, report)
         return [report.report_id]

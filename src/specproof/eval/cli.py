@@ -68,6 +68,9 @@ def run(
     console.print(f"[green]wrote[/green] {out}")
     if summary.failed_cases:
         console.print(f"[red]{len(summary.failed_cases)} case(s) failed[/red]")
+        for cid, err in sorted(summary.failed_cases.items()):
+            console.print(f"  {cid}: {err[:160]}")
+        raise typer.Exit(code=1)
 
 
 def _tau() -> tuple[float | None, bool]:

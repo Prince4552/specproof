@@ -74,9 +74,19 @@ def render_markdown(report: ComplianceReport) -> str:
     r = report
     c = r.coverage
     prov = " (PROVISIONAL)" if r.stamp_provisional else ""
+    stub = any(w.startswith("stub:") for w in r.run.warnings)
     lines = [
         f"# Submittal review: {md(r.submittal.file_name)}",
         "",
+        *(
+            [
+                "> **STUB: synthetic contract example, not a review of your submittal.** A "
+                "pipeline this result depends on is not available in this build.",
+                "",
+            ]
+            if stub
+            else []
+        ),
         f"**Recommended stamp: {r.stamp_recommendation.value} ({stamp_label(r)}){prov}**,"
         f" confidence {r.stamp_confidence:.2f}. Requires human approval.",
         "",
