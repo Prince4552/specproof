@@ -1,0 +1,146 @@
+{
+  "case_id": "smoke-03",
+  "set": "smoke",
+  "spec_section": "26 99 01",
+  "reqset_path": "eval/datasets/smoke/requirements.gold.json",
+  "submittal": "submittal.pdf",
+  "synthetic": true,
+  "proposed_variant": "SYN-SU-100",
+  "project_context": {
+    "project_id": "alpha",
+    "package_id": "UPS-480",
+    "submittal_date": "2026-12-08",
+    "review_cycle_days": 14,
+    "resubmittal_prep_days": 7,
+    "shipping_days": 10,
+    "quoted_lead_time_weeks": 20.0,
+    "order_by_date": "2027-04-30",
+    "need_on_site_date": "2027-11-30"
+  },
+  "operators": [
+    "resubmittal_pair",
+    "value_shift_fail",
+    "wrong_standard",
+    "omission"
+  ],
+  "clean_twin": null,
+  "prior_case": null,
+  "seed": 103,
+  "labels": {
+    "269901/2.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.1#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.1#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.1#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.1#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.1#6": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.1#7": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.2#1": {
+      "verdict": "deviates",
+      "operator": "value_shift_fail",
+      "note": "states 92 %; requires not less than 96 % at 50 % load"
+    },
+    "269901/2.2#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.2#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.2#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.2#5": {
+      "verdict": "missing",
+      "operator": "omission",
+      "note": "parameter not stated anywhere in the submittal"
+    },
+    "269901/2.2#6": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.2#7": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.3#1": {
+      "verdict": "deviates",
+      "operator": "wrong_standard",
+      "note": "lists UL 1778, IEC 62040-1; CSA C22.2 No. 107.3 not listed"
+    },
+    "269901/2.3#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.3#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.3#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.3#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.4#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/2.4#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "269901/3.1#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    },
+    "269901/3.1#2": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    }
+  }
+}

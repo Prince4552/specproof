@@ -174,5 +174,47 @@ def register_manual() -> None:
     _print_manifest(data_sources.register_manual(get_settings()))
 
 
+synth_app = typer.Typer(help="Synthetic submittal generator.", no_args_is_help=True)
+app.add_typer(synth_app, name="synth")
+
+
+@synth_app.command("build")
+def synth_build(
+    set_name: str = typer.Option(..., "--set", help="smoke | dev | test"),
+    gold: list[str] | None = typer.Option(  # noqa: B008
+        None, "--gold", help="gold requirements.gold.json (default: eval/gold/*/)"
+    ),
+    per_spec: int | None = typer.Option(None, "--per-spec", help="cases per gold set"),
+    seed: int | None = typer.Option(None, "--seed"),
+    out: str | None = typer.Option(
+        None, "--out", help="dataset folder (default eval/datasets/<set>)"
+    ),
+) -> None:
+    """Build synthetic cases: case.yaml, submittal.pdf and labels.json per case."""
+    from pathlib import Path
+
+    from specproof.synth.build import DATASETS, DEFAULTS, build_from_gold, build_smoke, gold_files
+
+    if set_name not in DEFAULTS:
+        typer.echo(f"unknown set {set_name!r}; use smoke, dev or test", err=True)
+        raise typer.Exit(code=2)
+    n_default, seed_default = DEFAULTS[set_name]
+    n, s = per_spec or n_default, seed if seed is not None else seed_default
+    out_dir = Path(out) if out else DATASETS / set_name
+    if set_name == "smoke" and not gold:
+        labels = build_smoke(out_dir=out_dir, n=n, seed=s)
+    else:
+        paths = [Path(g) for g in gold] if gold else gold_files()
+        if not paths:
+            typer.echo("no gold sets found under eval/gold/*/requirements.gold.json", err=True)
+            raise typer.Exit(code=1)
+        labels = []
+        for i, p in enumerate(paths):
+            labels += build_from_gold(p, set_name=set_name, out_dir=out_dir, n=n, seed=s + i)
+    for lab in labels:
+        typer.echo(f"{lab.case_id:<22} {','.join(lab.operators)}")
+    typer.echo(f"wrote {len(labels)} cases to {out_dir / 'cases'}")
+
+
 if __name__ == "__main__":
     app()
