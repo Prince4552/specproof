@@ -185,7 +185,7 @@ Goal: every document we use is traceable, every label is defensible, and nothing
 - [ ] M6-T6 `specproof synth build --set smoke|dev|test`: ≥ 8 smoke cases (mini spec), ≥ 12 dev cases per dev spec built from the gold sets, 6 test cases per spec with other seeds and operator mixes. Test cases are never opened during prompt work. Commit PDFs and labels.
 - [ ] M6-T7 **HUMAN.** Run `specproof extract-reqs` on both UFGS sections, then `specproof review-reqs`; people accept/edit/reject → `eval/gold/26-23-00/requirements.gold.json` and `eval/gold/26-33-53/requirements.gold.json` (30–50 checkable requirements each). Commit.
 - [ ] M6-T8 **HUMAN verify.** `specproof label --doc <id> --reqs <gold file>` pre-labels a real document with evidence quotes → `eval/datasets/real/<doc_key>/labels.draft.json`; two people verify and settle disagreements → `labels.json` with `labeled_by`, `verified_by`, minutes spent. Target: 3 UPS and 2 switchgear documents.
-- [ ] M6-T9 Draft `docs/DATASET_CARD.md`: counts by split and operator, sources, licenses, known biases.
+- [x] M6-T9 Draft `docs/DATASET_CARD.md`: counts by split and operator, sources, licenses, known biases.
 
 Done when: the manifest lists every document as OK or FAILED with hashes; the smoke set builds in CI without network; dev and test synthetic sets are committed; gold sets are committed after human review; at least one real-document label file is verified.
 
