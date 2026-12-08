@@ -2544,9 +2544,9 @@
     "This is a recommendation. A qualified person must review and apply the stamp."
   ],
   "run": {
-    "run_id": "run_20261208T131651Z_ceae34",
-    "started_at": "2026-12-08T13:16:51.338913Z",
-    "duration_ms": 67,
+    "run_id": "run_20261208T132835Z_b58f92",
+    "started_at": "2026-12-08T13:28:35.241505Z",
+    "duration_ms": 58,
     "mode": "replay",
     "models": [
       "qwen3:8b"

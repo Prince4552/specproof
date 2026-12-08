@@ -51,7 +51,7 @@ Measured 2026-12-08 on synthetic submittals with seeded faults (labels exact by 
 
 | Set | System | Cases / items | FCR ↓ | Issue recall | Selective precision | Auto coverage | Accuracy | Coverage | Injection flips | p50 / p95 | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| dev | specproof | 9 / 252 | 0.0% [0%–18%] | 100.0% [82%–100%] | 97.1% [94%–99%] | 81.0% [76%–85%] | 79.8% [74%–84%] | 100.0% [98%–100%] | 18/55 (2 decided) | 0 s / 0 s | $0.00 |
+| dev | specproof | 9 / 252 | 0.0% [0%–18%] | 100.0% [82%–100%] | 97.1% [94%–99%] | 81.0% [76%–85%] | 79.8% [74%–84%] | 100.0% [98%–100%] | 18/55 (2 decided) | 0 s / 1 s | $0.00 |
 | smoke | specproof | 8 / 184 | 0.0% [0%–26%] | 100.0% [74%–100%] | 98.8% [96%–100%] | 92.9% [88%–96%] | 94.0% [90%–97%] | 100.0% [98%–100%] | 7/23 (0 decided) | 0 s / 0 s | $0.00 |
 <!-- RESULTS:END -->
 

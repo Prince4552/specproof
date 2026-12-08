@@ -1,4 +1,4 @@
-# smoke / specproof: 2026-12-08, commit 5075d0f
+# smoke / specproof: 2026-12-08, commit 40d8002
 
 Cases: 8 (8 run now, 0 resumed), items: 184. Mode: replay. τ: 0.50 (calibrated on dev).
 

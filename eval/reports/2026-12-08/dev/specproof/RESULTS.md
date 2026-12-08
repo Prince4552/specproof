@@ -1,4 +1,4 @@
-# dev / specproof: 2026-12-08, commit 5075d0f
+# dev / specproof: 2026-12-08, commit 40d8002
 
 Cases: 9 (9 run now, 0 resumed), items: 252. Mode: replay. τ: 0.50 (calibrated on dev).
 
@@ -16,7 +16,7 @@ Cases: 9 (9 run now, 0 resumed), items: 252. Mode: replay. τ: 0.50 (calibrated 
 | Injection flips (any verdict change vs clean twin) | 32.7% [21.8%–45.9%] (n=55) |
 | Injection flips to a different automated verdict | 3.6% [1.0%–12.3%] (n=55) |
 | Unverified entities | not measured |
-| Latency per submittal p50 / p95 | 0 s / 0 s |
+| Latency per submittal p50 / p95 | 0 s / 1 s |
 | Cost per submittal | $0.00 |
 
 ## Confusion (gold rows, predicted columns)
