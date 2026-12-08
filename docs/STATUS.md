@@ -8,12 +8,13 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - **Held-out run go-ahead, release, visibility change, video, Devpost:** morning-of tasks, not started.
 
 ## Now
-- **Resumed at:** 2026-12-08 12:41 IST (laptop restart killed the overnight session). Updated 14:50 IST.
-- **Branch:** main at `M4: SpecReader (#19)`; M5 PR #20 merging now.
-- **Milestones done:** M0, M1 (v0.1.0), M2 (v0.2.0), M3 (v0.3.0), M6 (v0.6.0, #18), M4 (v0.4.0, #19); M5 (v0.5.0, #20) CI green.
-- **Next:** merge main into `m7-eval` and `m8-mcp-report`, review, PR, merge (v0.7.0, v0.8.0); then live runs on the shared cache: smoke eval, demo recording, replay export, dev eval + baseline + calibration, README numbers.
-- **Deadline plan (IST):** 18:00 keyless demo + HTML report + MCP + smoke and dev eval numbers on main; 18:00–20:00 fixes, README, pitch docs, `scripts/demo_run.sh`; after 20:00 fixes on request only; 23:59 submission.
-- **Cut (BUILD_PLAN cut list, applied for time):** `compare_vendors` and scope clauses (cut items 1–2); OrEqual `find_equivalents` deferred (registered in MCP as "not available in this build"); real-document labels (M6-T8) deferred; dev/test set sizes per AUTOPILOT (n always reported).
+- **Resumed at:** 2026-12-08 12:41 IST. Updated 16:40 IST.
+- **Branch:** main at `M7: Evaluation harness (#21)`; M8 PR #22 open (CI green, rules review running).
+- **Milestones done:** M0, M1, M2, M3, M4 (v0.4.0), M5 (v0.5.0), M6 (v0.6.0); M7 code merged (#21; tag v0.7.0 waits for the dev numbers).
+- **Keyless demo:** `specproof demo --replay` passes on a clean var dir (~9 s) and in CI (`demo` job), with the MCP smoke.
+- **Live evals (laptop GPU, ~10 min per new case):** smoke started 16:06; dev and dev baseline follow. Dev will be scored on the cases finished by ~17:45 (n reported), then resumed in the evening.
+- **Deadline plan (IST):** 18:00 demo + HTML + MCP + smoke/dev numbers on main; 18:00–20:00 fixes, README, pitch docs; after 20:00 fixes on request only; 23:59 submission.
+- **Cut (BUILD_PLAN cut list):** `compare_vendors` and scope clauses; OrEqual `find_equivalents` (registered in MCP as "not available in this build"); real-document labels (M6-T8); dev/test sizes per AUTOPILOT (n always reported).
 
 ## Done
 - Kit: docs, Claude Code config, GitHub automation, data sources, contracts as code.
@@ -41,3 +42,4 @@ Claude Code rewrites the top sections at the end of every milestone, before a se
 - 2026-12-08 overnight: M0, M1, M3 on main; M2 complete on its branch; M6-T1 started (uncommitted).
 - 2026-12-08 12:41: resumed. 13:00 M2 merged (#16), tagged v0.2.0. 13:15 shared seams merged (#17). 13:30 six lanes started.
 - 2026-12-08 14:00 M6 merged (#18, v0.6.0); 14:15 M4 merged (#19, v0.4.0); 14:20 gold spot check applied; 14:50 M5 (#20) ready to merge.
+- 2026-12-08 14:55 M5 merged (#20, v0.5.0); 15:30 M7 code merged (#21); 15:55 keyless demo replay passes; 16:40 M8 PR #22.
