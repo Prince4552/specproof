@@ -1,0 +1,28 @@
+case_id: dev-263353-05
+set: dev
+spec_section: 26 33 53
+reqset_path: eval/gold/26-33-53/requirements.gold.json
+seed: 1205
+revision: R0
+vendor: Vendor-X (SYNTHETIC)
+project_name: Project Alpha (fictional)
+package_id: UPS-480
+variants:
+- SYN-SU-100
+- SYN-SU-200
+- SYN-SU-300
+proposed_variant: SYN-SU-100
+quoted_lead_time_weeks: 20.0
+submittal_date: '2026-12-08'
+mutations:
+- op: condition_shift
+  req_id: 263353/2.4.9#2
+  note: ''
+- op: value_shift_pass
+  req_id: 263353/2.4.7#2
+  note: ''
+- op: unit_trap_equivalent
+  req_id: 263353/2.4.2#2
+  note: ''
+clean_twin: null
+prior_case: null

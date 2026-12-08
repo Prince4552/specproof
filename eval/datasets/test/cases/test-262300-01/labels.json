@@ -1,0 +1,170 @@
+{
+  "case_id": "test-262300-01",
+  "set": "test",
+  "spec_section": "26 23 00",
+  "reqset_path": "eval/gold/26-23-00/requirements.gold.json",
+  "submittal": "submittal.pdf",
+  "synthetic": true,
+  "proposed_variant": "SYN-LS-300",
+  "project_context": {
+    "project_id": "alpha",
+    "package_id": "SWGR-480",
+    "submittal_date": "2026-12-08",
+    "review_cycle_days": 14,
+    "resubmittal_prep_days": 7,
+    "shipping_days": 7,
+    "quoted_lead_time_weeks": 36.0,
+    "order_by_date": "2027-03-15",
+    "need_on_site_date": "2027-12-15"
+  },
+  "operators": [
+    "value_shift_pass",
+    "value_shift_fail",
+    "distractor"
+  ],
+  "clean_twin": null,
+  "prior_case": null,
+  "seed": 2301,
+  "labels": {
+    "262300/2.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.1#2": {
+      "verdict": "deviates",
+      "operator": "value_shift_fail",
+      "note": "states Other than 3-phase 4-wire; requires 3-phase 4-wire"
+    },
+    "262300/2.2.1#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.1#4": {
+      "verdict": "complies",
+      "operator": "distractor",
+      "note": "nearby row 'Bypass input current' states 58500 A (other parameter)"
+    },
+    "262300/2.2.1#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.1#6": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2#4": {
+      "verdict": "complies",
+      "operator": "value_shift_pass",
+      "note": "states 7.94 mm, inside the limit"
+    },
+    "262300/2.2.2.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2.1#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2.3#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2.3#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.2.3#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.3#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.3#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.3#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.3#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.3#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.4#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.4#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.6#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.2.7#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "262300/2.5.2.1#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    },
+    "262300/2.5.3#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    }
+  }
+}

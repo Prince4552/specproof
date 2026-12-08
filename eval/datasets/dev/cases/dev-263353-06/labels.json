@@ -1,0 +1,160 @@
+{
+  "case_id": "dev-263353-06",
+  "set": "dev",
+  "spec_section": "26 33 53",
+  "reqset_path": "eval/gold/26-33-53/requirements.gold.json",
+  "submittal": "submittal.pdf",
+  "synthetic": true,
+  "proposed_variant": "SYN-SU-200",
+  "project_context": {
+    "project_id": "alpha",
+    "package_id": "UPS-480",
+    "submittal_date": "2026-12-08",
+    "review_cycle_days": 14,
+    "resubmittal_prep_days": 7,
+    "shipping_days": 10,
+    "quoted_lead_time_weeks": 36.0,
+    "order_by_date": "2027-04-30",
+    "need_on_site_date": "2027-11-30"
+  },
+  "operators": [
+    "value_shift_fail",
+    "threshold_edge",
+    "qualifier_typical"
+  ],
+  "clean_twin": null,
+  "prior_case": null,
+  "seed": 1206,
+  "labels": {
+    "263353/2.4.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.2#2": {
+      "verdict": "needs_review",
+      "operator": "qualifier_typical",
+      "note": "states 742 kW (typical), not guaranteed"
+    },
+    "263353/2.4.3#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.4#1": {
+      "verdict": "complies",
+      "operator": "threshold_edge",
+      "note": "states 1200 A, exactly on the limit"
+    },
+    "263353/2.4.5#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.6#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#3": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#4": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#5": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.7#6": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.8.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.9#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.9#2": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.4.10#1": {
+      "verdict": "deviates",
+      "operator": "value_shift_fail",
+      "note": "states Not included; requires UPS provides an energy saving mode with automatic return to double conversion."
+    },
+    "263353/2.3.9.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.6.2#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.7.1#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.12#1": {
+      "verdict": "complies",
+      "operator": null,
+      "note": ""
+    },
+    "263353/2.17.2#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    },
+    "263353/2.17.1#1": {
+      "verdict": "not_applicable",
+      "operator": null,
+      "note": "not checkable from product data"
+    }
+  }
+}
