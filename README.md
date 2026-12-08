@@ -58,10 +58,10 @@ Measured 2026-12-08 on synthetic submittals with seeded faults (labels exact by 
 How to read this table:
 - **What it measures.** Synthetic submittals generated from the spec, with seeded faults: value shifts, a wrong standard, omissions, variant traps, threshold edges, hidden prompt injection. The labels are exact by construction. No real manufacturer documents are scored yet.
 - **Dev = 9 of its 12 cases** (all 6 switchgear cases, 3 of 6 UPS cases). The live run was stopped when the laptop ran low on memory.
-- **Dev was the tuning split.** The dev error analysis found 3 false "complies": a quote from the wrong row (an "Input voltage" row offered for the output voltage, a static bypass offered for a maintenance bypass). That led to the opposing-terms check and the calibrated threshold τ = 0.50. Before that fix, dev FCR was 3/18 = 16.7 % [5.8 %–39.2 %], so the dev row is optimistic.
+- **Dev was the tuning split.** The dev error analysis found 3 false "complies": a quote from the wrong row (an "Input voltage" row offered for the output voltage, a static bypass offered for a maintenance bypass). That led to the opposing-terms check and the calibrated threshold τ = 0.50. Before that fix, dev FCR was 3/18 = 16.7 % [5.8 %–39.2 %] (`eval/reports/2026-12-08/live-run/dev/prefix_9_cases.json`), so the dev row is optimistic. Weak spots on dev: no seeded omission was called `missing` (0/6; all went to a person), and 4 compliant items were marked deviates.
 - **Not yet run:** the test split (held back, never tuned on) and the one-shot baseline.
-- **Injection flips:** "18/55 (2 decided)" means 18 items differ from the clean twin case. Of those, 16 were only pushed to a person by the injection guard; **2 changed to a different automated verdict**. Both numbers are reported (`docs/EVALUATION.md`).
-- **Latency:** the p50 / p95 column shows the replay re-scoring time. Live on the laptop GPU (RTX 3050 6 GB, Qwen3 8B), p50 / p95 per submittal was 580 s / 657 s on smoke and 343 s / 932 s on dev. The keyless replay takes about 1 s per case.
+- **Injection flips:** "18/55 (2 decided)" means 18 items differ from the clean twin case. 16 went to `needs_review` (11 of them flagged by the injection guard); **2 changed to a different automated verdict**, both toward the correct answer. Both numbers are reported (`docs/EVALUATION.md`).
+- **Latency:** the p50 / p95 column shows the replay re-scoring time. Live on the laptop GPU (RTX 3050 6 GB, Qwen3 8B), p50 / p95 per submittal was 580 s / 657 s on smoke and 343 s / 932 s on dev (`eval/reports/2026-12-08/live-run/`). The keyless replay takes about 1 s per case.
 
 ## Models, cost and latency
 <!-- COST:START -->

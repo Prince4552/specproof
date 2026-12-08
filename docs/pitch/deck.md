@@ -1,6 +1,6 @@
 # Deck (9 slides)
 
-Numbers come from `eval/reports/2026-12-08/RESULTS.md` (commit in its header). Every proportion is shown with n and its 95 % Wilson interval. All evaluation cases are synthetic submittals with seeded faults (labels exact by construction); say so on the slide.
+Numbers come from `eval/reports/2026-12-08/RESULTS.md` (commit in its header); live-run records and the pre-fix dev numbers are in `eval/reports/2026-12-08/live-run/`. Every proportion is shown with n and its 95 % Wilson interval. All evaluation cases are synthetic submittals with seeded faults (labels exact by construction); say so on the slide.
 
 ## 1. SpecProof
 Proof-carrying spec compliance for long-lead data-center equipment.
@@ -28,7 +28,8 @@ Stamp C · 23/23 requirements accounted for, every verdict matching the seeded l
 - Coverage: one finding per requirement, 0 unaccounted (enforced by a test).
 - Smoke (8 cases, 184 items): false "complies" on seeded issues **0/11** [0–26 %]; selective precision 98.8 % [96–100 %]; 92.9 % auto-decided.
 - Dev (9 cases, 252 items; the tuning split): false "complies" **0/18** [0–18 %] after the fix that dev error analysis led to (3/18 before); selective precision 97.1 % [94–99 %].
-- Prompt injection: on smoke 0/23 items changed to a different automated verdict (7 pushed to a person); on dev 2/55 changed (16 pushed to a person). Both "any change" and "decided" numbers are published.
+- Weak spots on dev: seeded omissions went to a person instead of being called missing (0/6 `missing`), and 4 compliant items were marked deviates.
+- Prompt injection: on smoke 0/23 items changed to a different automated verdict (7 pushed to a person); on dev 2/55 changed (both toward the correct answer), and 16 went to needs_review (11 flagged by the injection guard). Both "any change" and "decided" numbers are published.
 - Calibrated abstention: τ = 0.50 chosen on dev only by the pre-set rule (curve on slide).
 
 ## 7. Results

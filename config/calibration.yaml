@@ -9,3 +9,7 @@ selective_precision: 0.9705882352941176
 auto_coverage: 0.8095238095238095
 false_complies_rate: 0.0
 note: "lowest \u03C4 with selective precision \u2265 0.95 and FCR \u2264 1% on dev"
+# n_issues: seeded issue items behind false_complies_rate; with 0/18 the Wilson 95 % upper bound is
+# 17.6 %, so the FCR <= 1 % target is met only as a point estimate at this n.
+n_issues: 18
+false_complies_rate_upper95: 0.176

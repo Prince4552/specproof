@@ -19,22 +19,23 @@ OrEqual (verified equivalents) and VendorMatrix (bid leveling) are designed and 
 - **Calibrated hand-off.** Confidence comes from explainable factors (quote match, unit certainty, conditions, variant); below τ the item goes to a person, with the reason.
 - **Contracts first.** Pydantic contracts frozen at schema 1.0; typed MCP tools with `outputSchema` and `structuredContent`.
 - **One LLM gateway** with record/replay cache, audit log and cost meter: the judge demo replays recorded answers with no key, no GPU, in about 10 seconds.
-- **Evaluation**: synthetic submittals generated from the spec with 13 seeded-fault operators (value shifts, wrong standard, omissions, variant traps, threshold edges, hidden prompt injection, …), a one-shot baseline on the same model, ablations, dev-only calibration, Wilson 95 % intervals.
+- **Evaluation**: synthetic submittals generated from the spec with 13 seeded-fault operators (value shifts, wrong standard, omissions, variant traps, threshold edges, hidden prompt injection, …), dev-only calibration, Wilson 95 % intervals. A one-shot baseline on the same model and three ablations are implemented but not yet run.
 - Built in parallel lanes with Claude Code, each milestone reviewed by an independent rules-reviewer agent before merge.
 
 ## Results (synthetic cases with seeded faults; labels exact by construction)
 - Smoke, 8 cases / 184 items: false "complies" on seeded issues 0/11 [0–26 %]; issue recall 11/11; selective precision 98.8 % [96–100 %]; 92.9 % of items decided automatically; injection: 0/23 items changed to a different automated verdict.
 - Dev, 9 cases / 252 items (our tuning split): false "complies" 0/18 [0–18 %] after a fix found by dev error analysis (3/18 before: a quote from the wrong row, e.g. "Input voltage" offered for the output voltage); selective precision 97.1 % [94–99 %]; injection: 2/55 items changed to a different automated verdict.
+- Weak spots on dev: no seeded omission was reported as `missing` (0/6; all went to a person as needs_review), and 4 compliant items were marked deviates.
 - Not yet run: the held-back test split and the one-shot baseline. All numbers, intervals and the error analysis are in the repo (`eval/reports/2026-12-08/`).
 
 ## Challenges
 Multi-rating datasheets (the value must come from the proposed rating's column), headings and model numbers that look like values, "typical" and "nominal" values, load conditions, unit kinds, model output truncation on a 6 GB laptop GPU, and prompt injection hidden in vendor PDFs.
 
 ## Accomplishments
-A keyless, reproducible demo; every claim backed by a located quote; honest numbers with intervals against a baseline on the same model; $0 per submittal.
+A keyless, reproducible demo; every claim backed by a located quote; numbers with intervals and a published error analysis; $0 per submittal.
 
 ## What we learned
-Models are good readers and poor deciders: letting code decide comparisons and reading qualifiers from the page itself removed most errors in our first live run.
+Models are good readers and poor deciders: the errors we found came from trusting what the model said about a value (its qualifier, its row, its range), so each fix moved that decision into code that reads the page.
 
 ## What's next
 OrEqual and VendorMatrix; labels on real manufacturer documents; the held-out generator class (UFGS 26 32 15); Procore/ACC connectors.

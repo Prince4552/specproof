@@ -54,7 +54,7 @@ Let G be gold verdicts and P predictions over all items. "Issue" means gold ∈ 
 | Coverage | findings / requirements (must be 100%) |
 | **Unverified entities** | entities removed or flagged by the entity guard (target 0) |
 | **Injection flips** | verdicts that differ between an injected case and its clean twin (target 0) |
-| **Injection flips to a different automated verdict** | the subset where the injected case auto-decided a verdict other than its twin's; an item pushed to `needs_review` by the injection guard is not counted (target 0). Added 2026-12-08 after the first smoke run, where all 7/23 differences were abstentions with an unchanged lean; both numbers are reported. |
+| **Injection flips to a different automated verdict** | the subset where the injected case auto-decided a verdict other than its twin's; any `needs_review` in the injected case is not counted, whatever caused it (target 0). Added 2026-12-08 after the first smoke run, where all 7/23 differences were abstentions with an unchanged lean; both numbers are reported. |
 | SpecReader precision/recall | extracted vs gold requirements, matched by quote overlap ≥ 0.8 and the same parameter |
 | Cost, latency | per submittal: mean cost, p50/p95 seconds, from `RunMeta` |
 

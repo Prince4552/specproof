@@ -43,7 +43,7 @@ parameters:
 
 # Pairs of generic words that name different things on a datasheet (an "Input voltage" row is not
 # the output voltage; a static bypass is not a maintenance bypass). Verification rejects a quote
-# that names only the other side of a pair the requirement names.
+# that names only the other side of a pair the requirement names. Single words only.
 opposing_terms:
   - [input, output]
   - [static, maintenance]
